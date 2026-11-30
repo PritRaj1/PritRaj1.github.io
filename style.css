@@ -1,9 +1,16 @@
 :root {
     --bg: #fcfbf8;
+    --surface: #f6f3ed;
     --text: #383a3d;
     --muted: #858a91;
     --accent: #a3721a;
     --border: #dfdcd5;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
@@ -12,6 +19,15 @@ body {
     padding: 40px 20px;
     background: var(--bg);
     color: var(--text);
+    font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Inter',
+        'Segoe UI',
+        Roboto,
+        sans-serif;
     line-height: 1.6;
 }
 
@@ -24,19 +40,28 @@ header {
     margin-bottom: 36px;
 }
 
+.site-title {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+}
+
 header nav a {
     margin-left: 16px;
     color: var(--muted);
     text-decoration: none;
+    transition: color 0.15s ease;
 }
+
 header nav a:hover {
     color: var(--accent);
 }
 
 h1 {
     font-size: 1.8rem;
-    margin-bottom: 4px;
+    margin: 0 0 4px;
 }
+
 h2 {
     font-size: 1.15rem;
     margin: 32px 0 12px;
@@ -44,28 +69,41 @@ h2 {
     padding-bottom: 4px;
 }
 
-/* Global links act as clean rows by default */
-main > a {
-    display: block;
-    padding: 12px 0;
-    text-decoration: none;
-    color: inherit;
-    border-bottom: 1px solid #eee;
-}
-main > a:hover {
-    background: #f6f3ed;
-    padding-left: 4px;
-    padding-right: 4px;
+.subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 10px;
 }
 
-/* Featured KAEM Speech Bubble Card with Triangle Tail */
+.headline-roles {
+    margin: 0 0 24px;
+}
+
+.headline-roles a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.headline-roles a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 a.card {
     position: relative;
+    display: block;
     padding: 16px;
     margin: 16px 0 16px 45px;
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s ease;
+}
+
+a.card:hover {
+    background: var(--surface);
 }
 
 a.card::after {
@@ -79,24 +117,72 @@ a.card::after {
     border-left: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     transform: rotate(45deg);
+    transition: background 0.15s ease;
+}
+
+a.card:hover::after {
+    background: var(--surface);
 }
 
 a.card strong {
     color: var(--accent);
 }
 
-/* Talking Cat Animation */
+.card-desc {
+    font-size: 0.9rem;
+    color: #62666b;
+    margin: 4px 0 0;
+}
+
 .cat {
     position: absolute;
     width: 34px;
     height: 34px;
     left: -46px;
-    bottom: 0px;
+    bottom: 0;
     opacity: 0;
     pointer-events: none;
 }
+
 .cat.active {
     opacity: 1;
+}
+
+.exp-row {
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.exp-row:last-child {
+    border-bottom: none;
+}
+
+.exp-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    width: 100%;
+}
+
+.exp-title {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.exp-date {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.exp-row p {
+    font-size: 0.88rem;
+    color: #62666b;
+    margin: 2px 0 0;
 }
 
 footer {
