@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{% block title %}OZAKI<sup>12</sup>{% endblock %}</title>
+        <link rel="stylesheet" href="post.css" />
+    </head>
+    <body class="ozaki-page">
+        <div class="ozaki-container">
+            <header class="ozaki-header">
+                <a class="ozaki-brand" href="index.html">
+                    OZAKI
+                    <sup>12</sup>
+                </a>
+                <nav class="ozaki-nav" aria-label="Site navigation">
+                    <a href="index.html">Home</a>
+                    <a href="../../index.html">Prithvi</a>
+                </nav>
+            </header>
+
+            <main>{% block content %}{% endblock %}</main>
+        </div>
+    </body>
+</html>

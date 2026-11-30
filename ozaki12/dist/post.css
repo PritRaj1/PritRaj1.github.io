@@ -1,0 +1,284 @@
+.ozaki-page {
+    --ozaki-black: #020302;
+    --ozaki-black-2: #050705;
+    --ozaki-white: #f4f7f3;
+    --ozaki-grey: #737a73;
+    --ozaki-grey-light: #aeb5ae;
+    --ozaki-grey-dark: #242924;
+    --ozaki-green: #39ff14;
+    --ozaki-green-bright: #70ff54;
+    --ozaki-green-dark: #0c3f08;
+    --ozaki-grid: rgba(57, 255, 20, 0.045);
+    --ozaki-border: rgba(255, 255, 255, 0.08);
+    --ozaki-code-bg: #070a07;
+
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 24px;
+    background: var(--ozaki-black);
+    color: var(--ozaki-white);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ozaki-page *,
+.ozaki-page *::before,
+.ozaki-page *::after {
+    box-sizing: border-box;
+}
+
+/* Subtle technical grid */
+.ozaki-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        linear-gradient(var(--ozaki-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ozaki-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.65) 45%, transparent 100%);
+}
+
+.ozaki-container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 0 80px;
+}
+
+/* Top bar */
+.ozaki-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    margin-bottom: 44px;
+    border-bottom: 1px solid var(--ozaki-border);
+}
+
+.ozaki-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ozaki-white);
+    text-decoration: none;
+    font-family: 'Space Grotesk', var(--ozaki-page), sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ozaki-brand::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--ozaki-green);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.55);
+}
+
+.ozaki-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.ozaki-header .ozaki-nav a {
+    color: var(--ozaki-grey-light);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+}
+
+.ozaki-header .ozaki-nav a:hover,
+.ozaki-header .ozaki-nav a:focus-visible {
+    color: var(--ozaki-green);
+    border-bottom-color: var(--ozaki-green);
+}
+
+.ozaki-post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ozaki-border);
+    font-size: 13px;
+}
+
+.ozaki-post-footer a {
+    border-bottom: none;
+}
+
+.ozaki-post-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ozaki-page sup {
+    position: relative;
+    top: -0.55em;
+    margin-left: 2px;
+    font-size: 0.65em;
+    font-weight: 500;
+    line-height: 0;
+    color: var(--ozaki-green);
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.45);
+}
+
+/* Headings & prose */
+.ozaki-page h1,
+.ozaki-page h2,
+.ozaki-page h3 {
+    font-family: 'Space Grotesk', var(--ozaki-page), sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-top: 36px;
+    margin-bottom: 14px;
+}
+
+.ozaki-page h1 {
+    margin-top: 0;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+}
+
+.ozaki-page p,
+.ozaki-page ul,
+.ozaki-page ol,
+.ozaki-page blockquote {
+    margin: 0 0 18px;
+}
+
+.ozaki-page ul,
+.ozaki-page ol {
+    padding-left: 22px;
+}
+
+.ozaki-page li {
+    margin-bottom: 8px;
+    color: var(--ozaki-grey-light);
+}
+
+.ozaki-page li::marker {
+    color: var(--ozaki-green);
+}
+
+.ozaki-page a {
+    color: var(--ozaki-green);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(57, 255, 20, 0.35);
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.ozaki-page a:hover,
+.ozaki-page a:focus-visible {
+    color: var(--ozaki-green-bright);
+    border-bottom-color: var(--ozaki-green-bright);
+}
+
+/* Post metadata & ordered post index */
+.ozaki-meta,
+.ozaki-post-date {
+    color: var(--ozaki-grey);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.ozaki-meta {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ozaki-post-list {
+    list-style: decimal;
+    padding-left: 20px;
+    margin: 28px 0 0;
+}
+
+.ozaki-post-list li {
+    padding-left: 8px;
+    margin-bottom: 22px;
+}
+
+.ozaki-post-list li a {
+    font-size: 16px;
+    font-weight: 500;
+    border-bottom: none;
+}
+
+.ozaki-post-list li a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ozaki-post-date {
+    margin-left: 10px;
+}
+
+.ozaki-post-summary {
+    margin: 6px 0 0;
+    color: var(--ozaki-grey);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* Blockquotes & code */
+.ozaki-page blockquote {
+    margin: 24px 0;
+    padding: 12px 18px;
+    border-left: 2px solid var(--ozaki-green);
+    background: var(--ozaki-black-2);
+    color: var(--ozaki-grey-light);
+    font-size: 14px;
+}
+
+.ozaki-page code {
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--ozaki-code-bg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--ozaki-green-bright);
+    font-size: 0.9em;
+}
+
+.ozaki-page pre {
+    margin: 22px 0;
+    padding: 16px;
+    overflow-x: auto;
+    background: var(--ozaki-code-bg);
+    border: 1px solid var(--ozaki-border);
+    border-radius: 4px;
+}
+
+.ozaki-page pre code {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--ozaki-white);
+}
+
+@media (max-width: 700px) {
+    .ozaki-page {
+        padding: 0 18px;
+    }
+
+    .ozaki-container {
+        padding: 28px 0 60px;
+    }
+
+    .ozaki-header {
+        margin-bottom: 32px;
+    }
+}
