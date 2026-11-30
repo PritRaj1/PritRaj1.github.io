@@ -159,7 +159,7 @@ def load_posts(posts_dir: Path) -> list[Post]:
 
 
 def build_site(ozaki_dir: Path, output_dir: Path) -> None:
-    """Render templates into a staging directory first, then swap generated HTML safely."""
+    """Render post and index templates into a staging directory, then sync HTML files."""
     posts_dir = ozaki_dir / "posts"
     env = Environment(
         loader=FileSystemLoader(ozaki_dir),
@@ -210,11 +210,6 @@ def build_site(ozaki_dir: Path, output_dir: Path) -> None:
                 else (output_dir / "index.html")
             )
             shutil.copy2(staged_file, target_file)
-
-        src_css = ozaki_dir / "post.css"
-        dst_css = output_dir / "post.css"
-        if src_css.exists() and src_css.resolve() != dst_css.resolve():
-            shutil.copy2(src_css, dst_css)
 
 
 def main() -> None:

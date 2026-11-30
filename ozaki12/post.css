@@ -1,284 +1,407 @@
-.ozaki-page {
-    --ozaki-black: #020302;
-    --ozaki-black-2: #050705;
-    --ozaki-white: #f4f7f3;
-    --ozaki-grey: #737a73;
-    --ozaki-grey-light: #aeb5ae;
-    --ozaki-grey-dark: #242924;
-    --ozaki-green: #39ff14;
-    --ozaki-green-bright: #70ff54;
-    --ozaki-green-dark: #0c3f08;
-    --ozaki-grid: rgba(57, 255, 20, 0.045);
-    --ozaki-border: rgba(255, 255, 255, 0.08);
-    --ozaki-code-bg: #070a07;
+:root {
+    --bg: #fcfbf8;
+    --surface: #f6f3ed;
+    --code-bg: #f3f0e8;
+    --text: #2f3134;
+    --text-secondary: #52565c;
+    --muted: #7e838a;
+    --accent: #a3721a;
+    --accent-hover: #835a12;
+    --border: #dfdcd5;
+    --border-subtle: #ece9e2;
 
-    position: relative;
-    min-height: 100vh;
-    margin: 0;
-    padding: 0 24px;
-    background: var(--ozaki-black);
-    color: var(--ozaki-white);
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 15px;
-    line-height: 1.75;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    --font-sans:
+        ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto,
+        sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.ozaki-page *,
-.ozaki-page *::before,
-.ozaki-page *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-/* Subtle technical grid */
-.ozaki-page::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background-image:
-        linear-gradient(var(--ozaki-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--ozaki-grid) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.65) 45%, transparent 100%);
+html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-.ozaki-container {
-    max-width: 740px;
+body {
+    max-width: 680px;
     margin: 0 auto;
-    padding: 40px 0 80px;
+    padding: 40px 22px 72px;
 }
 
-/* Top bar */
-.ozaki-header {
+sup {
+    font-size: 0.65em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.45em;
+}
+
+/*Nav*/
+body > header {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    padding-bottom: 20px;
+    align-items: baseline;
+    gap: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
     margin-bottom: 44px;
-    border-bottom: 1px solid var(--ozaki-border);
 }
 
-.ozaki-brand {
+.site-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+.site-title:hover {
+    color: var(--accent);
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9rem;
+}
+
+header nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+header nav a:hover {
+    color: var(--accent);
+}
+
+.ozaki-yt-link,
+.ozaki-inline-yt {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: var(--ozaki-white);
-    text-decoration: none;
-    font-family: 'Space Grotesk', var(--ozaki-page), sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    gap: 5px;
 }
 
-.ozaki-brand::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    background: var(--ozaki-green);
-    box-shadow: 0 0 10px rgba(57, 255, 20, 0.55);
+.ozaki-yt-icon {
+    flex-shrink: 0;
+    color: var(--accent);
 }
 
-.ozaki-nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 12px;
-    letter-spacing: 0.08em;
+/*Header*/
+.ozaki-article-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 30px;
 }
 
-.ozaki-header .ozaki-nav a {
-    color: var(--ozaki-grey-light);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-}
-
-.ozaki-header .ozaki-nav a:hover,
-.ozaki-header .ozaki-nav a:focus-visible {
-    color: var(--ozaki-green);
-    border-bottom-color: var(--ozaki-green);
-}
-
-.ozaki-post-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 44px;
-    padding-top: 20px;
-    border-top: 1px solid var(--ozaki-border);
-    font-size: 13px;
-}
-
-.ozaki-post-footer a {
-    border-bottom: none;
-}
-
-.ozaki-post-footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.ozaki-page sup {
-    position: relative;
-    top: -0.55em;
-    margin-left: 2px;
-    font-size: 0.65em;
-    font-weight: 500;
-    line-height: 0;
-    color: var(--ozaki-green);
-    text-shadow: 0 0 10px rgba(57, 255, 20, 0.45);
-}
-
-/* Headings & prose */
-.ozaki-page h1,
-.ozaki-page h2,
-.ozaki-page h3 {
-    font-family: 'Space Grotesk', var(--ozaki-page), sans-serif;
-    font-weight: 400;
+.ozaki-article-header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.2rem);
+    font-weight: 700;
     letter-spacing: -0.025em;
-    line-height: 1.2;
-    margin-top: 36px;
-    margin-bottom: 14px;
-}
-
-.ozaki-page h1 {
-    margin-top: 0;
-    font-size: clamp(2rem, 4.5vw, 2.75rem);
-}
-
-.ozaki-page p,
-.ozaki-page ul,
-.ozaki-page ol,
-.ozaki-page blockquote {
-    margin: 0 0 18px;
-}
-
-.ozaki-page ul,
-.ozaki-page ol {
-    padding-left: 22px;
-}
-
-.ozaki-page li {
-    margin-bottom: 8px;
-    color: var(--ozaki-grey-light);
-}
-
-.ozaki-page li::marker {
-    color: var(--ozaki-green);
-}
-
-.ozaki-page a {
-    color: var(--ozaki-green);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(57, 255, 20, 0.35);
-    transition:
-        color 0.2s ease,
-        border-color 0.2s ease;
-}
-
-.ozaki-page a:hover,
-.ozaki-page a:focus-visible {
-    color: var(--ozaki-green-bright);
-    border-bottom-color: var(--ozaki-green-bright);
-}
-
-/* Post metadata & ordered post index */
-.ozaki-meta,
-.ozaki-post-date {
-    color: var(--ozaki-grey);
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    line-height: 1.22;
+    margin: 0;
 }
 
 .ozaki-meta {
-    margin-bottom: 28px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+    margin: 8px 0 0;
 }
 
-.ozaki-post-list {
-    list-style: decimal;
-    padding-left: 20px;
-    margin: 28px 0 0;
+.ozaki-body > *:first-child {
+    margin-top: 0;
 }
 
-.ozaki-post-list li {
-    padding-left: 8px;
-    margin-bottom: 22px;
+.ozaki-body p {
+    margin: 0 0 1.25em;
 }
 
-.ozaki-post-list li a {
-    font-size: 16px;
-    font-weight: 500;
-    border-bottom: none;
+.ozaki-body h2 {
+    font-size: 1.32rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin: 2.1em 0 0.65em;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
-.ozaki-post-list li a:hover {
+.ozaki-body h3 {
+    font-size: 1.1rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin: 1.75em 0 0.5em;
+}
+
+.ozaki-body a {
+    color: var(--accent);
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
 }
 
-.ozaki-post-date {
-    margin-left: 10px;
+.ozaki-body a:hover {
+    color: var(--accent-hover);
 }
 
-.ozaki-post-summary {
-    margin: 6px 0 0;
-    color: var(--ozaki-grey);
-    font-size: 13px;
-    line-height: 1.65;
+.ozaki-body strong {
+    font-weight: 600;
+    color: #1f2023;
 }
 
-/* Blockquotes & code */
-.ozaki-page blockquote {
-    margin: 24px 0;
-    padding: 12px 18px;
-    border-left: 2px solid var(--ozaki-green);
-    background: var(--ozaki-black-2);
-    color: var(--ozaki-grey-light);
-    font-size: 14px;
+.ozaki-body ul,
+.ozaki-body ol {
+    margin: 0 0 1.3em;
+    padding-left: 1.4em;
 }
 
-.ozaki-page code {
-    padding: 2px 6px;
-    border-radius: 3px;
-    background: var(--ozaki-code-bg);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    color: var(--ozaki-green-bright);
-    font-size: 0.9em;
+.ozaki-body li {
+    margin-bottom: 0.45em;
 }
 
-.ozaki-page pre {
-    margin: 22px 0;
-    padding: 16px;
-    overflow-x: auto;
-    background: var(--ozaki-code-bg);
-    border: 1px solid var(--ozaki-border);
+.ozaki-body li::marker {
+    color: var(--accent);
+}
+
+.ozaki-body blockquote {
+    position: relative;
+    margin: 1.8em 0;
+    padding: 14px 18px 14px 34px;
+    background: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.68;
+}
+
+.ozaki-body blockquote::before {
+    content: '>';
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 1.68;
+}
+
+.ozaki-body blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.ozaki-body hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.2em 0;
+}
+
+/*Code blocks*/
+.ozaki-body code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    border: 1px solid var(--border-subtle);
+    padding: 1px 5px;
     border-radius: 4px;
 }
 
-.ozaki-page pre code {
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: var(--ozaki-white);
+.ozaki-body pre {
+    margin: 1.5em 0;
+    padding: 14px 16px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow-x: auto;
+    line-height: 1.55;
 }
 
-@media (max-width: 700px) {
-    .ozaki-page {
-        padding: 0 18px;
+.ozaki-body pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+/*Images & Side-by-Side Captions*/
+.ozaki-body img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.6em auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+.ozaki-figure-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    margin: 1.75em 0;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.ozaki-figure-side img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+.ozaki-figure-side figcaption {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.ozaki-figure-side figcaption strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.ozaki-figure-side--caption-left figcaption {
+    order: -1;
+}
+
+.ozaki-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 0.92rem;
+}
+
+.ozaki-body th,
+.ozaki-body td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ozaki-body th {
+    font-weight: 600;
+    background: var(--surface);
+}
+
+/*Footer*/
+.ozaki-article-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+}
+
+.ozaki-article-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.ozaki-article-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+body > footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 28px 18px 56px;
     }
 
-    .ozaki-container {
-        padding: 28px 0 60px;
-    }
-
-    .ozaki-header {
+    body > header {
         margin-bottom: 32px;
     }
+
+    .ozaki-figure-side {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .ozaki-figure-side--caption-left figcaption {
+        order: 0;
+    }
+}
+.post-list {
+    list-style: decimal;
+    padding-left: 22px;
+    margin: 0;
+}
+
+.post-list > li {
+    padding-left: 6px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.post-list > li:last-child {
+    border-bottom: none;
+}
+
+.post-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+}
+
+.post-row a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.post-row a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.post-date {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.post-summary {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 5px 0 0;
 }

@@ -1,25 +1,43 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{% block title %}OZAKI<sup>12</sup>{% endblock %}</title>
-        <link rel="stylesheet" href="post.css" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}OZAKI12{% endblock %}</title>
+        <link rel="stylesheet" href="../post.css" />
     </head>
-    <body class="ozaki-page">
-        <div class="ozaki-container">
-            <header class="ozaki-header">
-                <a class="ozaki-brand" href="index.html">
-                    OZAKI
-                    <sup>12</sup>
+    <body>
+        <header>
+            <a
+                href="../../index.html"
+                style="font-weight: 600; color: var(--text); text-decoration: none"
+            >
+                Prithvi Raj
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a
+                    class="ozaki-yt-link"
+                    href="https://www.youtube.com/@ozaki12"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <svg
+                        class="ozaki-yt-icon"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"
+                        />
+                    </svg>
                 </a>
-                <nav class="ozaki-nav" aria-label="Site navigation">
-                    <a href="index.html">Home</a>
-                    <a href="../../index.html">Prithvi</a>
-                </nav>
-            </header>
+            </nav>
+        </header>
 
-            <main>{% block content %}{% endblock %}</main>
-        </div>
+        <main>{% block content %}{% endblock %}</main>
     </body>
 </html>

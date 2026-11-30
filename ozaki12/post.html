@@ -1,22 +1,16 @@
-{% extends "base.html" %} {% block title %}{{ title }} — OZAKI
-<sup>12</sup>
-{% endblock %} {% block content %}
+{% extends "base.html" %} {% block title %}{{ title }} - OZAKI12{% endblock %} {% block content %}
 <article class="ozaki-post">
-    <header>
+    <header class="ozaki-article-header">
         <h1>{{ title }}</h1>
         <div class="ozaki-meta">
             <time datetime="{{ published_on }}">{{ published_on }}</time>
         </div>
     </header>
 
-    <div class="ozaki-post-body">{{ body_html | safe }}</div>
+    <div class="ozaki-body">{{ body_html | safe }}</div>
 
-    <footer class="ozaki-post-footer">
-        <a href="index.html">
-            ← Back to OZAKI
-            <sup>12</sup>
-        </a>
-        <a href="../../index.html">Prithvi→</a>
+    <footer class="ozaki-article-footer">
+        <a href="index.html">← Back</a>
     </footer>
 </article>
 {% endblock %}

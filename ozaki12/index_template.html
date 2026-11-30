@@ -4,13 +4,16 @@
 <h1>
     OZAKI
     <sup>12</sup>
+    Posts
 </h1>
 
 <ol class="post-list">
     {% for post in posts %}
     <li>
-        <a href="{{ post.slug }}.html">{{ post.title }}</a>
-        <span class="post-date">{{ post.published_on.isoformat() }}</span>
+        <div class="post-row">
+            <a href="{{ post.slug }}.html">{{ post.title }}</a>
+            <span class="post-date">{{ post.published_on.isoformat() }}</span>
+        </div>
         {% if post.summary %}
         <p class="post-summary">{{ post.summary }}</p>
         {% endif %}
