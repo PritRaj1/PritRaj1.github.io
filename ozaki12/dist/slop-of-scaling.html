@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>The slop of scaling - OZAKI12</title>
+        <link rel="stylesheet" href="../post.css" />
+    </head>
+    <body>
+        <header>
+            <a
+                href="../../index.html"
+                style="font-weight: 600; color: var(--text); text-decoration: none"
+            >
+                Prithvi Raj
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a
+                    class="ozaki-yt-link"
+                    href="https://www.youtube.com/@ozaki12"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <svg
+                        class="ozaki-yt-icon"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"
+                        />
+                    </svg>
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <article class="ozaki-post">
+                <header class="ozaki-article-header">
+                    <h1>The slop of scaling</h1>
+                    <div class="ozaki-meta">
+                        <time datetime="2026-11-17">2026-11-17</time>
+                    </div>
+                </header>
+
+                <div class="ozaki-body">
+                    <p>
+                        Before diving into more technically advanced ideas, it&rsquo;s worth
+                        covering the key arguments
+                        <strong><em>against</em></strong>
+                        our approach to AI as members of the OZAKI¹² initiative.
+                    </p>
+                    <p>This issue will present the following arguments:</p>
+                    <ol>
+                        <li>
+                            Scaling is formulaic, both in terms of the Transformer model itself and
+                            the hardware accelerators backing it.
+                        </li>
+                        <li>
+                            Scaling is useful, R&amp;D is time-consuming. Over years, scaling has
+                            outpaced innovation because corporations have more cash than moxy.
+                        </li>
+                        <li>
+                            OZAKI¹² is pushing for a different approach - identifying the best
+                            representation per data modality, both in terms of hardware and
+                            inductive bias.
+                        </li>
+                    </ol>
+                    <hr />
+                    <h3 id="algorithm-standardisation">Algorithm standardisation</h3>
+                    <p>
+                        In recent history, the key approach to improving fidelity in AI has been
+                        scaling the Transformer architecture. The Transformer model&rsquo;s
+                        components, in particular the Attention mechanism
+                        <a href="https://arxiv.org/abs/1706.03762">(Vaswani et al., 2017)</a>
+                        , are highly data-parallel and versatile when fed enough data.
+                    </p>
+                    <p>
+                        You might have read the seminal work by OpenAI,
+                        <a href="https://arxiv.org/abs/2001.08361">scaling laws,</a>
+                        which transformed deep learning from a trial-and-error, honed research craft
+                        into a
+                        <strong>slop sprint science.</strong>
+                    </p>
+                    <p>
+                        Specifically, scaling laws revealed a smooth power-law relationship between:
+                    </p>
+                    <ul>
+                        <li>transformer model size</li>
+                        <li>dataset size</li>
+                        <li>compute budget</li>
+                    </ul>
+                    <p>
+                        Scaling a standardised, well-established model is much easier than
+                        hand-crafting bespoke alternatives, especially when they&rsquo;re difficult
+                        to parallelise. It&rsquo;s more efficient to scale highly-parallel
+                        algorithms on more hardware, than give iterative ones, (like recurrent
+                        neural networks or numerical solvers), more time to run.
+                    </p>
+                    <p>Scaling laws allow you to:</p>
+                    <ul>
+                        <li>
+                            maximise utilisation for the hardware you&rsquo;ve already spent capex
+                            on
+                        </li>
+                        <li>
+                            scale in a formulaic way by buying more of the latest + greatest chips
+                        </li>
+                        <li>prove to creditors that there&rsquo;s an end goal to all this 💩</li>
+                    </ul>
+                    <blockquote>
+                        <p><strong>Greedy with your hardware usage. Not time spent.</strong></p>
+                        <p>
+                            The Chinchilla scaling laws
+                            <a href="https://arxiv.org/abs/2203.15556">(Hoffman et al., 2022)</a>
+                            present training loss curves over FLOP budgets for a sweep of model
+                            sizes, carving out a clear compute-optimal frontier.
+                        </p>
+                        <p>
+                            <img alt="Chinchilla scaling laws" src="../../images/chinchilla.png" />
+                        </p>
+                    </blockquote>
+                    <hr />
+                    <h3 id="hardware-standardisation">Hardware standardisation</h3>
+                    <p>
+                        We&rsquo;ll cover Attention more in the next issue, but the most important
+                        point for scaling is that all Transformer components are
+                        <em>matmul-heavy,</em>
+                        which is standard to scale on existing chip architectures.
+                    </p>
+                    <blockquote>
+                        <p>
+                            Matrix multiplication is &gt;90% of the FLOPS for training large models
+                        </p>
+                    </blockquote>
+                    <p>
+                        New chips are almost always designed around something known as the systolic
+                        array architecture, (e.g. NVIDIA Tensor Cores, Google TPU MXUs). This is a
+                        grid of processing elements (PEs) that perform the individual
+                        multiply-accumulate (MAC) operations that make up a matrix multiplication.
+                    </p>
+                    <p>
+                        Since the systolic array is theoretically designed to achieve near peak
+                        throughput on matrix multiplication, there&rsquo;s little room to innovate.
+                        It&rsquo;s well established and boring compared to the more bespoke hardware
+                        engineering you might see in the wild, (e.g. for high-frequency trading).
+                    </p>
+                    <p>
+                        The optimisations available for general-purpose AI accelerators are
+                        difficult to argue on, and typically come down to known trade-offs in
+                        targetted workload type, (examples can be found in this
+                        <a href="https://arxiv.org/abs/1703.09039">2017 tutorial</a>
+                        ).
+                    </p>
+                    <p>So scaling general-purpose AI chips is about:</p>
+                    <ul>
+                        <li>
+                            <strong>Compute scaling:</strong>
+                            packing more systolic arrays onto a single piece of silicon, (typically
+                            with transistor density)
+                        </li>
+                        <li>
+                            <strong>On-chip memory scaling:</strong>
+                            More SRAM to keep intermediates (e.g. partially-finished sums,
+                            &lsquo;pre-fused&rsquo; output tiles) close to compute to minimise
+                            movement
+                        </li>
+                        <li>
+                            <strong>Off-chip memory scaling:</strong>
+                            More HBM capacity and bandwidth to feed the chip from larger off-die
+                            DRAM, (since weights, activations, KV caches are generally too large for
+                            SRAM)
+                        </li>
+                        <li>
+                            <strong>Interconnect scaling:</strong>
+                            lower latency between chips to improve the economics of cluster scaling
+                            vs transistor scaling, (chips can talk to each other almost as if they
+                            were packed on the same die using optics with high signal integrity)
+                        </li>
+                    </ul>
+                    <blockquote>
+                        <p>Even the dataflow of a systolic array is practically standardised 👇</p>
+                        <p>
+                            <strong>
+                                Weight Stationary
+                                <a href="https://github.com/eevaain/tiny-tpu-old">
+                                    (eevaain, 2023)
+                                </a>
+                            </strong>
+                        </p>
+                        <p>
+                            Weights are preloaded and held inside the processing elements (PEs),
+                            while input activations are streamed through for multiply-accumulate.
+                        </p>
+                        <p>
+                            Weight stationary is typically optimal for the matrix sizes used in deep
+                            learning.
+                        </p>
+                        <p>
+                            It minimises data movement and requires half the input bandwidth of
+                            <em>output stationary -</em>
+                            since that requires both the weights and activations to be streamed in,
+                            while output elements/partial sums are accumulated in-place, then
+                            drained from the array.
+                        </p>
+                        <p><img alt="Systolic array dataflow" src="../../images/systolic.gif" /></p>
+                    </blockquote>
+                    <hr />
+                    <h3 id="compiler-standardisation">Compiler Standardisation</h3>
+                    <p>
+                        To understand the amount of complexity that gets sidestepped by
+                        standardising the algorithm and hardware that you&rsquo;re using, it&rsquo;s
+                        worth reading my
+                        <a href="./compiler-walkthrough.html">
+                            walkthrough of a typical general-purpose compiler lowering path
+                        </a>
+                        .
+                    </p>
+                    <p>
+                        It gets complicated quickly, feel free to skim, but show-and-tell is the
+                        best way to outline the trade-offs that comes from platforming R&amp;D vs
+                        standard models with your compiler.
+                    </p>
+                    <blockquote>
+                        <p>
+                            <em>
+                                If you know beforehand that your program just uses
+                                <a
+                                    href="https://jax-ml.github.io/scaling-book/inference/?trk=public_post_comment-text#what-do-we-actually-want-to-optimize"
+                                >
+                                    Transformer inference
+                                </a>
+                                , how versatile does your compiler need to be?
+                            </em>
+                        </p>
+                    </blockquote>
+                    <hr />
+                    <h3 id="thinking-standardisation">Thinking standardisation</h3>
+                    <p>This is generally the dominant belief in AI.</p>
+                    <p>
+                        General-purpose, compute-scalable methods consistently outperform
+                        human-designed, domain-specific rules over time:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>
+                                <a href="https://en.wikipedia.org/wiki/Bitter_lesson">
+                                    Bitter lesson - Wikipedia
+                                </a>
+                            </strong>
+                            —
+                            <em>
+                                The Bitter Lesson: Richard Sutton arguing for general-purpose
+                                methods like search.
+                            </em>
+                        </li>
+                    </ul>
+                    <p>
+                        It makes logical and economic sense to avoid devoting resources to problems
+                        that might get solved by scale alone. In fact, many of the emergent
+                        capabilities in LLMs can&rsquo;t even manifest without scale.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>
+                                <a
+                                    href="https://youtu.be/dbo3kNKPaUA?si=_GtfbkN0edWIO20z&amp;t=2744"
+                                >
+                                    Large Language Models (in 2023) - Hyung Won Chung
+                                </a>
+                            </strong>
+                            —
+                            <strong>44:58–49:01 -</strong>
+                            OpenAI researcher
+                            <a href="https://hwchung2.github.io/">Hyung Won Chung</a>
+                            wraps up his 2023 state of LLMs talk by summarising how AI has steadily
+                            replaced engineered components with learned ones - embracing Richard
+                            Sutton&rsquo;s &ldquo;Bitter Lesson&rdquo;.
+                        </li>
+                    </ul>
+                    <hr />
+                    <h3 id="so-why-is-ozaki12-doing-things-different">
+                        So why is OZAKI¹² doing things different?
+                    </h3>
+                    <p>I take the following issues with the bitter lesson:</p>
+                    <ol>
+                        <li>
+                            The bitter lesson is drawn from domains with effectively unlimited data,
+                            (language, vision, games with simulators).
+                        </li>
+                        <li>
+                            The complexity of scientific phenomena is such that underlying
+                            relationships aren&rsquo;t always discoverable by data-driven methods
+                            alone.
+                        </li>
+                        <li>
+                            There&rsquo;s a difference between scaling a system and understanding
+                            one. I&rsquo;d rather embed the secrets of natural language, the
+                            dynamics of protein folding, and the geometry of intelligence into a
+                            model than start from scratch and arrive at a worse understanding.
+                        </li>
+                        <li>
+                            We can&rsquo;t always increase the amount of data that we have, but we
+                            can certainly increase the amount of knowledge we have using data-driven
+                            means. This is called scientific discovery.
+                        </li>
+                        <li>
+                            Denying our curiosity around representation is accepting that at some
+                            scale and with some specifics (e.g. decoder-only), the Transformer
+                            architecture is enough to replicate spoken word and all of its nuance
+                            without questioning why.
+                        </li>
+                    </ol>
+                    <blockquote>
+                        <p>Is that something you&rsquo;re willing to accept?</p>
+                    </blockquote>
+                    <p>I have no credibility to waste anyway.</p>
+                    <p>On with the pursuit.</p>
+                    <h1 id="-ozaki12">- OZAKI¹²</h1>
+                    <p>
+                        <img alt="Richard Sutton X post" src="../../images/x-post.png" />
+                        <em>
+                            Interestingly enough: a recent tweet might suggest that Richard Sutton
+                            no longer subscribes to the &ldquo;Bitter Lesson&rdquo; at the time of
+                            writing.
+                        </em>
+                    </p>
+                </div>
+
+                <footer class="ozaki-article-footer">
+                    <a href="index.html">← Back</a>
+                </footer>
+            </article>
+        </main>
+    </body>
+</html>

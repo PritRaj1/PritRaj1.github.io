@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AI is NOTHING without Bias - OZAKI12</title>
+        <link rel="stylesheet" href="../post.css" />
+    </head>
+    <body>
+        <header>
+            <a
+                href="../../index.html"
+                style="font-weight: 600; color: var(--text); text-decoration: none"
+            >
+                Prithvi Raj
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a
+                    class="ozaki-yt-link"
+                    href="https://www.youtube.com/@ozaki12"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <svg
+                        class="ozaki-yt-icon"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"
+                        />
+                    </svg>
+                </a>
+            </nav>
+        </header>
+
+        <main>
+            <article class="ozaki-post">
+                <header class="ozaki-article-header">
+                    <h1>AI is NOTHING without Bias</h1>
+                    <div class="ozaki-meta">
+                        <time datetime="2026-11-30">2026-11-30</time>
+                    </div>
+                </header>
+
+                <div class="ozaki-body">
+                    <h3 id="representation-first">Representation First</h3>
+                    <p><em>The OZAKI¹² approach to AI</em></p>
+                    <p>
+                        Last issue: we covered the core arguments for standardisation and scaling.
+                    </p>
+                    <p>
+                        While the issue was Transformer-focused, we barely even touched the
+                        Attention mechanism itself - how and why it works so well for a wide variety
+                        of data modalities when trained with enough data.
+                    </p>
+                    <p>We&rsquo;re fixing that today!</p>
+                    <p>
+                        The Transformer&rsquo;s building blocks have been studied in depth by much
+                        more qualified people - usually as it relates to natural language and the
+                        doctrine of linear algebra.
+                    </p>
+                    <blockquote>
+                        <p>
+                            <strong>
+                                <a
+                                    href="https://transformer-circuits.pub/2021/framework/index.html"
+                                >
+                                    A Mathematical Framework for Transformer Circuits
+                                </a>
+                            </strong>
+                            -
+                            <em>Nelson Elhage∗†</em>
+                        </p>
+                        <p>
+                            Early teachings from the mechanistic interpretability community on the
+                            nature of a Transformer&rsquo;s building blocks, using standard
+                            constructs from linear algebra, (which underpins most, if not all, of
+                            computer science)
+                        </p>
+                    </blockquote>
+                    <p>
+                        Instead, OZAKI¹² subscribes to an alternative philosophy more typical of
+                        <strong><em>old-skool engineering</em></strong>
+                        . We&rsquo;ll be approaching computational methods from a perspective
+                        that&rsquo;s more tuned for
+                        <strong><em>Real and Functional Analysis,</em></strong>
+                        instead of numerics and matrices
+                        <strong><em>.</em></strong>
+                    </p>
+                    <p>
+                        This is a stricter, more rigorous toolkit that&rsquo;s usually applied at
+                        the edge of science and academia, where the incompleteness of school-boy
+                        maths does more harm than good.
+                    </p>
+                    <p>
+                        It&rsquo;s not usually covered as a module in undergraduate engineering, (at
+                        least where I&rsquo;m from), but once you open the door, there&rsquo;s no
+                        going back. We&rsquo;ll avoid written maths as much as possible in the
+                        OZAKI¹² newsletter, but my taste in algorithms is generally informed by
+                        Analysis, so it would be wrong to not mention it.
+                    </p>
+                    <p>
+                        <em>
+                            You don&rsquo;t need to study Analysis to read OZAKI¹², but if you want
+                            the complete picture on what we know about our universe, you&rsquo;ll
+                            have to do the proofs yourself! The best books for self-study are
+                            debated, but I&rsquo;m personally learning with:
+                        </em>
+                    </p>
+                    <ul>
+                        <li>
+                            <em>
+                                <a href="https://teorth.github.io/tao-web/analysis-i.html">
+                                    Tao&rsquo;s Analysis I/II
+                                </a>
+                                - comprehensive and complete, covering everything starting from the
+                                axioms and how to approach mathematical proofs and reasoning
+                            </em>
+                        </li>
+                        <li>
+                            <em>
+                                <a
+                                    href="https://www.abebooks.com/products/isbn/9780792338499?ref_=pd_detail-1-d_0"
+                                >
+                                    Lebedev&rsquo;s Functional Analysis
+                                </a>
+                                - applied to structural mechanics and materials, with worked PDE and
+                                conservation law examples with bonus philosophical excerpts related
+                                to key results and their implications
+                            </em>
+                        </li>
+                    </ul>
+                    <p>
+                        With that out of the way, let&rsquo;s unpack the core problem that industry
+                        likes to ignore.
+                    </p>
+                    <hr />
+                    <h3 id="scientific-machine-learning">Scientific Machine Learning</h3>
+                    <p><em>Attention is all you need?</em></p>
+                    <p>
+                        On my
+                        <strong><em>&lsquo;axes of big big problems&rsquo;</em></strong>
+                        , we have two resources at our disposal to model said problems: acquired
+                        human knowledge, and acquired data:
+                    </p>
+                    <style>
+                        .ml-plot-container {
+                            width: 100%;
+                            max-width: 420px;
+                            margin: 2rem auto;
+                        }
+
+                        .ml-plot {
+                            display: block;
+                            width: 100%;
+                            height: auto;
+                            overflow: visible;
+                        }
+
+                        .ml-plot .ax {
+                            stroke: currentColor;
+                            stroke-width: 1;
+                            fill: none;
+                        }
+
+                        .ml-plot .ax-arr {
+                            fill: currentColor;
+                        }
+
+                        .ml-plot .ax-label {
+                            fill: currentColor;
+                            font-size: 10px;
+                            opacity: 0.7;
+                        }
+
+                        .ml-plot .pt {
+                            fill: #39ff14;
+                        }
+
+                        .ml-plot .pt-name {
+                            fill: currentColor;
+                            font-size: 9px;
+                            font-weight: 600;
+                        }
+
+                        .ml-plot .pt-ex {
+                            fill: currentColor;
+                            font-size: 8px;
+                            opacity: 0.65;
+                        }
+                    </style>
+
+                    <figure class="ml-plot-container">
+                        <svg
+                            class="ml-plot"
+                            viewBox="0 0 280 200"
+                            xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"
+                            role="img"
+                            aria-label="Knowledge versus data: physics-based models, scientific ML, and LLMs"
+                        >
+                            <defs>
+                                <marker
+                                    id="ml-arrow"
+                                    viewBox="0 0 10 10"
+                                    refX="9"
+                                    refY="5"
+                                    markerWidth="5"
+                                    markerHeight="5"
+                                    orient="auto"
+                                >
+                                    <path d="M0,0 L10,5 L0,10 z" class="ax-arr" />
+                                </marker>
+                            </defs>
+
+                            <line
+                                x1="28"
+                                y1="175"
+                                x2="265"
+                                y2="175"
+                                class="ax"
+                                marker-end="url(#ml-arrow)"
+                            />
+
+                            <line
+                                x1="28"
+                                y1="175"
+                                x2="28"
+                                y2="12"
+                                class="ax"
+                                marker-end="url(#ml-arrow)"
+                            />
+
+                            <text x="146" y="193" text-anchor="middle" class="ax-label">data</text>
+
+                            <text
+                                x="12"
+                                y="95"
+                                text-anchor="middle"
+                                class="ax-label"
+                                transform="rotate(-90 12 95)"
+                            >
+                                knowledge
+                            </text>
+
+                            <circle cx="55" cy="32" r="3" class="pt" />
+
+                            <text x="62" y="35" class="pt-name">F = ma, Maxwell's eqs</text>
+
+                            <text x="62" y="48" class="pt-ex">closed-form, no data needed</text>
+
+                            <circle cx="138" cy="98" r="3" class="pt" />
+
+                            <text x="145" y="101" class="pt-name">scientific ML</text>
+
+                            <text x="145" y="114" class="pt-ex">fluids, materials,</text>
+
+                            <text x="145" y="126" class="pt-ex">drug discovery</text>
+
+                            <circle cx="232" cy="160" r="3" class="pt" />
+
+                            <text x="226" y="147" text-anchor="end" class="pt-name">
+                                LLMs, image models
+                            </text>
+
+                            <text x="226" y="159" text-anchor="end" class="pt-ex">
+                                internet-scale data, no priors
+                            </text>
+                        </svg>
+                    </figure>
+                    <p>
+                        LLMs pick up natural language without anyone writing down the dynamics of
+                        speech. This is generally the point of deep learning as an endeavour,
+                        compensating for a lack of knowledge with nearly unlimited (potentially
+                        web-scale) data.
+                    </p>
+                    <p>
+                        The opposite end of the axes is for known relationships and equations.
+                        Numerical solvers, which evolve closed-form equations starting from some set
+                        of initial conditions. These are often more established,
+                        explainable/transparent, accurate, and generalisable.(*)
+                    </p>
+                    <blockquote>
+                        <p>Newtonian mechanics get you to the Moon and back 🚀</p>
+                    </blockquote>
+                    <p>
+                        <em>
+                            (*) Although they&rsquo;re typically slower due to being iterative.
+                            Neural networks are highly parallelisable, and you want to be greedy
+                            with your hardware usage, not your time spent. But in this case, the
+                            economics of science make you more focused on guarantees than speed -
+                            you can&rsquo;t afford to be wrong or inaccurate.
+                        </em>
+                    </p>
+                    <p>
+                        However, the vast majority of scientific phenomena lives somewhere in the
+                        middle. Partial knowledge, partial data, (obtained via lab setups, physical
+                        surrogates, sensors, expensive sims, etc.). Embedding that partial knowledge
+                        into a neural network is scientific machine learning, and it&rsquo;s
+                        non-negotiable when optimising for:
+                    </p>
+                    <ul>
+                        <li>parameter and data efficiency</li>
+                        <li>explainability and discoverability</li>
+                        <li>accuracy and guarantee</li>
+                        <li>generalisation</li>
+                        <li>cost</li>
+                    </ul>
+                    <p>
+                        So when we talk
+                        <em>bias</em>
+                        in the context of OZAKI¹², unless otherwise stated, we&rsquo;re typically
+                        dealing in:
+                    </p>
+                    <ol>
+                        <li>Observational biases - training examples</li>
+                        <li>Learning biases - knowledge embedded through a training criterion</li>
+                        <li>Inductive biases - knowledge embedded through model architecture</li>
+                    </ol>
+                    <p>
+                        Learning biases are typically crafted by domain experts, (which I am not).
+                    </p>
+                    <p>
+                        Physics-informed neural networks
+                        <a href="https://arxiv.org/abs/1711.10561">(Raissi et al., 2017)</a>
+                        are the canonical example, incorporating learning biases through additional
+                        physics-based losses beyond the otherwise &lsquo;data-mismatch-only&rsquo;
+                        training criterion (e.g. l2 error). These are guided by the differential
+                        equations governing the system, (which high-performance autodifferentation
+                        (AD) libraries make computationally tractable; e.g., jax.grad).
+                    </p>
+                    <p>
+                        Inductive biases and
+                        <strong><em>representation</em></strong>
+                        is the game that OZAKI¹² plays.
+                    </p>
+                    <p>Below are some specific examples to prove how powerful inductive bias is.</p>
+                    <blockquote>
+                        <p>This is where Attention fails. Code attached.</p>
+                    </blockquote>
+                    <hr />
+                    <h3 id="neural-operators">Neural Operators</h3>
+                    <p><em>Inductive bias for the physical world</em></p>
+                </div>
+
+                <footer class="ozaki-article-footer">
+                    <a href="index.html">← Back</a>
+                </footer>
+            </article>
+        </main>
+    </body>
+</html>

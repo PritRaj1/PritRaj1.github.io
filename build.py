@@ -16,6 +16,9 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", flags=re.DOTALL)
+RAW_HTML_BLOCK_RE = re.compile(
+    r"(?is)(?:<style\b[^>]*>.*?</style>\s*)*<figure\b[^>]*>.*?</figure>"
+)
 
 
 class _TextExtractor(HTMLParser):
@@ -100,9 +103,17 @@ def parse_date_value(value: Any, fallback: date) -> date:
 
 
 def render_markdown(markdown_text: str) -> str:
-    """Render Markdown to HTML using Python-Markdown."""
-    return markdown.markdown(
-        markdown_text,
+    raw_blocks: list[str] = []
+
+    def _stash(match: re.Match[str]) -> str:
+        idx = len(raw_blocks)
+        raw_blocks.append(match.group(0).strip())
+        return f"\n\nOZAKIRAWHTMLBLOCK{idx}ENDTOKEN\n\n"
+
+    protected_markdown = RAW_HTML_BLOCK_RE.sub(_stash, markdown_text)
+
+    rendered = markdown.markdown(
+        protected_markdown,
         extensions=[
             "extra",
             "fenced_code",
@@ -111,6 +122,16 @@ def render_markdown(markdown_text: str) -> str:
             "toc",
         ],
     )
+
+    for idx, block in enumerate(raw_blocks):
+        token = f"OZAKIRAWHTMLBLOCK{idx}ENDTOKEN"
+        rendered = re.sub(
+            rf"(?:<p>\s*)?{re.escape(token)}(?:\s*</p>)?",
+            lambda _m, b=block: b,
+            rendered,
+        )
+
+    return rendered
 
 
 def derive_summary(body_html: str, max_chars: int = 180) -> str:
@@ -154,7 +175,7 @@ def load_posts(posts_dir: Path) -> list[Post]:
             )
         )
 
-    posts.sort(key=lambda p: (p.published_on, p.slug), reverse=True)
+    posts.sort(key=lambda p: (p.published_on, p.slug), reverse=False)
     return posts
 
 
