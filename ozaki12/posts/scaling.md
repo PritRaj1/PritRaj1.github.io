@@ -1,8 +1,8 @@
 ---
 title: "The slop of scaling"
 slug: "slop-of-scaling"
-date: "2026-11-17"
-summary: "Before diving into more technically advanced ideas, it's worth covering the key arguments against our approach to AI as members of the OZAKI¹² initiative."
+date: "2026-12-01"
+summary: "Key arguments against our bespoke approach to AI as members of the OZAKI¹² initiative, covering standardisation, scaling, and hardware."
 ---
 
 Before diving into more technically advanced ideas, it's worth covering the key arguments ***against*** our approach to AI as members of the OZAKI¹² initiative.
@@ -92,11 +92,11 @@ This is generally the dominant belief in AI.
 
 General-purpose, compute-scalable methods consistently outperform human-designed, domain-specific rules over time:
 
-* **[Bitter lesson - Wikipedia](https://en.wikipedia.org/wiki/Bitter_lesson)** — *The Bitter Lesson: Richard Sutton arguing for general-purpose methods like search.*
+* **[Bitter lesson - Wikipedia](https://en.wikipedia.org/wiki/Bitter_lesson)** - *The Bitter Lesson: Richard Sutton arguing for general-purpose methods like search.*
 
 It makes logical and economic sense to avoid devoting resources to problems that might get solved by scale alone. In fact, many of the emergent capabilities in LLMs can't even manifest without scale.
 
-* **[Large Language Models (in 2023) - Hyung Won Chung](https://youtu.be/dbo3kNKPaUA?si=_GtfbkN0edWIO20z&t=2744)** — **44:58–49:01 -** OpenAI researcher [Hyung Won Chung](https://hwchung2.github.io/) wraps up his 2023 state of LLMs talk by summarising how AI has steadily replaced engineered components with learned ones - embracing Richard Sutton's "Bitter Lesson".
+* **[Large Language Models (in 2023) - Hyung Won Chung](https://youtu.be/dbo3kNKPaUA?si=_GtfbkN0edWIO20z&t=2744)** - **44:58–49:01 -** OpenAI researcher [Hyung Won Chung](https://hwchung2.github.io/) wraps up his 2023 state of LLMs talk by summarising how AI has steadily replaced engineered components with learned ones - embracing Richard Sutton's "Bitter Lesson".
 
 ---
 

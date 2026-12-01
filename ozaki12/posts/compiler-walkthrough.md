@@ -1,9 +1,11 @@
 ---
-title: "Compiler walkthrough"
+title: "Compiler walkthrough (unfinished)"
 slug: "compiler-walkthrough"
-date: "2026-11-17"
-summary: "An (over)simplified walkthrough of a general-purpose MLIR compiler lowering path—from Python and StableHLO through linalg, affine, and memref bufferisation."
+date: "2026-12-01"
+summary: "An (over)simplified walkthrough of a general-purpose MLIR compiler lowering path."
 ---
+
+**WORK IN PROGRESS**
 
 Compiler engineering is painful, and every head must bow.
 

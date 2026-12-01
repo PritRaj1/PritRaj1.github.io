@@ -148,6 +148,24 @@ a.card strong {
     opacity: 1;
 }
 
+a.card:nth-of-type(even) {
+    margin: 16px 45px 16px 0;
+}
+
+a.card:nth-of-type(even)::after {
+    left: auto;
+    right: -6px;
+    border-left: none;
+    border-bottom: none;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+}
+
+a.card:nth-of-type(even) .cat {
+    left: auto;
+    right: -46px;
+}
+
 .exp-row {
     width: 100%;
     padding: 12px 0;

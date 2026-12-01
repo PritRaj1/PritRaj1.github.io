@@ -1,9 +1,11 @@
 ---
-title: "AI is NOTHING without Bias"
+title: "AI is NOTHING without Bias (unfinished)"
 slug: "inductive-bias"
-date: "2026-11-30"
-summary: "Last issue: we covered the core arguments for standardisation and scaling. While the issue was Transformer-focused, we barely even touched the Attention mechanism itself - how and why it works so well for a wide variety of data modalities when trained with enough data."
+date: "2026-12-10"
+summary: "Into to scientific machine learning and inductive bias."
 ---
+
+**WORK IN PROGRESS**
 
 ### Representation First
 
