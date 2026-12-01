@@ -32,7 +32,7 @@ It's not usually covered as a module in undergraduate engineering, (at least whe
 *You don't need to study Analysis to read OZAKI¹², but if you want the complete picture on what we know about our universe, you'll have to do the proofs yourself! The best books for self-study are debated, but I'm personally learning with:*
 
 - *[Tao's Analysis I/II](https://teorth.github.io/tao-web/analysis-i.html) - comprehensive and complete, covering everything starting from the axioms and how to approach mathematical proofs and reasoning*
-- *[Lebedev's Functional Analysis](https://www.abebooks.com/products/isbn/9780792338499?ref_=pd_detail-1-d_0) - applied to structural mechanics and materials, with worked PDE and conservation law examples with bonus philosophical excerpts related to key results and their implications*
+- *[Lebedev's Functional Analysis](https://www.abebooks.com/products/isbn/9780792338499?ref_=pd_detail-1-d_0) - applied to structural mechanics and materials, with worked PDE and conservation law examples, and bonus philosophical excerpts related to key results and their implications*
 
 With that out of the way, let's unpack the core problem that industry likes to ignore.
 
