@@ -51,14 +51,14 @@ We'll cover Attention more in the next issue, but the most important point for s
 
 New chips are almost always designed around something known as the systolic array architecture, (e.g. NVIDIA Tensor Cores, Google TPU MXUs). This is a grid of processing elements (PEs) that perform the individual multiply-accumulate (MAC) operations that make up a matrix multiplication.
 
-Since the systolic array is theoretically designed to achieve near peak throughput on matrix multiplication, there's little room to innovate. It's well established and boring compared to the more bespoke hardware engineering you might see in the wild, (e.g. for high-frequency trading).
+Since the systolic array is theoretically designed to achieve near peak throughput on matrix multiplication, there's little room to innovate on logic. It's well established and boring compared to the more bespoke hardware engineering you might see in the wild, (e.g. for high-frequency trading).
 
 The optimisations available for general-purpose AI accelerators are difficult to argue on, and typically come down to known trade-offs in targetted workload type, (examples can be found in this [2017 tutorial](https://arxiv.org/abs/1703.09039)).
 
 So scaling general-purpose AI chips is about:
 
 * **Compute scaling:** packing more systolic arrays onto a single piece of silicon, (typically with transistor density)
-* **On-chip memory scaling:** More SRAM to keep intermediates (e.g. partially-finished sums, 'pre-fused' output tiles) close to compute to minimise movement
+* **On-chip memory scaling:** More SRAM to keep intermediates (e.g. partially-finished sums, 'pre-fused' output tiles) close to compute and minimise movement
 * **Off-chip memory scaling:** More HBM capacity and bandwidth to feed the chip from larger off-die DRAM, (since weights, activations, KV caches are generally too large for SRAM)
 * **Interconnect scaling:** lower latency between chips to improve the economics of cluster scaling vs transistor scaling, (chips can talk to each other almost as if they were packed on the same die using optics with high signal integrity)
 
