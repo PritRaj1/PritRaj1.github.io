@@ -36,7 +36,7 @@ It's like a construction toolkit, used in noteworthy projects like:
 * [XLA](https://openxla.org/xla): what JAX compiles with
 * [IREE](https://iree.dev/): a comprehensive compiler + runtime that supports a broad range of hardware and machine learning frameworks
 
-We'll walk through a typical lowering path to develop familiarity with MLIR-like compilers, mostly because my preferred toolkit generally involved some mix of:
+We'll walk through a typical lowering path to develop familiarity with MLIR-like compilers, mostly because my preferred toolkit generally involves some mix of:
 
 * [JAX:](https://docs.jax.dev/en/latest/) high-performance array programming and autodifferentiation (AD) for bespoke models/scientific computing. With [NNX](https://flax.readthedocs.io/en/latest/nnx_basics.html), [Grain](https://github.com/google/grain), and [Orbax](orbax.readthedocs.io/en/latest/) to abstract away multi-device neural network design, data loading, and model checkpointing.
 * **Julia [Reactant](https://enzymead.github.io/Reactant.jl/stable/):** an XLA compiler for [Julia](https://julialang.org/), which is more performant and functional-programmable than Python (speed of C, high-level mathematical syntax). Often paired with [Enzyme](https://github.com/EnzymeAD) for first-class (bleeding-edge) AD performance - not quite available through JAX for deep learning yet.
@@ -79,9 +79,9 @@ StableHLO has ~**100 different named operations.** These can be combined in many
 
 ### Optimisation dialect 1: `linalg`
 
-Due to the vast (near-infinite) amount of patterns that can be formed this way, it's **impossible to hand-write optimised kernels for every arrangement,** so unlike a hard-coded (single-program) LLM lowering path or inference engine with hand-crafted CUDA kernels, we need another IR that lends itself better to general optimisations.
+Due to the vast (near-infinite) amount of patterns that can be formed this way, it's **impossible to hand-write optimised kernels for every arrangement,** so unlike a hard-coded (single-program) LLM lowering path or inference engine with hand-crafted CUDA kernels, we need another IR that lends itself better to general, open-ended optimisations.
 
-So this is where the real complexity starts to come in: iteration space and [polyhedral-like optimisations](http://polyhedral.info/). I'm grateful to have been walked through this by a compiler legend, and [this blog](https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/) can provide more comprehensive details on the history and core ideas, but the key idea is that a generic representation is indeed available, because...
+So this is where the real complexity starts to come in: iteration space and [polyhedral-like optimisations](http://polyhedral.info/). I'm grateful to have been walked through this by a compiler legend, and [this blog](https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/) can provide more context on the history and core ideas, but the key idea is that a generic representation is indeed available, because...
 
 > Most of machine learning is just loops
 
