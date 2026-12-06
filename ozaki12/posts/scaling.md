@@ -11,7 +11,7 @@ This issue will present the following arguments:
 
 1. Scaling is formulaic, both in terms of the Transformer model itself and the hardware accelerators backing it.
 2. Scaling is useful, R&D is time-consuming. Over years, scaling has outpaced innovation because corporations have more cash than moxy.
-3. OZAKI¹² is pushing for a different approach - identifying the best representation per data modality, both in terms of hardware and inductive bias.
+3. OZAKI¹² is pushing for a different approach - identifying the best representation per data modality, both in terms of hardware and inductive bias, whilst retaining ease-of-use, hardware-scalability, and competitive performance.
 
 ---
 
