@@ -213,3 +213,21 @@ Below are some specific examples to prove how powerful inductive bias is.
 ### Neural Operators
 
 *Inductive bias for the physical world*
+
+Where standard neural networks map between fixed discretisations, $\mathbb{R}^n \to \mathbb{R}^m$, neural operators [(arXiv 2108.08481)](https://arxiv.org/abs/210.08481) map between *infinite-dimensional function spaces:*
+
+$$
+\mathcal{A}(D; \mathbb{R}^{d_a})\to \mathcal{U}(D; \mathbb{R}^{d_u})
+$$
+
+Discretisation, $D$, is a lossy sampling detail of the input function. And trained at one resolution, neural operators can still generalise to others:
+
+TODO: zero-shot super-res
+
+This is better suited to physical modeling given that the natural world is field-valued with multiple degrees of freedom at each point in space-time:
+
+TODO: ODE vs PDE and function spaces
+
+If you apply a time-varying strain $\epsilon(x, t)$ to a viscoelastic composite, it won't respond with a pointwise stress value or vector. It responds with a stress field, $\sigma(x, t)$
+
+> Caveat: neural operators don't yet match the fidelity of numerical solvers, (FEM, FVM, spectral methods, etc.), on most benchmarks. They trade accuracy for speed and discretisation invariance.
