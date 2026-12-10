@@ -320,4 +320,18 @@ I hated studying computer systems in university. The exams and ideas had a lot o
 >
 > *(Exam transcript excerpts. Ironically, I immediately went on to found a chip design company.)*
 
-I thought compilers would be the same, but as you can hopefully see, I was completely wrong.
+I thought compilers would be the same, but as you can hopefully see, I was completely wrong. This sort of work is right up my alley:
+
+The standout feature for me is the pseudo-polyhedral aspect of MLIR. You can read about how its design has been simplified from the traditional polyhedral form below.
+
+> **[MLIR: The case for a simplified polyhedral form](https://mlir.llvm.org/docs/Rationale/RationaleSimplifiedPolyhedralForm/)** - *Chris Lattner*
+> A historical design proposal comparing traditional polyhedral representations with MLIR's simplified approach whilst explaining their trade-offs.
+
+Polyhedral tools give MLIR access to fast (at compile-time), mathematically-guaranteed loop transformations that are very broadly applicable - across different hardware and workloads beyond AI.
+
+As we briefly discussed in the intro, understanding this is pretty useful:
+
+1. It helps us develop taste in machine learning frameworks. E.g., [Enzyme](https://github.com/EnzymeAD/enzyme), performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf). Differentiating at these lower-level IRs lets it reuse existing compiler optimisations. *The backwards pass inherits every optimisation the forward pass earned,* hence Enzyme is very fast. I used it for prototyping my model in this [early repo.](https://github.com/PritRaj1/julia-kaem)
+2. Everything has trade-offs. Ensuring success across the full stack is about understanding them and making bets on them. E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach, using empirical optimisation and heuristics based on performance in benchmarks. This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation.
+
+* **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)** - Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via rewrite-rule search. Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically using non-convex optimisation to maximise benchmark performance.
