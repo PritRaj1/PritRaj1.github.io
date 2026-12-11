@@ -79,7 +79,7 @@ StableHLO has ~**100 different named operations.** These can be combined in many
 
 ### Optimisation dialect 1: `linalg`
 
-Due to the vast (near-infinite) amount of patterns that can be formed this way, it's **impossible to hand-write optimised kernels for every arrangement,** so unlike a hard-coded (single-program) LLM lowering path or inference engine with hand-crafted CUDA kernels, we need another IR that lends itself better to general, open-ended optimisations.
+Due to the vast (near-infinite) amount of patterns that can be formed this way, it's **impossible to hand-write optimised programs for every arrangement,** so unlike a hard-coded (single-program) LLM lowering path or inference engine with hand-crafted CUDA kernels, we need another IR that lends itself better to general, open-ended optimisations.
 
 So this is where the real complexity starts to come in: iteration space and [polyhedral-like optimisations](http://polyhedral.info/). I'm grateful to have been walked through this by a compiler legend, and [this blog](https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/) can provide more context on the history and core ideas, but the key idea is that a generic representation is indeed available, because...
 
@@ -212,7 +212,7 @@ Instead of treating loops as arbitrary sequences of instructions, the compiler c
 >
 > ![Simplex algorithm animation image](../../images/simplex.gif)
 >
-> Simplex algorithm [(unknown, 2008)](https://commons.wikimedia.org/wiki/File:Simplex_example.gif) for solving linear programs (convex optimisation). The animation shows a non-convex map, but initialises the simplex in a convex region, converging to a local minima in a few steps via a series of linear transformations applied to the simplex vertices. Whilst not an exact fit, polyhedral compilers use similar ILP ideas to find an optimal transformation that minimises memory latency or maximises parallelism without breaking data dependencies.
+> Simplex algorithm [(unknown, 2008)](https://commons.wikimedia.org/wiki/File:Simplex_example.gif) for solving linear programs (convex optimisation). The animation shows a non-convex map, but initialises the simplex in a convex region, converging to a local minima in a few steps via a series of linear transformations applied to the simplex vertices. Whilst not an exact fit, polyhedral compilers use similar ideas to ILP to find an optimal transformation that minimises memory latency or maximises parallelism without breaking data dependencies.
 
 Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses.
 
@@ -330,9 +330,9 @@ The standout feature for me is the pseudo-polyhedral aspect of MLIR. You can rea
 
 Polyhedral tools give MLIR access to fast (at compile-time), mathematically-guaranteed loop transformations that are very broadly applicable - across different hardware and workloads beyond AI.
 
-As we briefly discussed in the intro, understanding this is pretty useful:
+As we briefly discussed in the intro, understanding the lowering path is pretty useful:
 
-1. It helps us develop taste in machine learning frameworks. E.g., [Enzyme](https://github.com/EnzymeAD/enzyme) performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf). Differentiating at these lower-level IRs lets it reuse existing compiler optimisations. *The backwards pass inherits every optimisation the forward pass earned,* hence Enzyme is very fast. I used it for prototyping my model in this [early repo.](https://github.com/PritRaj1/julia-kaem)
-2. Everything has trade-offs. Ensuring success across the full stack is about understanding them and making bets. E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach, using empirical optimisation and heuristics based on a compiled program's performance in benchmarks. This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation.
+1. It helps us develop taste in machine learning frameworks. E.g., [Enzyme](https://github.com/EnzymeAD/enzyme) performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf). Differentiating at these lower-level IRs lets it reuse existing compiler optimisations. *The backwards pass inherits every optimisation the forward pass earned,* hence Enzyme is very fast and versatile compared to your typical `.grad`. I used it for prototyping my model in this [early repo.](https://github.com/PritRaj1/julia-kaem)
+2. Everything has trade-offs. Ensuring success across the full stack requires understanding them and making bets. E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach, using empirical optimisation and heuristics based on a compiled program's performance in benchmarks. This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation.
 
 * **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)** - Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via rewrite-rule search. Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
