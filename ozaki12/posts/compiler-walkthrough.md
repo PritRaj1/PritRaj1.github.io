@@ -352,8 +352,8 @@ E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the o
 
 This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation. 
 
-However, the standard MLIR path is targetting a different workload. A better point of comparison which uses MLIR is [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin.
-
 > **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)**
 >
 > Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via rewrite-rule search. Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
+
+However, the standard MLIR path is targetting a different workload. A better point of comparison for inference optimisation might be [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin, and also integrates MLIR.
