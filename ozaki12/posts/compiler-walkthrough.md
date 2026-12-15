@@ -312,7 +312,7 @@ struct MemRef {
 
 ---
 
-I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra growing up.
+I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra or DIY projects growing up.
 
 > **Exam transcript excerpts**
 >
@@ -332,7 +332,24 @@ Polyhedral tools give MLIR access to fast (at compile-time), mathematically-guar
 
 As we briefly discussed in the intro, understanding the lowering path is pretty useful:
 
-1. It helps us develop taste in machine learning frameworks. E.g., [Enzyme](https://github.com/EnzymeAD/enzyme) performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf). Differentiating at these lower-level IRs lets it reuse existing compiler optimisations. *The backwards pass inherits every optimisation the forward pass earned,* hence Enzyme is very fast and versatile compared to your typical `.grad`. I used it for prototyping my model in this [early repo.](https://github.com/PritRaj1/julia-kaem)
-2. Everything has trade-offs. Ensuring success across the full stack requires understanding them and making bets. E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach, using empirical optimisation and heuristics based on a compiled program's performance in benchmarks. This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation.
+### 1. Machine learning taste
+
+It helps us develop taste in machine learning frameworks.
+
+E.g., [Enzyme](https://github.com/EnzymeAD/enzyme) performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf). 
+
+Differentiating at these lower-level IRs lets it reuse existing compiler optimisations. *The backwards pass inherits every optimisation the forward pass earned,* hence Enzyme is usually faster and sometimes more versatile than your typical `.grad`.
+
+I used it for prototyping my model in this [early repo.](https://github.com/PritRaj1/julia-kaem)
+
+### 2. Compiler taste
+
+Everything has trade-offs. Ensuring success across the full stack requires understanding them and making bets. 
+
+E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach for LLM inference, using empirical optimisation and heuristics based on a compiled program's performance in benchmarks.
+
+This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation. 
+
+However, the standard MLIR path is targetting a different workload. A better point of comparison which uses MLIR is [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin.
 
 * **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)** - Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via rewrite-rule search. Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
