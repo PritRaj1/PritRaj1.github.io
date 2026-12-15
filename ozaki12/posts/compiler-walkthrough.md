@@ -338,9 +338,11 @@ It helps us develop taste in machine learning frameworks.
 
 E.g., [Enzyme](https://github.com/EnzymeAD/enzyme) performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf). 
 
-Differentiating at these lower-level IRs lets it reuse existing compiler optimisations. *The backwards pass inherits every optimisation the forward pass earned,* hence Enzyme is usually faster and sometimes more versatile than your typical `.grad`.
+Differentiating at these lower-level IRs lets it reuse existing compiler optimisations.
 
-I used it for prototyping my model in this [early repo.](https://github.com/PritRaj1/julia-kaem)
+> *The backwards pass inherits every optimisation the forward pass earned.*
+
+Hence Enzyme is usually faster and sometimes more versatile than your typical `.grad`. I used it for prototyping my model in this [early repo.](https://github.com/PritRaj1/julia-kaem)
 
 ### 2. Compiler taste
 
@@ -352,4 +354,6 @@ This has a potentially higher performance ceiling for narrowly defined inference
 
 However, the standard MLIR path is targetting a different workload. A better point of comparison which uses MLIR is [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin.
 
-* **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)** - Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via rewrite-rule search. Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
+> **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)**
+>
+> Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via rewrite-rule search. Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
