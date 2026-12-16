@@ -312,7 +312,7 @@ struct MemRef {
 
 ---
 
-I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra or DIY projects growing up.
+I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra growing up.
 
 > **Exam transcript excerpts**
 >
@@ -348,12 +348,14 @@ Hence Enzyme is usually faster and sometimes more versatile than your typical `.
 
 Everything has trade-offs. Ensuring success across the full stack requires understanding them and making bets. 
 
-E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach for LLM inference, using empirical optimisation and heuristics based on a compiled program's performance in benchmarks.
+E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach for LLM inference, using empirical optimisation on a compiled program's performance in benchmarks.
 
 This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation. 
 
 > **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)**
 >
-> Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via rewrite-rule search. Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
+> Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via search.
+>
+> Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
 
-However, the standard MLIR path is targetting a different workload. A better point of comparison for inference optimisation might be [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin, and also integrates MLIR.
+However, the standard MLIR path is targetting more general and broad workloads, even beyond AI. A better point of comparison for inference optimisation might be [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin, and also integrates MLIR.
