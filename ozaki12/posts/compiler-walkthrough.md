@@ -214,9 +214,9 @@ Instead of treating loops as arbitrary sequences of instructions, the compiler c
 >
 > Simplex algorithm [(unknown, 2008)](https://commons.wikimedia.org/wiki/File:Simplex_example.gif) for solving linear programs (convex optimisation). The animation shows a non-convex map, but initialises the simplex in a convex region, converging to a local minima in a few steps via a series of linear transformations applied to the simplex vertices. Whilst not an exact fit, polyhedral compilers use similar ideas to ILP to find an optimal transformation that minimises memory latency or maximises parallelism without breaking data dependencies.
 
-Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses. However, going full poly (ha) is avoided in the MLIR due to the exponentially complex task of of going to/from integer set space from the loop-based format.
+Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses. However, going full poly (ha) is avoided in MLIR due to the exponentially complex task of of going to/from integer set space and the loop-based format.
 
-Instead `affine` is "lightweight" - retaining the analytical power of polyhedral form while keeping the IR in a native, SSA-compatible loop structure and avoiding the exponential compile times.
+Instead, `affine` is "lightweight" - retaining the analytical power of polyhedral form while keeping the IR in a native, SSA-compatible loop structure and avoiding the exponential compile times.
 
 Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but the dialect still captures loop bounds and affine indexing expressions. It also offers off-the-shelf transformation passes similar to `linalg`.
 
