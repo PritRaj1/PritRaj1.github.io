@@ -1,7 +1,7 @@
 ---
 title: "Compiler walkthrough (unfinished)"
 slug: "compiler-walkthrough"
-date: "2026-12-01"
+date: "2026-12-16"
 summary: "An (over)simplified walkthrough of a general-purpose MLIR compiler lowering path."
 ---
 
@@ -186,7 +186,7 @@ The compiler needs all of this information to understand which computations are 
 
 ### Optimisation dialect 2: `affine`
 
-Once a compiler understands the iteration space and data-access patterns, it can reason about different ways to execute the computation and plan memory access. This is even closer to **[polyhedral compilation](http://polyhedral.info/)**, but `affine` is still a lighter version of it.
+Once a compiler understands the iteration space and data-access patterns, it can reason about different ways to execute the computation and plan memory access. This is even closer to **[polyhedral compilation](http://polyhedral.info/)**, but `affine` is still a lightweight version.
 
 Polyhedral compilers represent loop iterations and memory accesses using mathematical objects such as [integer sets](https://www.jeremykun.com/2025/10/19/isl-a-primer/) and affine maps (above). They can then use [(Integer) Linear Programming (ILP)](https://en.wikipedia.org/wiki/Integer_programming) to reason about dependencies and check whether loop transformations are legal. Thinking back to the pseudocode loop matmul representation, the loop bounds can be viewed as a three-dimensional region of integer points, **a polyhedra**.
 
@@ -214,9 +214,11 @@ Instead of treating loops as arbitrary sequences of instructions, the compiler c
 >
 > Simplex algorithm [(unknown, 2008)](https://commons.wikimedia.org/wiki/File:Simplex_example.gif) for solving linear programs (convex optimisation). The animation shows a non-convex map, but initialises the simplex in a convex region, converging to a local minima in a few steps via a series of linear transformations applied to the simplex vertices. Whilst not an exact fit, polyhedral compilers use similar ideas to ILP to find an optimal transformation that minimises memory latency or maximises parallelism without breaking data dependencies.
 
-Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses.
+Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses. However, going full poly (ha) is avoided in the MLIR due to the exponentially complex task of of going to/from integer set space from the loop-based format.
 
-Compared to a `linalg.generic` loop body, affine moves away from abstract SSA tensors to memory accesses, but the dialect still captures loop bounds and affine indexing expressions. It also offers off-the-shelf transformation passes similar to `linalg`.
+Instead `affine` is "lightweight" - retaining the analytical power of polyhedral form while keeping the IR in a native, SSA-compatible loop structure and avoiding the exponential compile times.
+
+Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but the dialect still captures loop bounds and affine indexing expressions. It also offers off-the-shelf transformation passes similar to `linalg`.
 
 ```mlir
 affine.for %i = 0 to 128 {
