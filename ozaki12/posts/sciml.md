@@ -1,7 +1,7 @@
 ---
 title: "AI is NOTHING without Bias (unfinished)"
 slug: "inductive-bias"
-date: "2026-12-10"
+date: "2026-12-30"
 summary: "Into to scientific machine learning and inductive bias."
 ---
 

@@ -214,7 +214,7 @@ Instead of treating loops as arbitrary sequences of instructions, the compiler c
 >
 > Simplex algorithm [(unknown, 2008)](https://commons.wikimedia.org/wiki/File:Simplex_example.gif) for solving linear programs (convex optimisation). The animation shows a non-convex map, but initialises the simplex in a convex region, converging to a local minima in a few steps via a series of linear transformations applied to the simplex vertices. Whilst not an exact fit, polyhedral compilers use similar ideas to ILP to find an optimal transformation that minimises memory latency or maximises parallelism without breaking data dependencies.
 
-Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses. However, going full poly (ha) is avoided in MLIR due to the exponentially complex task of of going to/from integer set space and the loop-based format.
+Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses. However, going [full poly](https://www.youtube.com/watch?v=8ZcqaolcjUI) is avoided in MLIR due to the exponentially complex task of of going to/from integer set space and the loop-based format.
 
 Instead, `affine` is "lightweight" - retaining the analytical power of polyhedral form while keeping the IR in a native, SSA-compatible loop structure and avoiding the exponential compile times.
 
@@ -338,7 +338,7 @@ As we briefly discussed in the intro, understanding the lowering path is pretty 
 
 It helps us develop taste in machine learning frameworks.
 
-E.g., [Enzyme](https://github.com/EnzymeAD/enzyme) performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf). 
+E.g., [Enzyme](https://github.com/EnzymeAD/enzyme) performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or scf).
 
 Differentiating at these lower-level IRs lets it reuse existing compiler optimisations.
 
@@ -348,11 +348,11 @@ Hence Enzyme is usually faster and sometimes more versatile than your typical `.
 
 ### 2. Compiler taste
 
-Everything has trade-offs. Ensuring success across the full stack requires understanding them and making bets. 
+Everything has trade-offs. Ensuring success across the full stack requires understanding them and making bets.
 
 E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the opposite philosphy to MLIR's analytic approach for LLM inference, using empirical optimisation on a compiled program's performance in benchmarks.
 
-This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation. 
+This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation.
 
 > **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)**
 >

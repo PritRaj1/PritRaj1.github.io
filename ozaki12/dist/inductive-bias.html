@@ -43,7 +43,7 @@
                 <header class="ozaki-article-header">
                     <h1>AI is NOTHING without Bias (unfinished)</h1>
                     <div class="ozaki-meta">
-                        <time datetime="2026-12-10">2026-12-10</time>
+                        <time datetime="2026-12-30">2026-12-30</time>
                     </div>
                 </header>
 
@@ -346,6 +346,38 @@
                     <hr />
                     <h3 id="neural-operators">Neural Operators</h3>
                     <p><em>Inductive bias for the physical world</em></p>
+                    <p>
+                        Where standard neural networks map between fixed discretisations,
+                        $\mathbb{R}^n \to \mathbb{R}^m$, neural operators
+                        <a href="https://arxiv.org/abs/210.08481">(arXiv 2108.08481)</a>
+                        map between
+                        <em>infinite-dimensional function spaces:</em>
+                    </p>
+                    <p>
+                        $$ \mathcal{A}(D; \mathbb{R}^{d_a})\to \mathcal{U}(D; \mathbb{R}^{d_u}) $$
+                    </p>
+                    <p>
+                        Discretisation, $D$, is a lossy sampling detail of the input function. And
+                        trained at one resolution, neural operators can still generalise to others:
+                    </p>
+                    <p>TODO: zero-shot super-res</p>
+                    <p>
+                        This is better suited to physical modeling given that the natural world is
+                        field-valued with multiple degrees of freedom at each point in space-time:
+                    </p>
+                    <p>TODO: ODE vs PDE and function spaces</p>
+                    <p>
+                        If you apply a time-varying strain $\epsilon(x, t)$ to a viscoelastic
+                        composite, it won&rsquo;t respond with a pointwise stress value or vector.
+                        It responds with a stress field, $\sigma(x, t)$
+                    </p>
+                    <blockquote>
+                        <p>
+                            Caveat: neural operators don&rsquo;t yet match the fidelity of numerical
+                            solvers, (FEM, FVM, spectral methods, etc.), on most benchmarks. They
+                            trade accuracy for speed and discretisation invariance.
+                        </p>
+                    </blockquote>
                 </div>
 
                 <footer class="ozaki-article-footer">

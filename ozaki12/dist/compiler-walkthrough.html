@@ -43,7 +43,7 @@
                 <header class="ozaki-article-header">
                     <h1>Compiler walkthrough (unfinished)</h1>
                     <div class="ozaki-meta">
-                        <time datetime="2026-12-01">2026-12-01</time>
+                        <time datetime="2026-12-16">2026-12-16</time>
                     </div>
                 </header>
 
@@ -118,7 +118,7 @@
                     </ul>
                     <p>
                         We&rsquo;ll walk through a typical lowering path to develop familiarity with
-                        MLIR-like compilers, mostly because my preferred toolkit generally involved
+                        MLIR-like compilers, mostly because my preferred toolkit generally involves
                         some mix of:
                     </p>
                     <ul>
@@ -215,11 +215,11 @@ C = A @ B
                         Due to the vast (near-infinite) amount of patterns that can be formed this
                         way, it&rsquo;s
                         <strong>
-                            impossible to hand-write optimised kernels for every arrangement,
+                            impossible to hand-write optimised programs for every arrangement,
                         </strong>
                         so unlike a hard-coded (single-program) LLM lowering path or inference
                         engine with hand-crafted CUDA kernels, we need another IR that lends itself
-                        better to general optimisations.
+                        better to general, open-ended optimisations.
                     </p>
                     <p>
                         So this is where the real complexity starts to come in: iteration space and
@@ -231,9 +231,8 @@ C = A @ B
                         >
                             this blog
                         </a>
-                        can provide more comprehensive details on the history and core ideas, but
-                        the key idea is that a generic representation is indeed available,
-                        because&hellip;
+                        can provide more context on the history and core ideas, but the key idea is
+                        that a generic representation is indeed available, because&hellip;
                     </p>
                     <blockquote>
                         <p>Most of machine learning is just loops</p>
@@ -425,7 +424,7 @@ for i in 1:128:
                         </strong>
                         , but
                         <code>affine</code>
-                        is still a lighter version of it.
+                        is still a lightweight version.
                     </p>
                     <p>
                         Polyhedral compilers represent loop iterations and memory accesses using
@@ -490,7 +489,7 @@ for i in 1:128:
                             non-convex map, but initialises the simplex in a convex region,
                             converging to a local minima in a few steps via a series of linear
                             transformations applied to the simplex vertices. Whilst not an exact
-                            fit, polyhedral compilers use similar ILP ideas to find an optimal
+                            fit, polyhedral compilers use similar ideas to ILP to find an optimal
                             transformation that minimises memory latency or maximises parallelism
                             without breaking data dependencies.
                         </p>
@@ -498,14 +497,26 @@ for i in 1:128:
                     <p>
                         Polyhedral compilers can answer whether iterations can be reordered,
                         partitioned, or executed in parallel while preserving dependencies and
-                        optimising/favouring contiguous memory accesses.
+                        optimising/favouring contiguous memory accesses. However, going
+                        <a href="https://www.youtube.com/watch?v=8ZcqaolcjUI">full poly</a>
+                        is avoided in MLIR due to the exponentially complex task of of going to/from
+                        integer set space and the loop-based format.
+                    </p>
+                    <p>
+                        Instead,
+                        <code>affine</code>
+                        is &ldquo;lightweight&rdquo; - retaining the analytical power of polyhedral
+                        form while keeping the IR in a native, SSA-compatible loop structure and
+                        avoiding the exponential compile times.
                     </p>
                     <p>
                         Compared to a
                         <code>linalg.generic</code>
-                        loop body, affine moves away from abstract SSA tensors to memory accesses,
-                        but the dialect still captures loop bounds and affine indexing expressions.
-                        It also offers off-the-shelf transformation passes similar to
+                        loop body,
+                        <code>affine</code>
+                        moves away from abstract SSA tensors to memory accesses, but the dialect
+                        still captures loop bounds and affine indexing expressions. It also offers
+                        off-the-shelf transformation passes similar to
                         <code>linalg</code>
                         .
                     </p>
@@ -698,7 +709,109 @@ memref.store %new_value, %C[%i, %j]
                     </blockquote>
                     <p>
                         I thought compilers would be the same, but as you can hopefully see, I was
-                        completely wrong.
+                        completely wrong. This sort of work is right up my alley.
+                    </p>
+                    <p>
+                        The standout feature for me is the pseudo-polyhedral aspect of MLIR. You can
+                        read about how its design has been simplified from the traditional
+                        polyhedral form below.
+                    </p>
+                    <blockquote>
+                        <p>
+                            <strong>
+                                <a
+                                    href="https://mlir.llvm.org/docs/Rationale/RationaleSimplifiedPolyhedralForm/"
+                                >
+                                    MLIR: The case for a simplified polyhedral form
+                                </a>
+                            </strong>
+                            -
+                            <em>Chris Lattner</em>
+                        </p>
+                        <p>
+                            A historical design proposal comparing the traditional polyhedral form
+                            with MLIR&rsquo;s simplified approach, whilst explaining the trade-offs
+                            to both.
+                        </p>
+                    </blockquote>
+                    <p>
+                        Polyhedral tools give MLIR access to fast (at compile-time),
+                        mathematically-guaranteed loop transformations that are very broadly
+                        applicable - across different hardware and workloads beyond AI.
+                    </p>
+                    <p>
+                        As we briefly discussed in the intro, understanding the lowering path is
+                        pretty useful:
+                    </p>
+                    <h3 id="1-machine-learning-taste">1. Machine learning taste</h3>
+                    <p>It helps us develop taste in machine learning frameworks.</p>
+                    <p>
+                        E.g.,
+                        <a href="https://github.com/EnzymeAD/enzyme">Enzyme</a>
+                        performs autodiff directly on MLIR dialects (such as StableHLO, linalg, or
+                        scf).
+                    </p>
+                    <p>
+                        Differentiating at these lower-level IRs lets it reuse existing compiler
+                        optimisations.
+                    </p>
+                    <blockquote>
+                        <p>
+                            <em>
+                                The backwards pass inherits every optimisation the forward pass
+                                earned.
+                            </em>
+                        </p>
+                    </blockquote>
+                    <p>
+                        Hence Enzyme is usually faster and sometimes more versatile than your
+                        typical
+                        <code>.grad</code>
+                        . I used it for prototyping my model in this
+                        <a href="https://github.com/PritRaj1/julia-kaem">early repo.</a>
+                    </p>
+                    <h3 id="2-compiler-taste">2. Compiler taste</h3>
+                    <p>
+                        Everything has trade-offs. Ensuring success across the full stack requires
+                        understanding them and making bets.
+                    </p>
+                    <p>
+                        E.g.,
+                        <a href="https://www.luminal.com/">Luminal (YC S25)</a>
+                        has pretty much adopted the opposite philosphy to MLIR&rsquo;s analytic
+                        approach for LLM inference, using empirical optimisation on a compiled
+                        program&rsquo;s performance in benchmarks.
+                    </p>
+                    <p>
+                        This has a potentially higher performance ceiling for narrowly defined
+                        inference workloads, whereas MLIR has a much stronger foundation for
+                        general-purpose compiler construction and predictable optimisation.
+                    </p>
+                    <blockquote>
+                        <p>
+                            <strong>
+                                <a href="https://youtu.be/0uj9lMI-sIo">
+                                    Search-Based Deep Learning Compilers - Luminal
+                                </a>
+                            </strong>
+                        </p>
+                        <p>
+                            Luminal founder Joe Fioti explains how they replace handwritten kernels
+                            with a 12-op static graph lowered to CUDA via search.
+                        </p>
+                        <p>
+                            Where a polyhedral compiler answers what transformations are legal and
+                            structurally promising, a search-based compiler will attempt to discover
+                            what actually performs best empirically, using non-convex optimisation
+                            to maximise benchmark performance.
+                        </p>
+                    </blockquote>
+                    <p>
+                        However, the standard MLIR path is targetting more general and broad
+                        workloads, even beyond AI. A better point of comparison for inference
+                        optimisation might be
+                        <a href="https://docs.polymagelabs.com/">PolyBlocks</a>
+                        , which is available as a vLLM plugin, and also integrates MLIR.
                     </p>
                 </div>
 
