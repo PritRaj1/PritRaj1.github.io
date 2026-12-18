@@ -509,17 +509,6 @@ for i in 1:128:
                         form while keeping the IR in a native, SSA-compatible loop structure and
                         avoiding the exponential compile times.
                     </p>
-                    <p>
-                        Compared to a
-                        <code>linalg.generic</code>
-                        loop body,
-                        <code>affine</code>
-                        moves away from abstract SSA tensors to memory accesses, but the dialect
-                        still captures loop bounds and affine indexing expressions. It also offers
-                        off-the-shelf transformation passes similar to
-                        <code>linalg</code>
-                        .
-                    </p>
                     <pre><code class="language-mlir">affine.for %i = 0 to 128 {
     affine.for %j = 0 to 128 {
         affine.for %k = 0 to 256 {
@@ -547,6 +536,19 @@ for i in 1:128:
     }
 }
 </code></pre>
+                    <p>
+                        <em>
+                            Compared to a
+                            <code>linalg.generic</code>
+                            loop body,
+                            <code>affine</code>
+                            moves away from abstract SSA tensors to memory accesses, but the dialect
+                            still captures loop bounds and affine indexing expressions. It also
+                            offers off-the-shelf transformation passes similar to
+                            <code>linalg</code>
+                            .
+                        </em>
+                    </p>
                     <p>
                         This makes
                         <code>affine</code>
@@ -695,18 +697,17 @@ memref.store %new_value, %C[%i, %j]
                         lot of arithmetic and memorisation, but I always preferred algebra growing
                         up.
                     </p>
-                    <blockquote>
-                        <p><strong>Exam transcript excerpts</strong></p>
-                        <p>
-                            <img alt="Exam transcript excerpts" src="../../images/transcript.png" />
-                        </p>
-                        <p>
-                            <em>
-                                (Exam transcript excerpts. Ironically, I immediately went on to
-                                found a chip design company.)
-                            </em>
-                        </p>
-                    </blockquote>
+                    <figure class="ozaki-figure">
+                        <img
+                            src="../../images/transcript.png"
+                            alt="Exam transcript exerpts"
+                            loading="lazy"
+                        />
+                        <figcaption>
+                            <strong>Exam transcript excerpts:</strong>
+                            Ironically, I immediately went on to found a chip design company.
+                        </figcaption>
+                    </figure>
                     <p>
                         I thought compilers would be the same, but as you can hopefully see, I was
                         completely wrong. This sort of work is right up my alley.
@@ -787,18 +788,32 @@ memref.store %new_value, %C[%i, %j]
                         inference workloads, whereas MLIR has a much stronger foundation for
                         general-purpose compiler construction and predictable optimisation.
                     </p>
-                    <blockquote>
-                        <p>
-                            <strong>
-                                <a href="https://youtu.be/0uj9lMI-sIo">
-                                    Search-Based Deep Learning Compilers - Luminal
-                                </a>
-                            </strong>
-                        </p>
-                        <p>
+                    <figure class="video-embed">
+                        <div class="video-frame">
+                            <iframe
+                                src="https://www.youtube-nocookie.com/embed/0uj9lMI-sIo"
+                                title="Search-based Deep Learning Compilers - Luminal"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="
+                                    accelerometer;
+                                    autoplay;
+                                    clipboard-write;
+                                    encrypted-media;
+                                    gyroscope;
+                                    picture-in-picture;
+                                    web-share;
+                                "
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <figcaption>
+                            <strong>Search-based Deep Learning Compilers:</strong>
                             Luminal founder Joe Fioti explains how they replace handwritten kernels
                             with a 12-op static graph lowered to CUDA via search.
-                        </p>
+                        </figcaption>
+                    </figure>
+                    <blockquote>
                         <p>
                             Where a polyhedral compiler answers what transformations are legal and
                             structurally promising, a search-based compiler will attempt to discover

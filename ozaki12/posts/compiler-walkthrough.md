@@ -218,8 +218,6 @@ Polyhedral compilers can answer whether iterations can be reordered, partitioned
 
 Instead, `affine` is "lightweight" - retaining the analytical power of polyhedral form while keeping the IR in a native, SSA-compatible loop structure and avoiding the exponential compile times.
 
-Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but the dialect still captures loop bounds and affine indexing expressions. It also offers off-the-shelf transformation passes similar to `linalg`.
-
 ```mlir
 affine.for %i = 0 to 128 {
     affine.for %j = 0 to 128 {
@@ -248,6 +246,8 @@ affine.for %i = 0 to 128 {
     }
 }
 ```
+
+*Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but the dialect still captures loop bounds and affine indexing expressions. It also offers off-the-shelf transformation passes similar to `linalg`.*
 
 This makes `affine` well-suited for analysis and optimising data movement.
 
@@ -316,11 +316,10 @@ struct MemRef {
 
 I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra growing up.
 
-> **Exam transcript excerpts**
->
-> ![Exam transcript excerpts](../../images/transcript.png)
->
-> *(Exam transcript excerpts. Ironically, I immediately went on to found a chip design company.)*
+<figure class="ozaki-figure">
+  <img src="../../images/transcript.png" alt="Exam transcript exerpts" loading="lazy" />
+  <figcaption><strong>Exam transcript excerpts:</strong> Ironically, I immediately went on to found a chip design company.</figcaption>
+</figure>
 
 I thought compilers would be the same, but as you can hopefully see, I was completely wrong. This sort of work is right up my alley.
 
@@ -354,10 +353,23 @@ E.g., [Luminal (YC S25)](https://www.luminal.com/) has pretty much adopted the o
 
 This has a potentially higher performance ceiling for narrowly defined inference workloads, whereas MLIR has a much stronger foundation for general-purpose compiler construction and predictable optimisation.
 
-> **[Search-Based Deep Learning Compilers - Luminal](https://youtu.be/0uj9lMI-sIo)**
->
-> Luminal founder Joe Fioti explains how they replace handwritten kernels with a 12-op static graph lowered to CUDA via search.
->
+<figure class="video-embed">
+  <div class="video-frame">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/0uj9lMI-sIo"
+      title="Search-based Deep Learning Compilers - Luminal"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <figcaption>
+    <strong>Search-based Deep Learning Compilers:</strong> Luminal founder Joe Fioti explains how
+    they replace handwritten kernels with a 12-op static graph lowered to CUDA via search.
+  </figcaption>
+</figure>
+
 > Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
 
 However, the standard MLIR path is targetting more general and broad workloads, even beyond AI. A better point of comparison for inference optimisation might be [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin, and also integrates MLIR.

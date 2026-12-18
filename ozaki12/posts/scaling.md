@@ -96,7 +96,24 @@ General-purpose, compute-scalable methods consistently outperform human-designed
 
 It makes logical and economic sense to avoid devoting resources to problems that might get solved by scale alone. In fact, many of the emergent capabilities in LLMs can't even manifest without scale.
 
-* **[Large Language Models (in 2023) - Hyung Won Chung](https://youtu.be/dbo3kNKPaUA?si=_GtfbkN0edWIO20z&t=2744)** - **44:58–49:01 -** OpenAI researcher [Hyung Won Chung](https://hwchung2.github.io/) wraps up his 2023 state of LLMs talk by summarising how AI has steadily replaced engineered components with learned ones - embracing Richard Sutton's "Bitter Lesson".
+<figure class="video-embed">
+  <div class="video-frame">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/dbo3kNKPaUA?start=2744"
+      title="Large Language Models (in 2023) - Hyung Won Chung"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <figcaption>
+    <strong>44:58-49:01:</strong> OpenAI researcher
+    <a href="https://hwchung2.github.io/">Hyung Won Chung</a> wraps up his 2023 state of LLMs
+    talk by summarising how AI has steadily replaced engineered components with learned ones -
+    embracing Richard Sutton's "Bitter Lesson".
+  </figcaption>
+</figure>
 
 ---
 
@@ -118,5 +135,7 @@ On with the pursuit.
 
 # - OZAKI¹²
 
-![Richard Sutton X post](../../images/x-post.png)
-*Interestingly enough: a recent tweet might suggest that Richard Sutton no longer subscribes to the "Bitter Lesson" at the time of writing.*
+<figure class="ozaki-figure">
+  <img src="../../images/x-post.png" alt="Richard Sutton X post" loading="lazy" />
+  <figcaption><strong>Interestingly enough:</strong> a recent tweet might suggest that Richard Sutton no longer subscribes to the "Bitter Lesson" at the time of writing.</figcaption>
+</figure>

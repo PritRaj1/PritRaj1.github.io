@@ -306,6 +306,38 @@ header nav a:hover {
     background: var(--surface);
 }
 
+/* Youtube embed */
+.ozaki-body .video-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 1.6em auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.ozaki-body .video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.ozaki-body .video-embed figcaption {
+    position: relative;
+    z-index: 1;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
 /*Footer*/
 .ozaki-article-footer {
     display: flex;
