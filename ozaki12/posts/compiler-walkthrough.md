@@ -7,7 +7,7 @@ summary: "An (over)simplified walkthrough of a general-purpose MLIR compiler low
 
 **WORK IN PROGRESS**
 
-Compiler engineering is painful, and every head must bow.
+Compiler engineering is painful, and every head must bow. This is going to be a long-ass post.
 
 I really look up to the [JuliaLab](https://julia.mit.edu/) members and LLVM/MLIR co-authors, because they're always so helpful despite having awe-inspiring technical expertise.
 
@@ -81,7 +81,7 @@ StableHLO has ~**100 different named operations.** These can be combined in many
 
 Due to the vast (near-infinite) amount of patterns that can be formed this way, it's **impossible to hand-write optimised programs for every arrangement,** so unlike a hard-coded (single-program) LLM lowering path or inference engine with hand-crafted CUDA kernels, we need another IR that lends itself better to general, open-ended optimisations.
 
-So this is where the real complexity starts to come in: iteration space and [polyhedral-like optimisations](http://polyhedral.info/). I'm grateful to have been walked through this by a compiler legend, and [this blog](https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/) can provide more context on the history and core ideas, but the key idea is that a generic representation is indeed available, because...
+So this is where the real complexity starts to come in: iteration space and [polyhedral-like transformations](http://polyhedral.info/). I'm grateful to have been walked through this by a compiler legend, and [this blog](https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/) can provide more context on the history and core ideas, but the key idea is that a generic representation is indeed available, because...
 
 > Most of machine learning is just loops
 
@@ -186,37 +186,24 @@ The compiler needs all of this information to understand which computations are 
 
 ### Optimisation dialect 2: `affine`
 
-Once a compiler understands the iteration space and data-access patterns, it can reason about different ways to execute the computation and plan memory access. This is even closer to **[polyhedral compilation](http://polyhedral.info/)**, but `affine` is still a lightweight version.
+Once a compiler understands the iteration space and data-access patterns, it can reason about different ways to execute the computation and plan memory access.
 
-Polyhedral compilers represent loop iterations and memory accesses using mathematical objects such as [integer sets](https://www.jeremykun.com/2025/10/19/isl-a-primer/) and affine maps (above). They can then use [(Integer) Linear Programming (ILP)](https://en.wikipedia.org/wiki/Integer_programming) to reason about dependencies and check whether loop transformations are legal. Thinking back to the pseudocode loop matmul representation, the loop bounds can be viewed as a three-dimensional region of integer points, **a polyhedra**.
+MLIR provides `affine` to help - a dialect that provides optimisations even closer to **[polyhedral compilation](http://polyhedral.info/)**, but still a lightweight adaption of it.
 
-```mlir
-// Every point inside the polyhedra (i,j,k) is one multiply-accumulate.
-#domain = affine_set<(i, j, k) : (
-    i >= 0,        // i starts at 0
-    127 - i >= 0,  // i < 128
+Polyhedral compilers represent loop iterations and memory accesses using mathematical objects such as [integer sets](https://www.jeremykun.com/2025/10/19/isl-a-primer/) and affine maps (above). They can then reason about dependencies and check whether particular loop transformations are legal.
 
-    j >= 0,        // j starts at 0
-    127 - j >= 0,  // j < 128
+Thinking back to the pseudocode loop matmul representation, the loop bounds can be viewed as a three-dimensional region of integer points, **a polyhedra**:
 
-    k >= 0,        // k starts at 0
-    255 - k >= 0   // k < 256
-)>
-```
+$$
+D = \left\{ (i,j,k) \in \mathbb{Z}^3 \;\middle|\;
+0 \leq i < 128,\;
+0 \leq j < 128,\;
+0 \leq k < 256
+\right\}
+$$
+*Iteration space: every valid multiply-accumulate iteration, (i,j,k), corresponds to an integer point inside this three-dimensional region.*
 
-*Integer set: the domain and geometry of the iteration space `(i, j, k)`*
-
-Instead of treating loops as arbitrary sequences of instructions, the compiler can reason about the ***geometry*** of the iteration space. It's the same problem class as optimising a linear function over a polyhedron defined by inequality constraints - often approached with [the Simplex algorithm](https://en.wikipedia.org/wiki/Simplex_algorithm) which you may be familiar with from linear programming:
-
-> **Simplex algorithm**
->
-> ![Simplex algorithm animation image](../../images/simplex.gif)
->
-> Simplex algorithm [(unknown, 2008)](https://commons.wikimedia.org/wiki/File:Simplex_example.gif) for solving linear programs (convex optimisation). The animation shows a non-convex map, but initialises the simplex in a convex region, converging to a local minima in a few steps via a series of linear transformations applied to the simplex vertices. Whilst not an exact fit, polyhedral compilers use similar ideas to ILP to find an optimal transformation that minimises memory latency or maximises parallelism without breaking data dependencies.
-
-Polyhedral compilers can answer whether iterations can be reordered, partitioned, or executed in parallel while preserving dependencies and optimising/favouring contiguous memory accesses. However, going [full poly](https://www.youtube.com/watch?v=8ZcqaolcjUI) is avoided in MLIR due to the exponentially complex task of of going to/from integer set space and the loop-based format.
-
-Instead, `affine` is "lightweight" - retaining the analytical power of polyhedral form while keeping the IR in a native, SSA-compatible loop structure and avoiding the exponential compile times.
+Instead of treating loops as just abitrary sequences of control-flow instructions, we represent their iteration spaces as integer points inside geometric regions defined by affine inequalities.
 
 ```mlir
 affine.for %i = 0 to 128 {
@@ -246,24 +233,47 @@ affine.for %i = 0 to 128 {
     }
 }
 ```
+*Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but similarly expresses loop bounds and affine indexing expressions.*
 
-*Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but the dialect still captures loop bounds and affine indexing expressions. It also offers off-the-shelf transformation passes similar to `linalg`.*
-
-This makes `affine` well-suited for analysis and optimising data movement.
-
-E.g., `affine.load %A[%i, %k]` doesn't depend on `j`, so the same `A` element can potentially be reused across multiple output columns. Similarly, `affine.load %B[%k, %j]` doesn't depend on `i`, so `B` elements can potentially be reused across output rows.
-
-Unlike `linalg.generic`, which deals in iterators and indexing maps, `affine` uses control flow and memory ops such as:
-
+Unlike a `linalg.generic` loop, which deals in iterators and indexing maps, `affine` uses control flow and memory ops such as:
 * `affine.for`
 * `affine.if`
 * `affine.apply`
 * `affine.load`
 * `affine.store`
 
-This allows it to draw ideas from more traditional polyhedral compiler transformations for its optimisation passes, which is explained in great detail through this [Medium post](https://medium.com/@zhen8838/hands-on-polyherdal-affine-loop-fusion-ffb398b0ae60).
+This form is what allows it to draw ideas from more traditional polyhedral compiler transformations without sacrificing the SSA representation. There's lots of detailed code walkthroughs in this [Medium post](https://medium.com/@zhen8838/hands-on-polyherdal-affine-loop-fusion-ffb398b0ae60).
 
-There's also the `scf` dialect which can be lowered to after `affine` optimisations. This has similar control flow: `scf.for`, `scf.if`, `scf.while`, `scf.parallel`, and `scf.forall`, so it's close in nature to `affine`, but with less of the constraining properties that make `affine`'s optimisations possible. As a result, it's more desirable to target `scf` at these lower levels - closer to the hardware programming model since we've gone through the optimisation passes already.
+Overall, it makes `affine` well-suited for analysis and optimising data movement.
+
+E.g., `affine.load %A[%i, %k]` doesn't depend on `j`, so the same `A` element can potentially be reused across multiple output columns. Similarly, `affine.load %B[%k, %j]` doesn't depend on `i`, so `B` elements can potentially be reused across output rows
+
+Once these dependencies are understood, the compiler understands which loop transformations are legal to apply on the iteration space, including:
+* interchange
+* tiling
+* skewing
+* fusion
+* distribution
+
+For example, loop interchange changes the order in which the iteration space is traversed, whereas tiling partitions it into smaller regions.
+
+There is also an optimisation problem here to search for schedules that improve locality, expose parallelism, or reduce execution cost. 
+
+This is where [(Integer) Linear Programming (ILP)](https://en.wikipedia.org/wiki/Integer_programming) and related convex optimisation ideas could enter the picture. However, finding a good schedule isn't necessarily the same as solving one linear program, and the optimal schedule depends on the cost model and target hardware.
+
+> **Simplex algorithm**
+>
+> ![Simplex algorithm animation image](../../images/simplex.gif)
+>
+> Simplex algorithm [(unknown, 2008)](https://commons.wikimedia.org/wiki/File:Simplex_example.gif) for solving linear programs (convex optimisation). The animation shows a non-convex map, but initialises the (feasible region) simplex in a convex part. It converges on a local minima in a few steps via a series of linear transformations applied to the simplex vertices. Whilst not an exact fit, polyhedral compilers can reason about loops geometrically, (rather than relying entirely on syntactic transformations), to similarly transform  the (iteration) space and produce a more efficient execution order.
+
+While powerful, going [full poly](https://www.youtube.com/watch?v=8ZcqaolcjUI) is avoided in MLIR due to the exponentially complex task of of going to/from integer set space and the loop-based format.
+
+Instead, `affine` is considered "lightweight" - retaining the analytical power of polyhedral form while keeping the IR in a native, SSA-compatible loop structure and avoiding the exponential compile times. You can read about how its design has been simplified from the traditional polyhedral form below.
+
+> **[MLIR: The case for a simplified polyhedral form](https://mlir.llvm.org/docs/Rationale/RationaleSimplifiedPolyhedralForm/)** - *Chris Lattner*
+>
+> A historical design proposal comparing the traditional polyhedral form with MLIR's simplified approach, whilst explaining the trade-offs to both.
 
 ---
 
@@ -323,11 +333,7 @@ I hated studying computer systems in university. The exams and ideas had a lot o
 
 I thought compilers would be the same, but as you can hopefully see, I was completely wrong. This sort of work is right up my alley.
 
-The standout feature for me is the pseudo-polyhedral aspect of MLIR. You can read about how its design has been simplified from the traditional polyhedral form below.
-
-> **[MLIR: The case for a simplified polyhedral form](https://mlir.llvm.org/docs/Rationale/RationaleSimplifiedPolyhedralForm/)** - *Chris Lattner*
->
-> A historical design proposal comparing the traditional polyhedral form with MLIR's simplified approach, whilst explaining the trade-offs to both.
+The standout feature for me is the pseudo-polyhedral aspect of MLIR.
 
 Polyhedral tools give MLIR access to fast (at compile-time), mathematically-guaranteed loop transformations that are very broadly applicable - across different hardware and workloads beyond AI.
 
