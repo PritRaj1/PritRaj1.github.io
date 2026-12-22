@@ -192,19 +192,6 @@ MLIR provides `affine` to help - a dialect that provides optimisations even clos
 
 Polyhedral compilers represent loop iterations and memory accesses using mathematical objects such as [integer sets](https://www.jeremykun.com/2025/10/19/isl-a-primer/) and affine maps (above). They can then reason about dependencies and check whether particular loop transformations are legal.
 
-Thinking back to the pseudocode loop matmul representation, the loop bounds can be viewed as a three-dimensional region of integer points, **a polyhedra**:
-
-$$
-D = \left\{ (i,j,k) \in \mathbb{Z}^3 \;\middle|\;
-0 \leq i < 128,\;
-0 \leq j < 128,\;
-0 \leq k < 256
-\right\}
-$$
-*Iteration space: every valid multiply-accumulate iteration, (i,j,k), corresponds to an integer point inside this three-dimensional region.*
-
-Instead of treating loops as just abitrary sequences of control-flow instructions, we represent their iteration spaces as integer points inside geometric regions defined by affine inequalities.
-
 ```mlir
 affine.for %i = 0 to 128 {
     affine.for %j = 0 to 128 {
@@ -248,7 +235,20 @@ Overall, it makes `affine` well-suited for analysis and optimising data movement
 
 E.g., `affine.load %A[%i, %k]` doesn't depend on `j`, so the same `A` element can potentially be reused across multiple output columns. Similarly, `affine.load %B[%k, %j]` doesn't depend on `i`, so `B` elements can potentially be reused across output rows
 
-Once these dependencies are understood, the compiler understands which loop transformations are legal to apply on the iteration space, including:
+Thinking back to the pseudocode loop matmul representation, the loop bounds can be viewed as a three-dimensional region of integer points, **a polyhedra**:
+
+$$
+D = \left\{ (i,j,k) \in \mathbb{Z}^3 \;\middle|\;
+0 \leq i < 128,\;
+0 \leq j < 128,\;
+0 \leq k < 256
+\right\}
+$$
+*Iteration space: every valid multiply-accumulate iteration, (i,j,k), corresponds to an integer point inside this three-dimensional region.*
+
+Instead of treating loops as just abitrary sequences of control-flow instructions, we represent their iteration spaces as integer points inside geometric regions defined by affine inequalities.
+
+Once the dependencies are understood, the compiler understands which loop transformations are legal to apply on the iteration space, including:
 * interchange
 * tiling
 * skewing
