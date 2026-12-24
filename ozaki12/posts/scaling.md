@@ -137,5 +137,5 @@ On with the pursuit.
 
 <figure class="ozaki-figure">
   <img src="../../images/x-post.png" alt="Richard Sutton X post" loading="lazy" />
-  <figcaption><strong>Interestingly enough:</strong> a recent tweet might suggest that Richard Sutton no longer subscribes to the "Bitter Lesson" at the time of writing.</figcaption>
+  <figcaption><strong>Interestingly enough:</strong> a recent tweet might suggest that Richard Sutton no longer subscribes to the "Bitter Lesson" at the time of writing. Even a guy like Sutton is unable to predict trends in machine learning, so anyone else that confidently claims to know what AI looks like in a few years is on a bandwagon to nowhere.</figcaption>
 </figure>
