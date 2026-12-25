@@ -436,7 +436,7 @@ We can finally lower the optimised and vectorised program into target-specific i
 
 * CPU vector instructions (e.g., AVX2 ARM NEON).
 * GPU warp-level operations.
-* NVFP4 matmuls on tensor cores, (for the low precision matmuls you might see in LLM inference)
+* NVFP4 matmuls on tensor cores, (for the low precision matmuls you might see in B300 inference)
 
 ---
 
