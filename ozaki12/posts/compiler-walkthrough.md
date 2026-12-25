@@ -380,9 +380,9 @@ Again, we're lowering away from maths and iteration spaces towards the control-f
 
 ### Lowering dialect 2: `vector`
 
-So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop optimisation purposes. However, we know that modern hardware has more efficient programming models to represent the program, now that we've finished our high-level optimising.
+So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop-optimising purposes. However, we know that modern hardware has more efficient programming models to represent this, (now that we've finished our high-level optimising).
 
-CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs take it further, executing very large numbers of operations in parallel.
+CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs take it further, executing very large numbers of operations in parallel, (strongly recommend [Modal's index](https://modal.com/gpu-glossary) for GPU architecture in general).
 
 So instead of representing like:
 ```
@@ -415,7 +415,7 @@ For the matmul op, we use `vector.contract`, which represents a contraction such
     : vector<...xf32>, vector<...xf32>, vector<...xf32>
     -> vector<...xf32>
 ```
-*Matrix multiplication vectorised. The exact vector shapes and indexing maps depend on how the progran was tiled and distributed in the higher-level IRs.*
+*Matrix multiplication vectorised. The exact vector shapes and indexing maps depend on how the program1 was tiled and distributed in the higher-level IRs.*
 
 ---
 
