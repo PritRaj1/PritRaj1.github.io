@@ -220,9 +220,11 @@ affine.for %i = 0 to 128 {
     }
 }
 ```
+
 *Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but similarly expresses loop bounds and affine indexing expressions.*
 
 Unlike a `linalg.generic` loop, which deals in iterators and indexing maps, `affine` uses control flow and memory ops such as:
+
 * `affine.for`
 * `affine.if`
 * `affine.apply`
@@ -238,17 +240,14 @@ E.g., `affine.load %A[%i, %k]` doesn't depend on `j`, so the same `A` element ca
 Thinking back to the pseudocode loop matmul representation, the loop bounds can be viewed as a three-dimensional region of integer points, **a polyhedra**:
 
 $$
-D = \left\{ (i,j,k) \in \mathbb{Z}^3 \;\middle|\;
-0 \leq i < 128,\;
-0 \leq j < 128,\;
-0 \leq k < 256
-\right\}
+D = \{ (i,j,k) \in \mathbb{Z}^3 \mid 0 \leq i < 128,\; 0 \leq j < 128,\; 0 \leq k < 256 \}
 $$
 *Iteration space: every valid multiply-accumulate iteration, (i,j,k), corresponds to an integer point inside this three-dimensional region.*
 
 Instead of treating loops as just abitrary sequences of control-flow instructions, we represent their iteration spaces as integer points inside geometric regions defined by affine inequalities.
 
 Once the dependencies are understood, the compiler understands which loop transformations are legal to apply on the iteration space, including:
+
 * interchange
 * tiling
 * skewing
@@ -257,7 +256,7 @@ Once the dependencies are understood, the compiler understands which loop transf
 
 For example, loop interchange changes the order in which the iteration space is traversed, whereas tiling partitions it into smaller regions.
 
-There is also an optimisation problem here to search for schedules that improve locality, expose parallelism, or reduce execution cost. 
+There is also an optimisation problem here to search for schedules that improve locality, expose parallelism, or reduce execution cost.
 
 This is where [(Integer) Linear Programming (ILP)](https://en.wikipedia.org/wiki/Integer_programming) and related convex optimisation ideas could enter the picture. However, finding a good schedule isn't necessarily the same as solving one linear program, and the optimal schedule depends on the cost model and target hardware.
 
