@@ -715,6 +715,193 @@ memref.store %new_value, %C[%i, %j]
                         </em>
                     </p>
                     <hr />
+                    <h3 id="lowering-dialect-1-scf">
+                        Lowering dialect 1:
+                        <code>scf</code>
+                    </h3>
+                    <p>
+                        After all those optimisations, the IR is still too far and over-constrained
+                        away from the hardware programming model.
+                    </p>
+                    <p>
+                        Next up is to lower into more conventional control flow, relaxing
+                        <code>affine</code>
+                        &rsquo;s additional mathematical constraints, (which enable its reasoning),
+                        and moving into a more general-purpose representation.
+                    </p>
+                    <p>
+                        <code>scf</code>
+                        provides a more general representation through:
+                    </p>
+                    <ul>
+                        <li><code>scf.for</code></li>
+                        <li><code>scf.if</code></li>
+                        <li><code>scf.while</code></li>
+                        <li><code>scf.parallel</code></li>
+                        <li><code>scf.forall</code></li>
+                    </ul>
+                    <p>
+                        Particularly new against
+                        <code>affine</code>
+                        :
+                        <code>scf.forall</code>
+                        is useful for expressing independent parallel iterations, whilst
+                        <code>scf.parallel</code>
+                        provides parallel loops with reduction support.
+                    </p>
+                    <pre><code class="language-mlir">scf.for %i = %c0 to %c128 step %c1 {
+    scf.for %j = %c0 to %c128 step %c1 {
+
+        %init = arith.constant 0.0 : f32
+
+        %sum = scf.for %k = %c0 to %c256 step %c1
+            iter_args(%acc = %init) -&gt; (f32) {
+
+            %a = memref.load %A[%i, %k]
+                : memref&lt;128x256xf32&gt;
+
+            %b = memref.load %B[%k, %j]
+                : memref&lt;256x128xf32&gt;
+
+            %product = arith.mulf %a, %b : f32
+            %next = arith.addf %acc, %product : f32
+
+            scf.yield %next : f32
+        }
+
+        memref.store %sum, %C[%i, %j]
+            : memref&lt;128x128xf32&gt;
+    }
+}
+</code></pre>
+                    <p>
+                        <em>
+                            Matrix multiplication as
+                            <code>scf</code>
+                            .
+                        </em>
+                    </p>
+                    <p>
+                        Notice that the reduction over
+                        <code>k</code>
+                        is now represented using
+                        <code>iter_args</code>
+                        and
+                        <code>scf.yield</code>
+                        . Instead of repeatedly using
+                        <code>affine.load</code>
+                        /
+                        <code>affine.store</code>
+                        and accessing accumulator in memory, the loop carries the SSA value (
+                        <code>%acc</code>
+                        ) between iterations.
+                    </p>
+                    <p>
+                        This is one way that MLIR maintains SSA even with mutable memory. The
+                        compiler can reason that:
+                    </p>
+                    <ul>
+                        <li>
+                            <code>i</code>
+                            and
+                            <code>j</code>
+                            are independent output dims
+                        </li>
+                        <li>
+                            <code>k</code>
+                            is a reduction dim
+                        </li>
+                        <li>The accumulator is a carried state</li>
+                        <li>The output is only written once the reduction finishes</li>
+                    </ul>
+                    <p>
+                        We can also lower scf further into
+                        <code>cf</code>
+                        (Control Flow), which has basic blocks and branching, e.g.
+                        <code>cf.cond_br %condition, ^bb1, ^bb2</code>
+                    </p>
+                    <p>
+                        Again, we&rsquo;re lowering away from maths and iteration spaces towards the
+                        control-flow and building blocks closer to the hardware backend.
+                    </p>
+                    <hr />
+                    <h3 id="lowering-dialect-2-vector">
+                        Lowering dialect 2:
+                        <code>vector</code>
+                    </h3>
+                    <p>
+                        So far, our IRs have kept everything in scalar multiply-accumulates (MACs)
+                        for loop-optimising purposes. However, we know that modern hardware has more
+                        efficient programming models to represent this, (now that we&rsquo;ve
+                        finished our high-level optimising).
+                    </p>
+                    <p>
+                        CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs
+                        take it further, executing very large numbers of operations in parallel,
+                        (strongly recommend
+                        <a href="https://modal.com/gpu-glossary">Modal&rsquo;s index</a>
+                        for GPU architecture in general).
+                    </p>
+                    <p>So instead of representing like:</p>
+                    <pre><code>for i in range(4): C[i] = A[i] * B[i]
+</code></pre>
+                    <p>We&rsquo;d ideally have a vectorised form like:</p>
+                    <pre><code>C[0:4] = A[0:4] * B[0:4]
+</code></pre>
+                    <p>
+                        MLIR&rsquo;s
+                        <code>vector</code>
+                        dialect introduces an abstraction for these operations without immediately
+                        committing to any specific hardware ISA.
+                    </p>
+                    <pre><code class="language-mlir">%a = vector.load %A[%i] :
+    memref&lt;128xf32&gt;, vector&lt;4xf32&gt;
+
+%b = vector.load %B[%i] :
+    memref&lt;128xf32&gt;, vector&lt;4xf32&gt;
+
+%c = arith.mulf %a, %b : vector&lt;4xf32&gt;
+</code></pre>
+                    <p>
+                        <em>
+                            Instead of loading and multiplying four individual f32 values, the IR is
+                            written to operate on a vector&lt;4xf32&gt;.
+                        </em>
+                    </p>
+                    <p>
+                        For the matmul op, we use
+                        <code>vector.contract</code>
+                        , which represents a contraction such as a dot product:
+                    </p>
+                    <pre><code class="language-mlir">%result = vector.contract {
+    indexing_maps = [...],
+    iterator_types = [&quot;parallel&quot;, &quot;parallel&quot;, &quot;reduction&quot;]
+} %A, %B, %C
+    : vector&lt;...xf32&gt;, vector&lt;...xf32&gt;, vector&lt;...xf32&gt;
+    -&gt; vector&lt;...xf32&gt;
+</code></pre>
+                    <p>
+                        <em>
+                            Matrix multiplication vectorised. The exact vector shapes and indexing
+                            maps depend on how the program1 was tiled and distributed in the
+                            higher-level IRs.
+                        </em>
+                    </p>
+                    <hr />
+                    <h3 id="gpu-dialect">GPU dialect</h3>
+                    <p>
+                        We can finally lower the optimised and vectorised program into
+                        target-specific instructions, e.g.:
+                    </p>
+                    <ul>
+                        <li>CPU vector instructions (e.g., AVX2 ARM NEON).</li>
+                        <li>GPU warp-level operations.</li>
+                        <li>
+                            NVFP4 matmuls on tensor cores, (for the low precision matmuls you might
+                            see in LLM inference)
+                        </li>
+                    </ul>
+                    <hr />
                     <p>
                         I hated studying computer systems in university. The exams and ideas had a
                         lot of arithmetic and memorisation, but I always preferred algebra growing

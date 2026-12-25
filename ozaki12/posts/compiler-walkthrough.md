@@ -220,6 +220,7 @@ affine.for %i = 0 to 128 {
     }
 }
 ```
+
 *Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but similarly expresses loop bounds and affine indexing expressions.*
 
 Unlike a `linalg.generic` loop, which deals in iterators and indexing maps, `affine` uses control flow and memory ops such as:
@@ -317,6 +318,7 @@ struct MemRef {
     int strides[2];     // Distance between elements along each axis
 };
 ```
+
 *Simplified model for `memref`, detailing everything the compiler needs to know - where it is, how big, and how to access. For example, `memref<3x4xf32, strided<[4, 1]>>` suggests that 3x4 fp32 values are stored somewhere in memory, perhaps written back from some previous computation. Moving 1 row advances 4 elements; moving 1 col advances 1 element.*
 
 ---
@@ -328,6 +330,7 @@ After all those optimisations, the IR is still too far and over-constrained away
 Next up is to lower into more conventional control flow, relaxing `affine`'s additional mathematical constraints, (which enable its reasoning), and moving into a more general-purpose representation.
 
 `scf` provides a more general representation through:
+
 * `scf.for`
 * `scf.if`
 * `scf.while`
@@ -362,11 +365,13 @@ scf.for %i = %c0 to %c128 step %c1 {
     }
 }
 ```
+
 *Matrix multiplication as `scf`.*
 
 Notice that the reduction over `k` is now represented using `iter_args` and `scf.yield`. Instead of repeatedly using `affine.load`/`affine.store` and accessing accumulator in memory, the loop carries the SSA value (`%acc`) between iterations.
 
 This is one way that MLIR maintains SSA even with mutable memory. The compiler can reason that:
+
 * `i` and `j` are independent output dims
 * `k` is a reduction dim
 * The accumulator is a carried state
@@ -385,10 +390,13 @@ So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for l
 CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs take it further, executing very large numbers of operations in parallel, (strongly recommend [Modal's index](https://modal.com/gpu-glossary) for GPU architecture in general).
 
 So instead of representing like:
+
 ```
 for i in range(4): C[i] = A[i] * B[i]
 ```
+
 We'd ideally have a vectorised form like:
+
 ```
 C[0:4] = A[0:4] * B[0:4]
 ```
@@ -404,9 +412,11 @@ MLIR's `vector` dialect introduces an abstraction for these operations without i
 
 %c = arith.mulf %a, %b : vector<4xf32>
 ```
+
 *Instead of loading and multiplying four individual f32 values, the IR is written to operate on a vector<4xf32>.*
 
 For the matmul op, we use `vector.contract`, which represents a contraction such as a dot product:
+
 ```mlir
 %result = vector.contract {
     indexing_maps = [...],
@@ -415,6 +425,7 @@ For the matmul op, we use `vector.contract`, which represents a contraction such
     : vector<...xf32>, vector<...xf32>, vector<...xf32>
     -> vector<...xf32>
 ```
+
 *Matrix multiplication vectorised. The exact vector shapes and indexing maps depend on how the program1 was tiled and distributed in the higher-level IRs.*
 
 ---
@@ -422,6 +433,7 @@ For the matmul op, we use `vector.contract`, which represents a contraction such
 ### GPU dialect
 
 We can finally lower the optimised and vectorised program into target-specific instructions, e.g.:
+
 * CPU vector instructions (e.g., AVX2 ARM NEON).
 * GPU warp-level operations.
 * NVFP4 matmuls on tensor cores, (for the low precision matmuls you might see in LLM inference)
