@@ -385,7 +385,7 @@ Again, we're lowering away from maths and iteration spaces towards the control-f
 
 ### Lowering dialect 2: `vector`
 
-So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop-optimising purposes. However, we know that modern hardware has more efficient programming models to represent this, (now that we've finished our high-level optimising).
+So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop-optimising purposes, but it would be impossible to stream millions/billions of these to hardware or keep them in an instruction memory. However, we know that modern hardware has more efficient programming models to represent this, (now that we've finished our high-level optimising).
 
 CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs take it further, executing very large numbers of operations in parallel, (strongly recommend [Modal's index](https://modal.com/gpu-glossary) for GPU architecture in general).
 
