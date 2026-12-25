@@ -380,6 +380,52 @@ Again, we're lowering away from maths and iteration spaces towards the control-f
 
 ### Lowering dialect 2: `vector`
 
+So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop optimisation purposes. However, we know that modern hardware has more efficient programming models to represent the program, now that we've finished our high-level optimising.
+
+CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs take it further, executing very large numbers of operations in parallel.
+
+So instead of representing like:
+```
+for i in range(4): C[i] = A[i] * B[i]
+```
+We'd ideally have a vectorised form like:
+```
+C[0:4] = A[0:4] * B[0:4]
+```
+
+MLIR's `vector` dialect introduces an abstraction for these operations without immediately committing to any specific hardware ISA.
+
+```mlir
+%a = vector.load %A[%i] :
+    memref<128xf32>, vector<4xf32>
+
+%b = vector.load %B[%i] :
+    memref<128xf32>, vector<4xf32>
+
+%c = arith.mulf %a, %b : vector<4xf32>
+```
+*Instead of loading and multiplying four individual f32 values, the IR is written to operate on a vector<4xf32>.*
+
+For the matmul op, we use `vector.contract`, which represents a contraction such as a dot product:
+```mlir
+%result = vector.contract {
+    indexing_maps = [...],
+    iterator_types = ["parallel", "parallel", "reduction"]
+} %A, %B, %C
+    : vector<...xf32>, vector<...xf32>, vector<...xf32>
+    -> vector<...xf32>
+```
+*Matrix multiplication vectorised. The exact vector shapes and indexing maps depend on how the progran was tiled and distributed in the higher-level IRs.*
+
+---
+
+### GPU dialect
+
+We can finally lower the optimised and vectorised program into target-specific instructions, e.g.:
+* CPU vector instructions (e.g., AVX2 ARM NEON).
+* GPU warp-level operations.
+* NVFP4 matmuls on tensor cores, (for the low precision matmuls you might see in LLM inference)
+
 ---
 
 I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra growing up.
