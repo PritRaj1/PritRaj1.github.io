@@ -220,7 +220,6 @@ affine.for %i = 0 to 128 {
     }
 }
 ```
-
 *Compared to a `linalg.generic` loop body, `affine` moves away from abstract SSA tensors to memory accesses, but similarly expresses loop bounds and affine indexing expressions.*
 
 Unlike a `linalg.generic` loop, which deals in iterators and indexing maps, `affine` uses control flow and memory ops such as:
@@ -318,8 +317,68 @@ struct MemRef {
     int strides[2];     // Distance between elements along each axis
 };
 ```
-
 *Simplified model for `memref`, detailing everything the compiler needs to know - where it is, how big, and how to access. For example, `memref<3x4xf32, strided<[4, 1]>>` suggests that 3x4 fp32 values are stored somewhere in memory, perhaps written back from some previous computation. Moving 1 row advances 4 elements; moving 1 col advances 1 element.*
+
+---
+
+### Lowering dialect 1: `scf`
+
+After all those optimisations, the IR is still too far and over-constrained away from the hardware programming model.
+
+Next up is to lower into more conventional control flow, relaxing `affine`'s additional mathematical constraints, (which enable its reasoning), and moving into a more general-purpose representation.
+
+`scf` provides a more general representation through:
+* `scf.for`
+* `scf.if`
+* `scf.while`
+* `scf.parallel`
+* `scf.forall`
+
+Particularly new against `affine`: `scf.forall` is useful for expressing independent parallel iterations, whilst `scf.parallel` provides parallel loops with reduction support.
+
+```mlir
+scf.for %i = %c0 to %c128 step %c1 {
+    scf.for %j = %c0 to %c128 step %c1 {
+
+        %init = arith.constant 0.0 : f32
+
+        %sum = scf.for %k = %c0 to %c256 step %c1
+            iter_args(%acc = %init) -> (f32) {
+
+            %a = memref.load %A[%i, %k]
+                : memref<128x256xf32>
+
+            %b = memref.load %B[%k, %j]
+                : memref<256x128xf32>
+
+            %product = arith.mulf %a, %b : f32
+            %next = arith.addf %acc, %product : f32
+
+            scf.yield %next : f32
+        }
+
+        memref.store %sum, %C[%i, %j]
+            : memref<128x128xf32>
+    }
+}
+```
+*Matrix multiplication as `scf`.*
+
+Notice that the reduction over `k` is now represented using `iter_args` and `scf.yield`. Instead of repeatedly using `affine.load`/`affine.store` and accessing accumulator in memory, the loop carries the SSA value (`%acc`) between iterations.
+
+This is one way that MLIR maintains SSA even with mutable memory. The compiler can reason that:
+* `i` and `j` are independent output dims
+* `k` is a reduction dim
+* The accumulator is a carried state
+* The output is only written once the reduction finishes
+
+We can also lower scf further into `cf` (Control Flow), which has basic blocks and branching, e.g. `cf.cond_br %condition, ^bb1, ^bb2`
+
+Again, we're lowering away from maths and iteration spaces towards the control-flow and building blocks closer to the hardware backend.
+
+---
+
+### Lowering dialect 2: `vector`
 
 ---
 
