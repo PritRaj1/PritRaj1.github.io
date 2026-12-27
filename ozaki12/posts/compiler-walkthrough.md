@@ -438,16 +438,40 @@ We can finally lower the optimised and vectorised program into target-specific i
 * GPU warp-level operations.
 * NVFP4 matmuls on tensor cores, (for the low precision matmuls you might see in B300 inference)
 
-> **CPU core [(Şuayb, 2026)](https://medium.com/@suaybdemir/simd-and-modern-cpu-architecture-f433c9704a05) vs GPU core [(Modal, 2025)]**
+> **CPU core [(Şuayb, 2026)](https://medium.com/@suaybdemir/simd-and-modern-cpu-architecture-f433c9704a05) vs GPU core [(Modal, 2025)](https://modal.com/gpu-glossary/device-hardware/core)**
 >
 > Beyond the programming model, across vendors: CPU architecture is characterised by small core counts, each with registers, caches, and SIMD execution units, whilst a GPU has many more execution units organised into a heirarchy of SMs, thread blocks, warps + threads.
 >
-> *However, the differences may be slowly narrowing, (e.g. megakernels, sysolic arrays in CPU). In our lifetimes, we may see AI CPUs without the exotic software stacks and manufacturing that GPUs necessitate.*
+> *However, the differences may be slowly narrowing, (e.g. megakernels, systolic arrays in CPU). In our lifetimes, we may see AI CPUs without the exotic software stacks and manufacturing that GPUs necessitate.*
 >
 > ![CPU core](../../images/cpu_core.jpg)
 > ![GPU core](../../images/gpu_core.svg)
 
 Given the difference, we need an IR to describe how the program maps against the difference resources. MLIR provides a generic gpu dialect for this:
+
+```
+gpu.launch
+    blocks(%bx, %by, %bz)
+    in (%grid_x = %c4, %grid_y = %c4, %grid_z = %c1)
+    threads(%tx, %ty, %tz)
+    in (%block_x = %c32, %block_y = %c4, %block_z = %c1) {
+
+    // Each thread processes a portion of the output matrix.
+
+    %i = arith.addi
+        (arith.muli %bx, %block_x),
+        %tx : index
+
+    %j = arith.addi
+        (arith.muli %by, %block_y),
+        %ty : index
+
+    // Computation goes here.
+
+    gpu.terminator
+}
+```
+*A conceptual GPU kernerl in MLIR's generic `gpu` dialect.*
 
 > **[GPU Glossary](https://modal.com/gpu-glossary)** - *Modal*
 >
