@@ -385,9 +385,9 @@ Again, we're lowering away from maths and iteration spaces towards the control-f
 
 ### Lowering dialect 2: `vector`
 
-So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop-optimising purposes, but it would be impossible to stream millions/billions of these to hardware or keep them in an instruction memory. However, we know that modern hardware has more efficient programming models to represent this, (now that we've finished our high-level optimising).
+So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop-optimising purposes, but it would be impossible to compile millions/billions of these, (it would overwhelm the host), or keep them in an instruction memory. However, we know that modern hardware has more efficient programming models to represent these, (now that we've finished our high-level optimising).
 
-CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs take it further, executing very large numbers of operations in parallel, (strongly recommend [Modal's index](https://modal.com/gpu-glossary) for GPU architecture in general).
+CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs take it further, executing very large numbers of operations in parallel.
 
 So instead of representing like:
 
@@ -437,6 +437,21 @@ We can finally lower the optimised and vectorised program into target-specific i
 * CPU vector instructions (e.g., AVX2 ARM NEON).
 * GPU warp-level operations.
 * NVFP4 matmuls on tensor cores, (for the low precision matmuls you might see in B300 inference)
+
+> **CPU core [(Şuayb, 2026)](https://medium.com/@suaybdemir/simd-and-modern-cpu-architecture-f433c9704a05) vs GPU core [(Modal, 2025)]**
+>
+> Beyond the programming model, across vendors: CPU architecture is characterised by small core counts, each with registers, caches, and SIMD execution units, whilst a GPU has many more execution units organised into a heirarchy of SMs, thread blocks, warps + threads.
+>
+> *However, the differences may be slowly narrowing, (e.g. megakernels, sysolic arrays in CPU). In our lifetimes, we may see AI CPUs without the exotic software stacks and manufacturing that GPUs necessitate.*
+>
+> ![CPU core](../../images/cpu_core.jpg)
+> ![GPU core](../../images/gpu_core.svg)
+
+Given the difference, we need an IR to describe how the program maps against the difference resources. MLIR provides a generic gpu dialect for this:
+
+> **[GPU Glossary](https://modal.com/gpu-glossary)** - *Modal*
+>
+> Modal have a much more readable overview on NVIDIA GPU architecture and programming.
 
 ---
 

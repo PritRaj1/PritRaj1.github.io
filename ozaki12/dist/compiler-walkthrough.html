@@ -831,16 +831,15 @@ memref.store %new_value, %C[%i, %j]
                     </h3>
                     <p>
                         So far, our IRs have kept everything in scalar multiply-accumulates (MACs)
-                        for loop-optimising purposes. However, we know that modern hardware has more
-                        efficient programming models to represent this, (now that we&rsquo;ve
+                        for loop-optimising purposes, but it would be impossible to compile
+                        millions/billions of these, (it would overwhelm the host), or keep them in
+                        an instruction memory. However, we know that modern hardware has more
+                        efficient programming models to represent these, (now that we&rsquo;ve
                         finished our high-level optimising).
                     </p>
                     <p>
                         CPUs can be programmed by SIMD (Single Instruction, Multiple Data), and GPUs
-                        take it further, executing very large numbers of operations in parallel,
-                        (strongly recommend
-                        <a href="https://modal.com/gpu-glossary">Modal&rsquo;s index</a>
-                        for GPU architecture in general).
+                        take it further, executing very large numbers of operations in parallel.
                     </p>
                     <p>So instead of representing like:</p>
                     <pre><code>for i in range(4): C[i] = A[i] * B[i]
@@ -898,9 +897,56 @@ memref.store %new_value, %C[%i, %j]
                         <li>GPU warp-level operations.</li>
                         <li>
                             NVFP4 matmuls on tensor cores, (for the low precision matmuls you might
-                            see in LLM inference)
+                            see in B300 inference)
                         </li>
                     </ul>
+                    <blockquote>
+                        <p>
+                            <strong>
+                                CPU core
+                                <a
+                                    href="https://medium.com/@suaybdemir/simd-and-modern-cpu-architecture-f433c9704a05"
+                                >
+                                    (Şuayb, 2026)
+                                </a>
+                                vs GPU core [(Modal, 2025)]
+                            </strong>
+                        </p>
+                        <p>
+                            Beyond the programming model, across vendors: CPU architecture is
+                            characterised by small core counts, each with registers, caches, and
+                            SIMD execution units, whilst a GPU has many more execution units
+                            organised into a heirarchy of SMs, thread blocks, warps + threads.
+                        </p>
+                        <p>
+                            <em>
+                                However, the differences may be slowly narrowing, (e.g. megakernels,
+                                sysolic arrays in CPU). In our lifetimes, we may see AI CPUs without
+                                the exotic software stacks and manufacturing that GPUs necessitate.
+                            </em>
+                        </p>
+                        <p>
+                            <img alt="CPU core" src="../../images/cpu_core.jpg" />
+                            <img alt="GPU core" src="../../images/gpu_core.svg" />
+                        </p>
+                    </blockquote>
+                    <p>
+                        Given the difference, we need an IR to describe how the program maps against
+                        the difference resources. MLIR provides a generic gpu dialect for this:
+                    </p>
+                    <blockquote>
+                        <p>
+                            <strong>
+                                <a href="https://modal.com/gpu-glossary">GPU Glossary</a>
+                            </strong>
+                            -
+                            <em>Modal</em>
+                        </p>
+                        <p>
+                            Modal have a much more readable overview on NVIDIA GPU architecture and
+                            programming.
+                        </p>
+                    </blockquote>
                     <hr />
                     <p>
                         I hated studying computer systems in university. The exams and ideas had a
