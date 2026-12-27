@@ -471,7 +471,7 @@ gpu.launch
     gpu.terminator
 }
 ```
-*A conceptual GPU kernerl in MLIR's generic `gpu` dialect.*
+*A conceptual GPU kernel launch in MLIR's generic `gpu` dialect.*
 
 > **[GPU Glossary](https://modal.com/gpu-glossary)** - *Modal*
 >
