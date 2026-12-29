@@ -251,9 +251,11 @@ $$
 
 The IKO is the only nonlocal piece of the layer, capturing how different points in space-time relate to one another. Every architecture in the family is a choice of how to parametrise $\kappa_\theta$. For example:
 
-- **CNN** — *translation-equivariant, compactly supported, weights shared across $x$*: Kernel $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ with support on a small neighbourhood. Strong bias toward locality and shift equivariance. $O(k^d)$ parameters for a stencil of size $k$ in $d$ dimensions. Fails when the true kernel is global or anisotropic.
-- **FNO** — *Fourier Neural Operator ([arXiv 2010.08895](https://arxiv.org/abs/2010.08895))*: Same translation-invariant kernel $\kappa(x - y)$, global support. The convolution theorem turns the integral into a pointwise multiplication in the spectral domain (spectral convolution), well suited to acceleration: $(\mathcal{K} v)(x) = \mathcal{F}^{-1}\!\left(R_\theta \cdot \mathcal{F}(v)\right)(x)$, with learnable weights $R_\theta$ on a finite set of modes. Biased toward dynamics in a low-frequency band (holds for many smooth PDEs).
-- **Attn** — *entirely data-dependent, learned per pair, no sharing ([arXiv 2105.14995](https://arxiv.org/abs/2105.14995))*: Kernel $\kappa(x, y; v) = \mathrm{softmax}\!\left(q(v(x)) \cdot k(v(y)) / \sqrt{d_k}\right)$ is itself a function of the input through learned projections $q, k, V$. All weights are learned from data at a specific discretisation, and they're not shared. Uninformed about the problem and relies heavily on observational biases. Attention is the only part of a Transformer that "relays information" between tokens (I personally found [Neel Nanda's explanations](https://www.neelnanda.io/mechanistic-interpretability/a-walkthrough-of-a-mathematical-framework-for-transformer-circuits) extremely valuable - one of the many inspirations for this website).
+| Operator | Inductive Bias & Key Notes |
+| --- | --- |
+| **CNN** | *Translation-equivariant, compactly supported, weights shared across $x$.* Kernel $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ on a small neighbourhood; $O(k^d)$ parameters for a stencil of size $k$ in $d$ dimensions. Fails when the true kernel is global or anisotropic. |
+| **FNO** | *Fourier Neural Operator ([arXiv 2010.08895](https://arxiv.org/abs/2010.08895)).* Translation-invariant kernel $\kappa(x - y)$ with global support; spectral convolution $(\mathcal{K} v)(x) = \mathcal{F}^{-1}\!\left(R_\theta \cdot \mathcal{F}(v)\right)(x)$ with learnable weights $R_\theta$ on a finite set of modes. Biased toward low-frequency dynamics. |
+| **Attn** | *Entirely data-dependent, learned per pair, no sharing ([arXiv 2105.14995](https://arxiv.org/abs/2105.14995)).* Kernel $\kappa(x, y; v) = \mathrm{softmax}\!\left(q(v(x)) \cdot k(v(y)) / \sqrt{d_k}\right)$ via learned projections $q, k, V$; relies heavily on observational biases and relays information between tokens. |
 
 ---
 
