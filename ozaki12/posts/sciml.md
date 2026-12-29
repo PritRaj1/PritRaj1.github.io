@@ -251,7 +251,7 @@ $$
 
 The IKO is the only nonlocal piece of the layer, capturing how different points in space-time relate to one another. Every architecture in the family is a choice of how to parametrise $\kappa_\theta$. For example:
 
-| Operator | Inductive Bias & Key Notes |
+| Operator | Inductive Bias |
 | --- | --- |
 | **CNN** | *Translation-equivariant, compactly supported, weights shared across $x$.* Kernel $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ on a small neighbourhood; $O(k^d)$ parameters for a stencil of size $k$ in $d$ dimensions. Fails when the true kernel is global or anisotropic. |
 | **FNO** | *Fourier Neural Operator ([arXiv 2010.08895](https://arxiv.org/abs/2010.08895)).* Translation-invariant kernel $\kappa(x - y)$ with global support; spectral convolution $(\mathcal{K} v)(x) = \mathcal{F}^{-1}\!\left(R_\theta \cdot \mathcal{F}(v)\right)(x)$ with learnable weights $R_\theta$ on a finite set of modes. Biased toward low-frequency dynamics. |
