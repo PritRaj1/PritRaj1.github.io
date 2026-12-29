@@ -352,9 +352,11 @@ wavKAN + CNN at 35,919 parameters, **166x smaller** than the baseline, gets clos
 
 ### On the Scalability of Attention
 
-With abundant data and unknown structure, more compute is better than more research into bespoke architectures, especially when they're difficult to parallelise.
+So, we once again covered my arguments against the thinking standardisation presented [last time,](./slop-of-scaling.html) with code/projects to evidence my obstinance.
 
-**You want to be greedy with your hardware usage, not your time spent.**
+To reiterate from [that issue:](./slop-of-scaling.html) with abundant data and unknown structure, more compute is better than more research into bespoke architectures, especially when they're difficult to parallelise.
+
+> You want to be greedy with your hardware usage, not your time spent.
 
 Attention is highly data-parallel and versatile. It's matmul-heavy and scales on existing hardware. The recurrent neural operator is sequential (it only outperformed on wall-clock in the above project because the scale was small).
 
@@ -362,4 +364,4 @@ However, there's a difference between scaling a system and understanding one. I'
 
 We can't always increase the amount of data we have, but we can certainly increase the amount of knowledge we have using data-driven means. This is how we move up the y-axis in that first figure, commonly referred to as **scientific discovery**.
 
-असतो मा सद्गमय
+> **असतो मा सद्गमय**
