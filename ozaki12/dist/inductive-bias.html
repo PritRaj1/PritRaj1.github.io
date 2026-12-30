@@ -59,7 +59,7 @@
                 <header class="ozaki-article-header">
                     <h1>AI is NOTHING without Bias (unfinished)</h1>
                     <div class="ozaki-meta">
-                        <time datetime="2026-12-30">2026-12-30</time>
+                        <time datetime="2026-12-28">2026-12-28</time>
                     </div>
                 </header>
 
@@ -369,9 +369,7 @@
                         map between
                         <em>infinite-dimensional function spaces:</em>
                     </p>
-                    <p>
-                        $$ \mathcal{A}(D; \mathbb{R}^{d_a})\to \mathcal{U}(D; \mathbb{R}^{d_u}) $$
-                    </p>
+                    $$ \mathcal{A}(D; \mathbb{R}^{d_a})\to \mathcal{U}(D; \mathbb{R}^{d_u}) $$
                     <p>
                         Discretisation, $D$, is a lossy sampling detail of the input function. And
                         trained at one resolution, neural operators can still generalise to others:
@@ -394,6 +392,331 @@
                             trade accuracy for speed and discretisation invariance.
                         </p>
                     </blockquote>
+                    <hr />
+                    <h3 id="integral-kernel-operator">Integral Kernel Operator</h3>
+                    <p>A neural-operator layer has the form</p>
+                    $$ v_{t+1}(x) = \sigma\!\left(W v_t(x) + (\mathcal{K} v_t)(x) + b\right) $$
+                    <p>where the integral kernel operator (IKO) is</p>
+                    $$ (\mathcal{K} v_t)(x) = \int_D \kappa_\theta(x, y)\, v_t(y)\, dy. $$
+                    <p>
+                        The IKO is the only nonlocal piece of the layer, capturing how different
+                        points in space-time relate to one another. Every architecture in the family
+                        is a choice of how to parametrise $\kappa_\theta$. For example:
+                    </p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operator</th>
+                                <th>Inductive Bias</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CNN</strong></td>
+                                <td>
+                                    <em>
+                                        Translation-equivariant, compactly supported, weights shared
+                                        across $x$.
+                                    </em>
+                                    Kernel $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ on a small
+                                    neighbourhood; $O(k^d)$ parameters for a stencil of size $k$ in
+                                    $d$ dimensions. Fails when the true kernel is global or
+                                    anisotropic.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>FNO</strong></td>
+                                <td>
+                                    <em>
+                                        Fourier Neural Operator (
+                                        <a href="https://arxiv.org/abs/2010.08895">
+                                            arXiv 2010.08895
+                                        </a>
+                                        ).
+                                    </em>
+                                    Translation-invariant kernel $\kappa(x - y)$ with global
+                                    support; spectral convolution $(\mathcal{K} v)(x) =
+                                    \mathcal{F}^{-1}!\left(R_\theta \cdot \mathcal{F}(v)\right)(x)$
+                                    with learnable weights $R_\theta$ on a finite set of modes.
+                                    Biased toward low-frequency dynamics.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attn</strong></td>
+                                <td>
+                                    <em>
+                                        Entirely data-dependent, learned per pair, no sharing (
+                                        <a href="https://arxiv.org/abs/2105.14995">
+                                            arXiv 2105.14995
+                                        </a>
+                                        ).
+                                    </em>
+                                    Kernel $\kappa(x, y; v) = \mathrm{softmax}!\left(q(v(x)) \cdot
+                                    k(v(y)) / \sqrt{d_k}\right)$ via learned projections $q, k, V$;
+                                    relies heavily on observational biases and relays information
+                                    between tokens.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <hr />
+                    <h3 id="the-mechanics-of-language">The Mechanics of Language</h3>
+                    <p>
+                        Transformers and attention have sequence length dimension (temporal) and an
+                        embedding dimension (spatial). Almost like a discretised 2D field.
+                    </p>
+                    <p>
+                        Self-attention can be viewed as a specific application of the IKO at a
+                        specific discretisation, $(\mathcal{K} v)(x) = \int \kappa(x, y)\, v(y)\,
+                        dy$, applied along the sequence axis. So the same operator learning maths
+                        applies to natural language and Transformers as it does below with
+                        viscoelastic materials, Darcy flows, and other PDE systems.
+                    </p>
+                    <p>
+                        Which raises a question:
+                        <strong>
+                            if the same framework fits viscoplastic mechanics, fluid flow, and
+                            natural language, is language itself a (very complicated) system of
+                            PDEs?
+                        </strong>
+                    </p>
+                    <p>
+                        I strongly suspect yes, and there is maybe a better (continuous)
+                        representation for natural language somewhere out there in the void (
+                        <a href="https://openreview.net/forum?id=5aR4IWuAmu">
+                            interesting example with Continuous Diffusion Modelling, still a
+                            Transformer
+                        </a>
+                        ).
+                    </p>
+                    <p>
+                        It&rsquo;s a burning, existential question that needs asking: what exactly
+                        are the secrets of natural language?
+                    </p>
+                    <p>
+                        Denying that curiosity is accepting that at some scale and with some
+                        specifics (e.g. decoder-only, autoregressive), the Transformer architecture
+                        is enough to replicate spoken word and all of its nuance without questioning
+                        why.
+                    </p>
+                    <blockquote>
+                        <p><strong>Is that something we&rsquo;re willing to accept?</strong></p>
+                    </blockquote>
+                    <hr />
+                    <h3 id="where-attention-fails">Where Attention Fails</h3>
+                    <p>
+                        If you know the family of PDEs your data comes from, a model with the
+                        correct inductive biases outperforms on:
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>parameter and data efficiency</strong>
+                            - less storage and training required
+                        </li>
+                        <li>
+                            <strong>generalisation</strong>
+                            - encoded info (translation, time-reversal, conservation) holds beyond
+                            the training distribution
+                        </li>
+                        <li>
+                            <strong>explainability and discoverability</strong>
+                            - confident the model is able to discover the relationships you&rsquo;re
+                            targeting
+                        </li>
+                        <li>
+                            <strong>cost</strong>
+                            - FFT is $O(N \log N)$, truncated graph kernel is $O(N k)$, but
+                            Attention is $O(N^2)$ in sequence length
+                        </li>
+                    </ul>
+                    <hr />
+                    <h3 id="1d-three-phase-viscoelastic-composite">
+                        1D Three-Phase Viscoelastic Composite
+                    </h3>
+                    <blockquote>
+                        <p>
+                            <strong>
+                                <a href="https://github.com/PritRaj1/visco-seq">
+                                    Viscoplastic Sequence Models
+                                </a>
+                            </strong>
+                            -
+                            <em>PritRaj1∗</em>
+                        </p>
+                        <p>
+                            GitHub repo for Transformer vs Neural Operator on 1D unit cell problem
+                            with a viscoelastic constitutive relation.
+                        </p>
+                    </blockquote>
+                    <p>
+                        A 1D unit cell of a composite made from three materials, subject to a cyclic
+                        strain. Each phase has its own Young&rsquo;s modulus $E(x)$ and viscosity
+                        $v(x)$, so both are piecewise-constant across the three phases. The
+                        constitutive law below couples the stress field $\sigma(x, t)$ to the strain
+                        field $\epsilon(x, t)$ and the rate of displacement $\partial u/\partial t$.
+                    </p>
+                    <p>
+                        Goal: models have to learn the operator $\epsilon(\cdot, t) \to
+                        \sigma(\cdot, t)$ rolled forward in time.
+                    </p>
+                    $$ \sigma(x, t) = E(x)\, \epsilon(x, t) + v(x)\, \partial u(x, t) / \partial t
+                    $$
+                    <figure class="ozaki-figure-side">
+                        <img
+                            src="../../images/Transformer_visco_prediction.gif"
+                            alt="Transformer prediction on viscoelastic stress field"
+                            loading="lazy"
+                        />
+                        <img
+                            src="../../images/RNO_visco_prediction.gif"
+                            alt="RNO prediction on viscoelastic stress field"
+                            loading="lazy"
+                        />
+                        <figcaption>
+                            <strong>Transformer vs. RNO:</strong>
+                            Transformer (4,257,391 params, 8.2 min/run) vs. RNO (39 params +
+                            PDE/time-series bias, 6.9 min/run).
+                        </figcaption>
+                    </figure>
+                    <p>
+                        4,257,391 versus 39 parameters, a
+                        <strong>109,164x ratio</strong>
+                        between them. Same amount of data, same amount of tuning, both fit the data.
+                        The Recurrent Neural Operator wins by carrying two biases Attention has to
+                        learn:
+                    </p>
+                    <ol>
+                        <li>
+                            <strong>PDE bias</strong>
+                            - it&rsquo;s a neural operator.
+                        </li>
+                        <li>
+                            <strong>time-series bias</strong>
+                            - the same kernel/weights are reused every timestep (Markov assumption).
+                            Attention has to otherwise learn this from the context/input sequence
+                            alone.
+                        </li>
+                    </ol>
+                    <hr />
+                    <h3 id="2d-darcy-flow-on-the-unit-box">2D Darcy Flow on the Unit Box</h3>
+                    <blockquote>
+                        <p>
+                            <strong>
+                                <a href="https://github.com/PritRaj1/darcy-cnn">
+                                    2D Darcy Flow Models
+                                </a>
+                            </strong>
+                            -
+                            <em>PritRaj1∗</em>
+                        </p>
+                        <p>GitHub repo for CNN vs FNO on 2D Darcy Flow problem.</p>
+                    </blockquote>
+                    <p>
+                        Fluid pressing through a porous medium, 2D on the unit box. The permeability
+                        $a(x)$ is a heterogeneous random field, forcing $f(x)$ is constant. The
+                        Darcy PDE below gives the pressure field $u(x)$ for any permeability sample.
+                    </p>
+                    <p>Goal: models have to learn the operator $a \to u$.</p>
+                    <p>
+                        <strong>
+                            No iterative PDE solver at inference time, just a single forward pass!
+                        </strong>
+                    </p>
+                    <p>
+                        People think AI is unsustainable, but these neural operators are a potential
+                        replacement for the slow, iterative solvers running on today&rsquo;s HPCs.
+                    </p>
+                    $$ -\nabla \cdot (a(x)\, \nabla u(x)) = f(x), \; x \in (0, 1)^2 $$
+                    <figure class="ozaki-figure">
+                        <img
+                            src="../../images/MLP CNN_prediction.gif"
+                            alt="MLP + CNN prediction on Darcy flow"
+                            loading="lazy"
+                        />
+                        <figcaption>
+                            <strong>MLP + CNN:</strong>
+                            5,982,121 params (bias-free baseline, locality only).
+                        </figcaption>
+                    </figure>
+                    <figure class="ozaki-figure">
+                        <img
+                            src="../../images/KAN CNN_prediction.gif"
+                            alt="Wavelet KAN + CNN prediction on Darcy flow"
+                            loading="lazy"
+                        />
+                        <figcaption>
+                            <strong>wavKAN + CNN:</strong>
+                            35,919 params + wavelet bias.
+                        </figcaption>
+                    </figure>
+                    <figure class="ozaki-figure">
+                        <img
+                            src="../../images/MLP FNO_prediction.gif"
+                            alt="MLP + FNO prediction on Darcy flow"
+                            loading="lazy"
+                        />
+                        <figcaption>
+                            <strong>MLP + FNO:</strong>
+                            4,667,665 params + spectral bias.
+                        </figcaption>
+                    </figure>
+                    <p>
+                        MLP + CNN at 6M is the bias-free baseline, locality only. MLP + FNO at 4.7M
+                        is the best fit. Its spectral prior on the IKO matches the elliptic
+                        PDE&rsquo;s smooth solution structure.
+                    </p>
+                    <p>
+                        wavKAN + CNN at 35,919 parameters,
+                        <strong>166x smaller</strong>
+                        than the baseline, gets close to FNO by parametrising the univariate
+                        activations as wavelets (
+                        <a href="https://arxiv.org/abs/2405.12832">arXiv 2405.12832</a>
+                        ). Wavelets are local in both space and frequency, so they resolve features
+                        in permeability without spreading them across many modes. Slightly worse fit
+                        than FNO, much better params-per-fidelity ratio.
+                    </p>
+                    <hr />
+                    <h3 id="on-the-scalability-of-attention">On the Scalability of Attention</h3>
+                    <p>
+                        So, we once again covered my arguments against the thinking standardisation
+                        presented
+                        <a href="./slop-of-scaling.html">last time,</a>
+                        with code/projects to evidence my obstinance.
+                    </p>
+                    <p>
+                        To reiterate from
+                        <a href="./slop-of-scaling.html">that issue:</a>
+                        with abundant data and unknown structure, more compute is better than more
+                        research into bespoke architectures, especially when they&rsquo;re difficult
+                        to parallelise.
+                    </p>
+                    <blockquote>
+                        <p>You want to be greedy with your hardware usage, not your time spent.</p>
+                    </blockquote>
+                    <p>
+                        Attention is highly data-parallel and versatile. It&rsquo;s matmul-heavy and
+                        scales on existing hardware. The recurrent neural operator is sequential (it
+                        only outperformed on wall-clock in the above project because the scale was
+                        small).
+                    </p>
+                    <p>
+                        However, there&rsquo;s a difference between scaling a system and
+                        understanding one. I&rsquo;d rather embed the secrets of natural language,
+                        the dynamics of protein folding, and the geometry of intelligence into a
+                        model than start from scratch and arrive at a worse understanding.
+                    </p>
+                    <p>
+                        We can&rsquo;t always increase the amount of data we have, but we can
+                        certainly increase the amount of knowledge we have using data-driven means.
+                        This is how we move up the y-axis in that first figure, commonly referred to
+                        as
+                        <strong>scientific discovery</strong>
+                        .
+                    </p>
+                    <blockquote>
+                        <p><strong>असतो मा सद्गमय</strong></p>
+                    </blockquote>
+                    <h1 id="-ozaki12">- OZAKI¹²</h1>
                 </div>
 
                 <footer class="ozaki-article-footer">

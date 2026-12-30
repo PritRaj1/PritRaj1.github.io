@@ -545,9 +545,9 @@ for i in 1:128:
                         <strong>a polyhedra</strong>
                         :
                     </p>
+                    $$ D = \{ (i,j,k) \in \mathbb{Z}^3 \mid 0 \leq i < 128,\; 0 \leq j < 128,\; 0
+                    \leq k < 256 \} $$
                     <p>
-                        $$ D = { (i,j,k) \in \mathbb{Z}^3 \mid 0 \leq i &lt; 128,\; 0 \leq j &lt;
-                        128,\; 0 \leq k &lt; 256 } $$
                         <em>
                             Iteration space: every valid multiply-accumulate iteration, (i,j,k),
                             corresponds to an integer point inside this three-dimensional region.
@@ -909,7 +909,10 @@ memref.store %new_value, %C[%i, %j]
                                 >
                                     (Şuayb, 2026)
                                 </a>
-                                vs GPU core [(Modal, 2025)]
+                                vs GPU core
+                                <a href="https://modal.com/gpu-glossary/device-hardware/core">
+                                    (Modal, 2025)
+                                </a>
                             </strong>
                         </p>
                         <p>
@@ -921,8 +924,9 @@ memref.store %new_value, %C[%i, %j]
                         <p>
                             <em>
                                 However, the differences may be slowly narrowing, (e.g. megakernels,
-                                sysolic arrays in CPU). In our lifetimes, we may see AI CPUs without
-                                the exotic software stacks and manufacturing that GPUs necessitate.
+                                systolic arrays in CPU). In our lifetimes, we may see unified AI
+                                CPUs without the exotic software stacks and manufacturing that GPUs
+                                necessitate.
                             </em>
                         </p>
                         <p>
@@ -931,8 +935,38 @@ memref.store %new_value, %C[%i, %j]
                         </p>
                     </blockquote>
                     <p>
-                        Given the difference, we need an IR to describe how the program maps against
-                        the difference resources. MLIR provides a generic gpu dialect for this:
+                        Given the differences across GPUs, we need an IR to describe how the program
+                        maps against the difference resources. MLIR provides a generic
+                        <code>gpu</code>
+                        dialect for this:
+                    </p>
+                    <pre><code>gpu.launch
+    blocks(%bx, %by, %bz)
+    in (%grid_x = %c4, %grid_y = %c4, %grid_z = %c1)
+    threads(%tx, %ty, %tz)
+    in (%block_x = %c32, %block_y = %c4, %block_z = %c1) {
+
+    // Each thread processes a portion of the output matrix.
+
+    %i = arith.addi
+        (arith.muli %bx, %block_x),
+        %tx : index
+
+    %j = arith.addi
+        (arith.muli %by, %block_y),
+        %ty : index
+
+    // Computation goes here.
+
+    gpu.terminator
+}
+</code></pre>
+                    <p>
+                        <em>
+                            A conceptual GPU kernel launch in
+                            <code>gpu</code>
+                            .
+                        </em>
                     </p>
                     <blockquote>
                         <p>

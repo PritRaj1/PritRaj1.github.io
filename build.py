@@ -16,10 +16,12 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", flags=re.DOTALL)
+DISPLAY_MATH_RE = re.compile(r"(?s)\$\$.*?\$\$")
 RAW_HTML_BLOCK_RE = re.compile(
     r"(?is)"
     r"(?:<style\b[^>]*>.*?</style>\s*)*"
     r"(?:<figure\b[^>]*>.*?</figure>"
+    r"|<svg\b[^>]*>.*?</svg>"
     r"|<div\b[^>]*\bclass=[\"'][^\"']*\bvideo-embed\b[^\"']*[\"'][^>]*>.*?</div>"
     r"|<iframe\b[^>]*>.*?</iframe>)"
 )
@@ -108,13 +110,20 @@ def parse_date_value(value: Any, fallback: date) -> date:
 
 def render_markdown(markdown_text: str) -> str:
     raw_blocks: list[str] = []
+    math_blocks: list[str] = []
 
-    def _stash(match: re.Match[str]) -> str:
+    def _stash_raw(match: re.Match[str]) -> str:
         idx = len(raw_blocks)
         raw_blocks.append(match.group(0).strip())
         return f"\n\nOZAKIRAWHTMLBLOCK{idx}ENDTOKEN\n\n"
 
-    protected_markdown = RAW_HTML_BLOCK_RE.sub(_stash, markdown_text)
+    def _stash_math(match: re.Match[str]) -> str:
+        idx = len(math_blocks)
+        math_blocks.append(match.group(0).strip())
+        return f"\n\nOZAKIDISPLAYMATH{idx}ENDTOKEN\n\n"
+
+    protected_markdown = RAW_HTML_BLOCK_RE.sub(_stash_raw, markdown_text)
+    protected_markdown = DISPLAY_MATH_RE.sub(_stash_math, protected_markdown)
 
     rendered = markdown.markdown(
         protected_markdown,
@@ -126,6 +135,14 @@ def render_markdown(markdown_text: str) -> str:
             "toc",
         ],
     )
+
+    for idx, block in enumerate(math_blocks):
+        token = f"OZAKIDISPLAYMATH{idx}ENDTOKEN"
+        rendered = re.sub(
+            rf"(?:<p>\s*)?{re.escape(token)}(?:\s*</p>)?",
+            lambda _m, b=block: b,
+            rendered,
+        )
 
     for idx, block in enumerate(raw_blocks):
         token = f"OZAKIRAWHTMLBLOCK{idx}ENDTOKEN"

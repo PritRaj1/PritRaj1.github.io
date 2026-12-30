@@ -442,12 +442,12 @@ We can finally lower the optimised and vectorised program into target-specific i
 >
 > Beyond the programming model, across vendors: CPU architecture is characterised by small core counts, each with registers, caches, and SIMD execution units, whilst a GPU has many more execution units organised into a heirarchy of SMs, thread blocks, warps + threads.
 >
-> *However, the differences may be slowly narrowing, (e.g. megakernels, systolic arrays in CPU). In our lifetimes, we may see AI CPUs without the exotic software stacks and manufacturing that GPUs necessitate.*
+> *However, the differences may be slowly narrowing, (e.g. megakernels, systolic arrays in CPU). In our lifetimes, we may see unified AI CPUs without the exotic software stacks and manufacturing that GPUs necessitate.*
 >
 > ![CPU core](../../images/cpu_core.jpg)
 > ![GPU core](../../images/gpu_core.svg)
 
-Given the difference, we need an IR to describe how the program maps against the difference resources. MLIR provides a generic gpu dialect for this:
+Given the differences across GPUs, we need an IR to describe how the program maps against the difference resources. MLIR provides a generic `gpu` dialect for this:
 
 ```
 gpu.launch
@@ -471,7 +471,8 @@ gpu.launch
     gpu.terminator
 }
 ```
-*A conceptual GPU kernel launch in MLIR's generic `gpu` dialect.*
+
+*A conceptual GPU kernel launch in `gpu`.*
 
 > **[GPU Glossary](https://modal.com/gpu-glossary)** - *Modal*
 >

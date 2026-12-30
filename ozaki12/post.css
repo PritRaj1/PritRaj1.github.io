@@ -306,6 +306,28 @@ header nav a:hover {
     background: var(--surface);
 }
 
+/* .mp4 */
+.ozaki-body video,
+.ozaki-figure video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 70vh;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    object-fit: contain;
+}
+
+.ozaki-figure figcaption {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
 /* Youtube embed */
 .ozaki-body .video-embed {
     position: relative;
@@ -368,6 +390,95 @@ body > footer {
     font-size: 0.85rem;
     color: var(--muted);
     text-align: center;
+}
+
+/* Flow figure (V_us bursting diagram) */
+.ozaki-body .flow-figure {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 1.6em auto;
+    overflow: visible;
+    color: var(--text);
+}
+
+.ozaki-body .flow-figure .edge,
+.ozaki-body .flow-figure .time-axis {
+    stroke: currentColor;
+    stroke-width: 1.25;
+}
+
+.ozaki-body .flow-figure .threshold {
+    stroke: var(--muted);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+}
+
+.ozaki-body .flow-figure .past {
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ozaki-body .flow-figure .box-sub,
+.ozaki-body .flow-figure .note,
+.ozaki-body .flow-figure .axis-label {
+    fill: var(--text-secondary);
+    font-size: 11px;
+}
+
+.ozaki-body .flow-figure .latent-label {
+    fill: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Gait timing figure */
+.ozaki-body .gait-figure {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 1.6em auto;
+    overflow: visible;
+    color: var(--text);
+}
+
+.ozaki-body .gait-figure .panel-title {
+    fill: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ozaki-body .gait-figure .leg-label,
+.ozaki-body .gait-figure .axis-label {
+    fill: var(--text-secondary);
+    font-size: 11px;
+}
+
+.ozaki-body .gait-figure .time-axis {
+    stroke: currentColor;
+    stroke-width: 1.2;
+}
+
+.ozaki-body .gait-figure .burst {
+    rx: 2;
+    ry: 2;
+}
+
+.ozaki-body .gait-figure .burst-fl {
+    fill: #e07a2d;
+}
+.ozaki-body .gait-figure .burst-fr {
+    fill: #f2a65a;
+}
+.ozaki-body .gait-figure .burst-bl {
+    fill: #7c5dfa;
+}
+.ozaki-body .gait-figure .burst-br {
+    fill: #a78bfa;
 }
 
 @media (max-width: 600px) {

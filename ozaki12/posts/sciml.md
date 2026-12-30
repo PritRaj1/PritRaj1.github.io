@@ -1,7 +1,7 @@
 ---
 title: "AI is NOTHING without Bias (unfinished)"
 slug: "inductive-bias"
-date: "2026-12-30"
+date: "2026-12-28"
 summary: "Into to scientific machine learning and inductive bias."
 ---
 
@@ -232,7 +232,6 @@ If you apply a time-varying strain $\epsilon(x, t)$ to a viscoelastic composite,
 
 > Caveat: neural operators don't yet match the fidelity of numerical solvers, (FEM, FVM, spectral methods, etc.), on most benchmarks. They trade accuracy for speed and discretisation invariance.
 
-
 ---
 
 ### Integral Kernel Operator
@@ -273,7 +272,7 @@ It's a burning, existential question that needs asking: what exactly are the sec
 
 Denying that curiosity is accepting that at some scale and with some specifics (e.g. decoder-only, autoregressive), the Transformer architecture is enough to replicate spoken word and all of its nuance without questioning why.
 
-**Is that something we're willing to accept?**
+> **Is that something we're willing to accept?**
 
 ---
 
@@ -290,7 +289,9 @@ If you know the family of PDEs your data comes from, a model with the correct in
 
 ### 1D Three-Phase Viscoelastic Composite
 
-([GitHub](https://github.com/PritRaj1/visco-seq))
+> **[Viscoplastic Sequence Models](https://github.com/PritRaj1/visco-seq)** - *PritRaj1∗*
+>
+> GitHub repo for Transformer vs Neural Operator on 1D unit cell problem with a viscoelastic constitutive relation.
 
 A 1D unit cell of a composite made from three materials, subject to a cyclic strain. Each phase has its own Young's modulus $E(x)$ and viscosity $v(x)$, so both are piecewise-constant across the three phases. The constitutive law below couples the stress field $\sigma(x, t)$ to the strain field $\epsilon(x, t)$ and the rate of displacement $\partial u/\partial t$.
 
@@ -315,7 +316,9 @@ $$
 
 ### 2D Darcy Flow on the Unit Box
 
-([GitHub](https://github.com/PritRaj1/darcy-cnn))
+> **[2D Darcy Flow Models](https://github.com/PritRaj1/darcy-cnn)** - *PritRaj1∗*
+>
+> GitHub repo for CNN vs FNO on 2D Darcy Flow problem.
 
 Fluid pressing through a porous medium, 2D on the unit box. The permeability $a(x)$ is a heterogeneous random field, forcing $f(x)$ is constant. The Darcy PDE below gives the pressure field $u(x)$ for any permeability sample.
 
@@ -365,3 +368,5 @@ However, there's a difference between scaling a system and understanding one. I'
 We can't always increase the amount of data we have, but we can certainly increase the amount of knowledge we have using data-driven means. This is how we move up the y-axis in that first figure, commonly referred to as **scientific discovery**.
 
 > **असतो मा सद्गमय**
+
+# - OZAKI¹²
