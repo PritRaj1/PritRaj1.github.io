@@ -11,7 +11,7 @@ summary: "Into to scientific machine learning and inductive bias."
 
 *The OZAKI¹² approach to AI*
 
-Last issue: we covered the core arguments for standardisation and scaling.
+[Last issue:](./slop-of-scaling.html) we covered the core arguments for standardisation and scaling.
 
 While the issue was Transformer-focused, we barely even touched the Attention mechanism itself - how and why it works so well for a wide variety of data modalities when trained with enough data.
 
