@@ -2,7 +2,7 @@
 title: "AI is NOTHING without Bias (unfinished)"
 slug: "inductive-bias"
 date: "2026-12-28"
-summary: "Into to scientific machine learning and inductive bias."
+summary: "Intro to scientific machine learning and inductive bias."
 ---
 
 **WORK IN PROGRESS**
@@ -264,7 +264,9 @@ Transformers and attention have sequence length dimension (temporal) and an embe
 
 Self-attention can be viewed as a specific application of the IKO at a specific discretisation, $(\mathcal{K} v)(x) = \int \kappa(x, y)\, v(y)\, dy$, applied along the sequence axis. So the same operator learning maths applies to natural language and Transformers as it does below with viscoelastic materials, Darcy flows, and other PDE systems.
 
-Which raises a question: **if the same framework fits viscoplastic mechanics, fluid flow, and natural language, is language itself a (very complicated) system of PDEs?**
+Which raises a question:
+
+> *If the same framework fits viscoplastic mechanics, fluid flow, and natural language, is language itself a (very complicated) system of PDEs?*
 
 I strongly suspect yes, and there is maybe a better (continuous) representation for natural language somewhere out there in the void ([interesting example with Continuous Diffusion Modelling, still a Transformer](https://openreview.net/forum?id=5aR4IWuAmu)).
 
@@ -289,7 +291,7 @@ If you know the family of PDEs your data comes from, a model with the correct in
 
 ### 1D Three-Phase Viscoelastic Composite
 
-> **[Viscoplastic Sequence Models](https://github.com/PritRaj1/visco-seq)** - *PritRaj1∗*
+> **[Viscoplastic Sequence Models](https://github.com/PritRaj1/visco-seq)** - *PritRaj1*
 >
 > GitHub repo for Transformer vs Neural Operator on 1D unit cell problem with a viscoelastic constitutive relation.
 
@@ -301,11 +303,12 @@ $$
 \sigma(x, t) = E(x)\, \epsilon(x, t) + v(x)\, \partial u(x, t) / \partial t
 $$
 
-<figure class="ozaki-figure-side">
-  <img src="../../images/Transformer_visco_prediction.gif" alt="Transformer prediction on viscoelastic stress field" loading="lazy" />
-  <img src="../../images/RNO_visco_prediction.gif" alt="RNO prediction on viscoelastic stress field" loading="lazy" />
-  <figcaption><strong>Transformer vs. RNO:</strong> Transformer (4,257,391 params, 8.2 min/run) vs. RNO (39 params + PDE/time-series bias, 6.9 min/run).</figcaption>
-</figure>
+> **Transformer vs. RNO**
+>
+> Transformer (4,257,391 params, 8.2 min/run) vs. RNO (39 params + PDE/time-series bias, 6.9 min/run).
+>
+> ![Transformer prediction on viscoelastic stress](../../images/Transformer_visco_prediction.gif)
+> ![RNO prediction on viscoelastic stress field](../../images/RNO_visco_prediction.gif)
 
 4,257,391 versus 39 parameters, a **109,164x ratio** between them. Same amount of data, same amount of tuning, both fit the data. The Recurrent Neural Operator wins by carrying two biases Attention has to learn:
 
@@ -316,7 +319,7 @@ $$
 
 ### 2D Darcy Flow on the Unit Box
 
-> **[2D Darcy Flow Models](https://github.com/PritRaj1/darcy-cnn)** - *PritRaj1∗*
+> **[2D Darcy Flow Models](https://github.com/PritRaj1/darcy-cnn)** - *PritRaj1*
 >
 > GitHub repo for CNN vs FNO on 2D Darcy Flow problem.
 
@@ -332,17 +335,17 @@ $$
 -\nabla \cdot (a(x)\, \nabla u(x)) = f(x), \; x \in (0, 1)^2
 $$
 
-<figure class="ozaki-figure">
+<figure class="ozaki-figure-side">
   <img src="../../images/MLP CNN_prediction.gif" alt="MLP + CNN prediction on Darcy flow" loading="lazy" />
   <figcaption><strong>MLP + CNN:</strong> 5,982,121 params (bias-free baseline, locality only).</figcaption>
 </figure>
 
-<figure class="ozaki-figure">
+<figure class="ozaki-figure-side">
   <img src="../../images/KAN CNN_prediction.gif" alt="Wavelet KAN + CNN prediction on Darcy flow" loading="lazy" />
   <figcaption><strong>wavKAN + CNN:</strong> 35,919 params + wavelet bias.</figcaption>
 </figure>
 
-<figure class="ozaki-figure">
+<figure class="ozaki-figure-side">
   <img src="../../images/MLP FNO_prediction.gif" alt="MLP + FNO prediction on Darcy flow" loading="lazy" />
   <figcaption><strong>MLP + FNO:</strong> 4,667,665 params + spectral bias.</figcaption>
 </figure>
@@ -367,6 +370,6 @@ However, there's a difference between scaling a system and understanding one. I'
 
 We can't always increase the amount of data we have, but we can certainly increase the amount of knowledge we have using data-driven means. This is how we move up the y-axis in that first figure, commonly referred to as **scientific discovery**.
 
-> **असतो मा सद्गमय**
+**असतो मा सद्गमय**
 
 # - OZAKI¹²

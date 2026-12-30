@@ -68,7 +68,8 @@
                     <h3 id="representation-first">Representation First</h3>
                     <p><em>The OZAKI¹² approach to AI</em></p>
                     <p>
-                        Last issue: we covered the core arguments for standardisation and scaling.
+                        <a href="./slop-of-scaling.html">Last issue:</a>
+                        we covered the core arguments for standardisation and scaling.
                     </p>
                     <p>
                         While the issue was Transformer-focused, we barely even touched the
@@ -472,14 +473,16 @@
                         applies to natural language and Transformers as it does below with
                         viscoelastic materials, Darcy flows, and other PDE systems.
                     </p>
-                    <p>
-                        Which raises a question:
-                        <strong>
-                            if the same framework fits viscoplastic mechanics, fluid flow, and
-                            natural language, is language itself a (very complicated) system of
-                            PDEs?
-                        </strong>
-                    </p>
+                    <p>Which raises a question:</p>
+                    <blockquote>
+                        <p>
+                            <em>
+                                If the same framework fits viscoplastic mechanics, fluid flow, and
+                                natural language, is language itself a (very complicated) system of
+                                PDEs?
+                            </em>
+                        </p>
+                    </blockquote>
                     <p>
                         I strongly suspect yes, and there is maybe a better (continuous)
                         representation for natural language somewhere out there in the void (
@@ -541,7 +544,7 @@
                                 </a>
                             </strong>
                             -
-                            <em>PritRaj1∗</em>
+                            <em>PritRaj1</em>
                         </p>
                         <p>
                             GitHub repo for Transformer vs Neural Operator on 1D unit cell problem
@@ -561,23 +564,23 @@
                     </p>
                     $$ \sigma(x, t) = E(x)\, \epsilon(x, t) + v(x)\, \partial u(x, t) / \partial t
                     $$
-                    <figure class="ozaki-figure-side">
-                        <img
-                            src="../../images/Transformer_visco_prediction.gif"
-                            alt="Transformer prediction on viscoelastic stress field"
-                            loading="lazy"
-                        />
-                        <img
-                            src="../../images/RNO_visco_prediction.gif"
-                            alt="RNO prediction on viscoelastic stress field"
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            <strong>Transformer vs. RNO:</strong>
+                    <blockquote>
+                        <p><strong>Transformer vs. RNO</strong></p>
+                        <p>
                             Transformer (4,257,391 params, 8.2 min/run) vs. RNO (39 params +
                             PDE/time-series bias, 6.9 min/run).
-                        </figcaption>
-                    </figure>
+                        </p>
+                        <p>
+                            <img
+                                alt="Transformer prediction on viscoelastic stress"
+                                src="../../images/Transformer_visco_prediction.gif"
+                            />
+                            <img
+                                alt="RNO prediction on viscoelastic stress field"
+                                src="../../images/RNO_visco_prediction.gif"
+                            />
+                        </p>
+                    </blockquote>
                     <p>
                         4,257,391 versus 39 parameters, a
                         <strong>109,164x ratio</strong>
@@ -607,7 +610,7 @@
                                 </a>
                             </strong>
                             -
-                            <em>PritRaj1∗</em>
+                            <em>PritRaj1</em>
                         </p>
                         <p>GitHub repo for CNN vs FNO on 2D Darcy Flow problem.</p>
                     </blockquote>
@@ -627,7 +630,7 @@
                         replacement for the slow, iterative solvers running on today&rsquo;s HPCs.
                     </p>
                     $$ -\nabla \cdot (a(x)\, \nabla u(x)) = f(x), \; x \in (0, 1)^2 $$
-                    <figure class="ozaki-figure">
+                    <figure class="ozaki-figure-side">
                         <img
                             src="../../images/MLP CNN_prediction.gif"
                             alt="MLP + CNN prediction on Darcy flow"
@@ -638,7 +641,7 @@
                             5,982,121 params (bias-free baseline, locality only).
                         </figcaption>
                     </figure>
-                    <figure class="ozaki-figure">
+                    <figure class="ozaki-figure-side">
                         <img
                             src="../../images/KAN CNN_prediction.gif"
                             alt="Wavelet KAN + CNN prediction on Darcy flow"
@@ -649,7 +652,7 @@
                             35,919 params + wavelet bias.
                         </figcaption>
                     </figure>
-                    <figure class="ozaki-figure">
+                    <figure class="ozaki-figure-side">
                         <img
                             src="../../images/MLP FNO_prediction.gif"
                             alt="MLP + FNO prediction on Darcy flow"
@@ -713,9 +716,7 @@
                         <strong>scientific discovery</strong>
                         .
                     </p>
-                    <blockquote>
-                        <p><strong>असतो मा सद्गमय</strong></p>
-                    </blockquote>
+                    <p><strong>असतो मा सद्गमय</strong></p>
                     <h1 id="-ozaki12">- OZAKI¹²</h1>
                 </div>
 
