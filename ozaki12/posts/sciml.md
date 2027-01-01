@@ -275,7 +275,7 @@ Which raises a question:
 
 I strongly suspect yes, and there is maybe a better (continuous) representation for natural language somewhere out there in the void:
 
-> CoBit [(Batzolis et al., 2026)](https://openreview.net/forum?id=5aR4IWuAmu)
+> **CoBit [(Batzolis et al., 2026)](https://openreview.net/forum?id=5aR4IWuAmu)**
 >
 > Here's an interesting example with Continuous Diffusion Modelling. Still a Transformer, but not Autoregressive. A continuous, non-discrete state space might give rise to a better representation for natural language.
 
