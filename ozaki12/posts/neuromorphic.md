@@ -539,7 +539,7 @@ This TED talk on a CPG-driven salamander robot shows how robust the idea is. Swi
 
 ---
 
-## Walking Robots
+## The OZAKI¹² Way
 
 Below are the two walking quadrupedal robots, controlled by CPGs and Simulink MQIF spiking neurons.
 

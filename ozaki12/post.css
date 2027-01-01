@@ -109,38 +109,26 @@ header nav a:hover {
     color: var(--accent);
 }
 
-/* Post layout + optional sticky TOC */
+/* Post layout + sticky TOC */
 .ozaki-post-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-}
-
-@media (min-width: 1140px) {
-    body > header:has(~ main .ozaki-post-layout:has(.ozaki-toc)),
-    body > main:has(.ozaki-post-layout:has(.ozaki-toc)),
-    body > footer:has(.ozaki-post-layout:has(.ozaki-toc)) {
-        max-width: 964px;
-    }
-
-    .ozaki-post-layout:has(.ozaki-toc) {
-        max-width: 964px;
-        grid-template-columns: minmax(0, 680px) 220px;
-        justify-content: center;
-        align-items: start;
-        gap: 64px;
-    }
+    position: relative;
+    max-width: 680px;
+    margin-inline: auto;
 }
 
 .ozaki-toc {
     display: none;
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 1240px) {
     .ozaki-toc {
         display: block;
-        position: sticky;
-        top: 32px;
+        position: fixed;
+        top: 96px;
+        left: calc(50% + 340px + 44px);
+        width: 220px;
+        max-height: calc(100vh - 128px);
+        overflow-y: auto;
         font-size: 0.84rem;
         line-height: 1.45;
     }

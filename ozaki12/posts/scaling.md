@@ -57,10 +57,12 @@ The optimisations available for general-purpose AI accelerators are difficult to
 
 So scaling general-purpose AI chips is about:
 
-* **Compute scaling:** packing more systolic arrays onto a single piece of silicon, (typically with transistor density)
-* **On-chip memory scaling:** More SRAM to keep intermediates (e.g. partially-finished sums, 'pre-fused' output tiles) close to compute and minimise movement
-* **Off-chip memory scaling:** More HBM capacity and bandwidth to feed the chip from larger off-die DRAM, (since weights, activations, KV caches are generally too large for SRAM)
-* **Interconnect scaling:** lower latency between chips to improve the economics of cluster scaling vs transistor scaling, (chips can talk to each other almost as if they were packed on the same die using optics with high signal integrity)
+| Scaling | Description |
+|---|---|
+| **Compute scaling** | Packing more systolic arrays onto a single piece of silicon (with transistor density). |
+| **On-chip memory scaling** | More SRAM to keep intermediates (e.g. partially-finished sums, 'pre-fused' output tiles) close to compute and minimise movement. |
+| **Off-chip memory scaling** | More HBM capacity and bandwidth to feed the chip from larger off-die DRAM (since weights, activations, KV caches are too large for SRAM). |
+| **Interconnect scaling** | Lower latency between chips to improve the economics of cluster scaling vs transistor scaling (chips can talk to each other almost as if they were packed on the same die using optics with high signal integrity). |
 
 > Even the dataflow of a systolic array is practically standardised 👇
 
@@ -92,7 +94,9 @@ This is generally the dominant belief in AI.
 
 General-purpose, compute-scalable methods consistently outperform human-designed, domain-specific rules over time:
 
-* **[Bitter lesson - Wikipedia](https://en.wikipedia.org/wiki/Bitter_lesson)** - *The Bitter Lesson: Richard Sutton arguing for general-purpose methods like search.*
+> **[Bitter lesson - Wikipedia](https://en.wikipedia.org/wiki/Bitter_lesson)**
+>
+> *The Bitter Lesson: Richard Sutton arguing for general-purpose methods like search.*
 
 It makes logical and economic sense to avoid devoting resources to problems that might get solved by scale alone. In fact, many of the emergent capabilities in LLMs can't even manifest without scale.
 

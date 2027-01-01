@@ -40,8 +40,10 @@ It's like a construction toolkit, used in noteworthy projects like:
 
 We'll walk through a typical lowering path to develop familiarity with MLIR-like compilers, mostly because my preferred toolkit generally involves some mix of:
 
-* [JAX:](https://docs.jax.dev/en/latest/) high-performance array programming and autodifferentiation (AD) for bespoke models/scientific computing. With [NNX](https://flax.readthedocs.io/en/latest/nnx_basics.html), [Grain](https://github.com/google/grain), and [Orbax](orbax.readthedocs.io/en/latest/) to abstract away multi-device neural network design, data loading, and model checkpointing.
-* **Julia [Reactant](https://enzymead.github.io/Reactant.jl/stable/):** an XLA compiler for [Julia](https://julialang.org/), which is more performant and functional-programmable than Python (speed of C, high-level mathematical syntax). Often paired with [Enzyme](https://github.com/EnzymeAD) for first-class (bleeding-edge) AD performance - not quite available through JAX for deep learning yet.
+| Framework | Description | Ecosystem / Flow |
+|---|---|---|
+| **[JAX](https://docs.jax.dev/en/latest/)** | High-performance array programming and autodifferentiation (AD) for bespoke models/scientific computing. | [NNX](https://flax.readthedocs.io/en/latest/nnx_basics.html), [Grain](https://github.com/google/grain), and [Orbax](orbax.readthedocs.io/en/latest/) to abstract away multi-device neural network design, data loading, and model checkpointing. |
+| **Julia [Reactant](https://enzymead.github.io/Reactant.jl/stable/)** | An XLA compiler for [Julia](https://julialang.org/), which is more performant and functional-programmable than Python (speed of C, high-level mathematical syntax). | Often paired with [Enzyme](https://github.com/EnzymeAD) for first-class (bleeding-edge) AD perfor |
 
 ---
 
@@ -482,7 +484,7 @@ gpu.launch
 
 ---
 
-## Welp, now you know.
+## Taste & Frameworks
 
 I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra growing up.
 

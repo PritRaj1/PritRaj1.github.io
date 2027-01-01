@@ -92,7 +92,8 @@
                             <p><strong>No fancy algorithms.</strong></p>
                         </blockquote>
                         <p>You don&rsquo;t need reasoning to walk.</p>
-                        <h2 id="neuromorphic-robots">Neuromorphic Robots</h2>
+                        <hr />
+                        <h1 id="neuromorphic-robots">Neuromorphic Robots</h1>
                         <blockquote>
                             <p>
                                 <a href="../../docs/conference_poster.pdf">Poster</a>
@@ -115,7 +116,7 @@
                                 <img alt="NeuroPup" src="../../images/NeuroPup.jpg" />
                             </p>
                         </blockquote>
-                        <h2 id="mechanics-first">Mechanics First</h2>
+                        <h2 id="mechanical-build">Mechanical Build</h2>
                         <h3 id="good-mechanics">Good Mechanics</h3>
                         <p>
                             The default in machine learning is to reach for data, but old-school
@@ -223,7 +224,7 @@
                             important to make the physical build bullet-proof and defensible.
                         </p>
                         <p>Here&rsquo;s how I approached it with biomimicry 👇</p>
-                        <h4 id="1-biomechanics-and-d-o-f">1. Biomechanics and D-o-F</h4>
+                        <h3 id="biomechanics-and-d-o-f">Biomechanics and D-o-F</h3>
                         <p>
                             Nature reflects this
                             <em>mechanics-first</em>
@@ -255,9 +256,7 @@
                             swung the leg, rotating against each other extended/contracted it.
                         </p>
                         <p>The &ldquo;spider&rdquo; leg was just a motorised stick :P</p>
-                        <h4 id="2-mechanical-strength-and-forces">
-                            2. Mechanical strength and forces
-                        </h4>
+                        <h3 id="mechanical-strength-and-forces">Mechanical strength and forces</h3>
                         <p>The motors alone could not carry the chassis and payload:</p>
                         <figure class="ozaki-figure">
                             <video
@@ -333,7 +332,7 @@
                             <li>Remain standing under payload</li>
                             <li>Remain standing under crazy jumping person</li>
                         </ol>
-                        <h4 id="3-final-legs">3. Final legs</h4>
+                        <h3 id="final-legs">Final legs</h3>
                         <blockquote>
                             <p><strong>Final Legs</strong></p>
                             <p>
@@ -629,7 +628,7 @@
                             </p>
                             <p><img alt="Limit cycle" src="../../images/limit_cycle.gif" /></p>
                         </blockquote>
-                        <h4 id="half-centre-cpg">Half-centre CPG</h4>
+                        <h3 id="half-centre-cpg">Half-centre CPG</h3>
                         <p>
                             A half-centre CPG is two coupled MQIF units $A$ and $B$ with inhibitory
                             synapses.
@@ -814,7 +813,7 @@
                             <strong>half-centre CPG oscillator</strong>
                             .
                         </p>
-                        <h4 id="phase-selects-gait">Phase selects gait</h4>
+                        <h3 id="phase-selects-gait">Phase selects gait</h3>
                         <p>
                             Four units connected like above in a directed inhibition graph give a
                             quad-centre CPG, one neuron per leg, (this isn&rsquo;t a formal term in
@@ -1037,7 +1036,7 @@
                                 covers how gaits arise from these simple circuits.
                             </p>
                         </blockquote>
-                        <h2 id="adaptation">Adaptation</h2>
+                        <h3 id="adaptation">Adaptation</h3>
                         <p>
                             When input current $I$ is raised and the firing rate increases, gait
                             frequency climbs with it. Swap the inhibition graph and the gait swaps.
@@ -1072,7 +1071,8 @@
                                 TED talk on CPG-driven salamander robots.
                             </figcaption>
                         </figure>
-                        <h2 id="closing">Closing</h2>
+                        <hr />
+                        <h2 id="the-ozaki12-way">The OZAKI¹² Way</h2>
                         <p>
                             Below are the two walking quadrupedal robots, controlled by CPGs and
                             Simulink MQIF spiking neurons.
@@ -1091,6 +1091,7 @@
                                 <img alt="Spiking LIF neuron" src="../../images/neuron.gif" />
                             </p>
                         </blockquote>
+                        <hr />
                         <p>In nature, locomotion is ultimately resolved by attractor dynamics.</p>
                         <p>
                             Once again, periodic
@@ -1103,7 +1104,7 @@
                             <p><strong>Rhythm does not need to be learned.</strong></p>
                         </blockquote>
                         <p><strong>It&rsquo;s in our wiring</strong></p>
-                        <h1 id="-ozaki12">- OZAKI¹²</h1>
+                        <p><strong>- OZAKI¹²</strong></p>
                     </div>
 
                     <nav class="ozaki-post-nav" aria-label="Post navigation">
@@ -1123,55 +1124,64 @@
                         <p class="ozaki-toc-title">Nav</p>
                         <div class="toc">
                             <ul>
-                                <li><a href="#neuromorphic-robots">Neuromorphic Robots</a></li>
                                 <li>
-                                    <a href="#mechanics-first">Mechanics First</a>
+                                    <a href="#neuromorphic-robots">Neuromorphic Robots</a>
                                     <ul>
                                         <li>
-                                            <a href="#good-mechanics">Good Mechanics</a>
+                                            <a href="#mechanical-build">Mechanical Build</a>
                                             <ul>
                                                 <li>
-                                                    <a href="#1-biomechanics-and-d-o-f">
-                                                        1. Biomechanics and D-o-F
+                                                    <a href="#good-mechanics">Good Mechanics</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#biomechanics-and-d-o-f">
+                                                        Biomechanics and D-o-F
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="#2-mechanical-strength-and-forces">
-                                                        2. Mechanical strength and forces
+                                                    <a href="#mechanical-strength-and-forces">
+                                                        Mechanical strength and forces
                                                     </a>
                                                 </li>
-                                                <li><a href="#3-final-legs">3. Final legs</a></li>
+                                                <li><a href="#final-legs">Final legs</a></li>
                                             </ul>
                                         </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href="#the-locomotion-problem">The Locomotion Problem</a>
-                                    <ul>
                                         <li>
-                                            <a href="#control-is-difficult">Control is Difficult</a>
-                                        </li>
-                                        <li>
-                                            <a href="#above-the-locomotion-layer">
-                                                Above the locomotion layer
+                                            <a href="#the-locomotion-problem">
+                                                The Locomotion Problem
                                             </a>
+                                            <ul>
+                                                <li>
+                                                    <a href="#control-is-difficult">
+                                                        Control is Difficult
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#above-the-locomotion-layer">
+                                                        Above the locomotion layer
+                                                    </a>
+                                                </li>
+                                            </ul>
                                         </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <a href="#central-pattern-generators-cpgs">
-                                        Central Pattern Generators (CPGs)
-                                    </a>
-                                    <ul>
-                                        <li><a href="#half-centre-cpg">Half-centre CPG</a></li>
                                         <li>
-                                            <a href="#phase-selects-gait">Phase selects gait</a>
+                                            <a href="#central-pattern-generators-cpgs">
+                                                Central Pattern Generators (CPGs)
+                                            </a>
+                                            <ul>
+                                                <li>
+                                                    <a href="#half-centre-cpg">Half-centre CPG</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#phase-selects-gait">
+                                                        Phase selects gait
+                                                    </a>
+                                                </li>
+                                                <li><a href="#adaptation">Adaptation</a></li>
+                                            </ul>
                                         </li>
+                                        <li><a href="#the-ozaki12-way">The OZAKI¹² Way</a></li>
                                     </ul>
                                 </li>
-                                <li><a href="#adaptation">Adaptation</a></li>
-                                <li><a href="#closing">Closing</a></li>
-                                <li><a href="#-ozaki12">- OZAKI¹²</a></li>
                             </ul>
                         </div>
                     </div>

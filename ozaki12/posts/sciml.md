@@ -7,9 +7,7 @@ summary: "Intro to scientific machine learning and inductive bias."
 
 **WORK IN PROGRESS**
 
-### Representation First
-
-*The OZAKI¹² approach to AI*
+# The OZAKI¹² Way
 
 [Last issue:](./slop-of-scaling.html) we covered the core arguments for standardisation and scaling.
 
@@ -38,7 +36,7 @@ With that out of the way, let's unpack the core problem that industry likes to i
 
 ---
 
-### Scientific Machine Learning
+## Scientific Machine Learning
 
 *Attention is all you need?*
 
@@ -210,7 +208,7 @@ Below are some specific examples to prove how powerful inductive bias is.
 
 ---
 
-### Neural Operators
+## Neural Operators
 
 *Inductive bias for the physical world*
 
@@ -356,7 +354,7 @@ wavKAN + CNN at 35,919 parameters, **166x smaller** than the baseline, gets clos
 
 ---
 
-### On the Scalability of Attention
+## On the Scalability of Attention
 
 So, we once again covered my arguments against the thinking standardisation presented [last time,](./slop-of-scaling.html) with code/projects to evidence my obstinance.
 

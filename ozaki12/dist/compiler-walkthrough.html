@@ -113,7 +113,7 @@
                             </p>
                         </blockquote>
                         <hr />
-                        <h3 id="what-is-mlir">What is MLIR?</h3>
+                        <h2 id="what-is-mlir">What is MLIR?</h2>
                         <p>
                             An
                             <strong>Intermediate Representation (IR)</strong>
@@ -155,40 +155,66 @@
                             with MLIR-like compilers, mostly because my preferred toolkit generally
                             involves some mix of:
                         </p>
-                        <ul>
-                            <li>
-                                <a href="https://docs.jax.dev/en/latest/">JAX:</a>
-                                high-performance array programming and autodifferentiation (AD) for
-                                bespoke models/scientific computing. With
-                                <a href="https://flax.readthedocs.io/en/latest/nnx_basics.html">
-                                    NNX
-                                </a>
-                                ,
-                                <a href="https://github.com/google/grain">Grain</a>
-                                , and
-                                <a href="orbax.readthedocs.io/en/latest/">Orbax</a>
-                                to abstract away multi-device neural network design, data loading,
-                                and model checkpointing.
-                            </li>
-                            <li>
-                                <strong>
-                                    Julia
-                                    <a href="https://enzymead.github.io/Reactant.jl/stable/">
-                                        Reactant
-                                    </a>
-                                    :
-                                </strong>
-                                an XLA compiler for
-                                <a href="https://julialang.org/">Julia</a>
-                                , which is more performant and functional-programmable than Python
-                                (speed of C, high-level mathematical syntax). Often paired with
-                                <a href="https://github.com/EnzymeAD">Enzyme</a>
-                                for first-class (bleeding-edge) AD performance - not quite available
-                                through JAX for deep learning yet.
-                            </li>
-                        </ul>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Framework</th>
+                                    <th>Description</th>
+                                    <th>Ecosystem / Flow</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            <a href="https://docs.jax.dev/en/latest/">JAX</a>
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        High-performance array programming and autodifferentiation
+                                        (AD) for bespoke models/scientific computing.
+                                    </td>
+                                    <td>
+                                        <a
+                                            href="https://flax.readthedocs.io/en/latest/nnx_basics.html"
+                                        >
+                                            NNX
+                                        </a>
+                                        ,
+                                        <a href="https://github.com/google/grain">Grain</a>
+                                        , and
+                                        <a href="orbax.readthedocs.io/en/latest/">Orbax</a>
+                                        to abstract away multi-device neural network design, data
+                                        loading, and model checkpointing.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            Julia
+                                            <a
+                                                href="https://enzymead.github.io/Reactant.jl/stable/"
+                                            >
+                                                Reactant
+                                            </a>
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        An XLA compiler for
+                                        <a href="https://julialang.org/">Julia</a>
+                                        , which is more performant and functional-programmable than
+                                        Python (speed of C, high-level mathematical syntax).
+                                    </td>
+                                    <td>
+                                        Often paired with
+                                        <a href="https://github.com/EnzymeAD">Enzyme</a>
+                                        for first-class (bleeding-edge) AD perfor
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                         <hr />
-                        <h3 id="frontend-funnel">Frontend funnel</h3>
+                        <h2 id="frontend-funnel">Frontend funnel</h2>
                         <p>Starting from a simple Python matmul:</p>
                         <pre><code class="language-python"># A: 128x256, B: 256x128, C: 128x128
 C = A @ B
@@ -245,10 +271,10 @@ C = A @ B
                             programs.
                         </p>
                         <hr />
-                        <h3 id="optimisation-dialect-1-linalg">
+                        <h2 id="optimisation-dialect-1-linalg">
                             Optimisation dialect 1:
                             <code>linalg</code>
-                        </h3>
+                        </h2>
                         <p>
                             Due to the vast (near-infinite) amount of patterns that can be formed
                             this way, it&rsquo;s
@@ -451,10 +477,10 @@ for i in 1:128:
                             </li>
                         </ul>
                         <hr />
-                        <h3 id="optimisation-dialect-2-affine">
+                        <h2 id="optimisation-dialect-2-affine">
                             Optimisation dialect 2:
                             <code>affine</code>
-                        </h3>
+                        </h2>
                         <p>
                             Once a compiler understands the iteration space and data-access
                             patterns, it can reason about different ways to execute the computation
@@ -670,7 +696,7 @@ for i in 1:128:
                             </p>
                         </blockquote>
                         <hr />
-                        <h3 id="bufferisation">Bufferisation</h3>
+                        <h2 id="bufferisation">Bufferisation</h2>
                         <p>
                             Either before or after
                             <code>affine</code>
@@ -745,10 +771,10 @@ memref.store %new_value, %C[%i, %j]
                             </em>
                         </p>
                         <hr />
-                        <h3 id="lowering-dialect-1-scf">
+                        <h2 id="lowering-dialect-1-scf">
                             Lowering dialect 1:
                             <code>scf</code>
-                        </h3>
+                        </h2>
                         <p>
                             After all those optimisations, the IR is still too far and
                             over-constrained away from the hardware programming model.
@@ -855,10 +881,10 @@ memref.store %new_value, %C[%i, %j]
                             the control-flow and building blocks closer to the hardware backend.
                         </p>
                         <hr />
-                        <h3 id="lowering-dialect-2-vector">
+                        <h2 id="lowering-dialect-2-vector">
                             Lowering dialect 2:
                             <code>vector</code>
-                        </h3>
+                        </h2>
                         <p>
                             So far, our IRs have kept everything in scalar multiply-accumulates
                             (MACs) for loop-optimising purposes, but it would be impossible to
@@ -918,7 +944,7 @@ memref.store %new_value, %C[%i, %j]
                             </em>
                         </p>
                         <hr />
-                        <h3 id="gpu-dialect">GPU dialect</h3>
+                        <h2 id="gpu-dialect">GPU dialect</h2>
                         <p>
                             We can finally lower the optimised and vectorised program into
                             target-specific instructions, e.g.:
@@ -1013,6 +1039,7 @@ memref.store %new_value, %C[%i, %j]
                             </p>
                         </blockquote>
                         <hr />
+                        <h2 id="taste-frameworks">Taste &amp; Frameworks</h2>
                         <p>
                             I hated studying computer systems in university. The exams and ideas had
                             a lot of arithmetic and memorisation, but I always preferred algebra
@@ -1174,11 +1201,16 @@ memref.store %new_value, %C[%i, %j]
                                 </li>
                                 <li><a href="#gpu-dialect">GPU dialect</a></li>
                                 <li>
-                                    <a href="#1-machine-learning-taste">
-                                        1. Machine learning taste
-                                    </a>
+                                    <a href="#taste-frameworks">Taste &amp; Frameworks</a>
+                                    <ul>
+                                        <li>
+                                            <a href="#1-machine-learning-taste">
+                                                1. Machine learning taste
+                                            </a>
+                                        </li>
+                                        <li><a href="#2-compiler-taste">2. Compiler taste</a></li>
+                                    </ul>
                                 </li>
-                                <li><a href="#2-compiler-taste">2. Compiler taste</a></li>
                             </ul>
                         </div>
                     </div>

@@ -190,32 +190,48 @@
                             ).
                         </p>
                         <p>So scaling general-purpose AI chips is about:</p>
-                        <ul>
-                            <li>
-                                <strong>Compute scaling:</strong>
-                                packing more systolic arrays onto a single piece of silicon,
-                                (typically with transistor density)
-                            </li>
-                            <li>
-                                <strong>On-chip memory scaling:</strong>
-                                More SRAM to keep intermediates (e.g. partially-finished sums,
-                                &lsquo;pre-fused&rsquo; output tiles) close to compute and minimise
-                                movement
-                            </li>
-                            <li>
-                                <strong>Off-chip memory scaling:</strong>
-                                More HBM capacity and bandwidth to feed the chip from larger off-die
-                                DRAM, (since weights, activations, KV caches are generally too large
-                                for SRAM)
-                            </li>
-                            <li>
-                                <strong>Interconnect scaling:</strong>
-                                lower latency between chips to improve the economics of cluster
-                                scaling vs transistor scaling, (chips can talk to each other almost
-                                as if they were packed on the same die using optics with high signal
-                                integrity)
-                            </li>
-                        </ul>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Scaling</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Compute scaling</strong></td>
+                                    <td>
+                                        Packing more systolic arrays onto a single piece of silicon
+                                        (with transistor density).
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>On-chip memory scaling</strong></td>
+                                    <td>
+                                        More SRAM to keep intermediates (e.g. partially-finished
+                                        sums, &lsquo;pre-fused&rsquo; output tiles) close to compute
+                                        and minimise movement.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Off-chip memory scaling</strong></td>
+                                    <td>
+                                        More HBM capacity and bandwidth to feed the chip from larger
+                                        off-die DRAM (since weights, activations, KV caches are too
+                                        large for SRAM).
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Interconnect scaling</strong></td>
+                                    <td>
+                                        Lower latency between chips to improve the economics of
+                                        cluster scaling vs transistor scaling (chips can talk to
+                                        each other almost as if they were packed on the same die
+                                        using optics with high signal integrity).
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                         <blockquote>
                             <p>
                                 Even the dataflow of a systolic array is practically standardised 👇
@@ -287,20 +303,21 @@
                             General-purpose, compute-scalable methods consistently outperform
                             human-designed, domain-specific rules over time:
                         </p>
-                        <ul>
-                            <li>
+                        <blockquote>
+                            <p>
                                 <strong>
                                     <a href="https://en.wikipedia.org/wiki/Bitter_lesson">
                                         Bitter lesson - Wikipedia
                                     </a>
                                 </strong>
-                                -
+                            </p>
+                            <p>
                                 <em>
                                     The Bitter Lesson: Richard Sutton arguing for general-purpose
                                     methods like search.
                                 </em>
-                            </li>
-                        </ul>
+                            </p>
+                        </blockquote>
                         <p>
                             It makes logical and economic sense to avoid devoting resources to
                             problems that might get solved by scale alone. In fact, many of the
