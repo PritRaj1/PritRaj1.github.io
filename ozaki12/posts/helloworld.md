@@ -1,5 +1,5 @@
 ---
-title: OZAKI¹² online
+title: 0.0. OZAKI¹² online
 slug: ozaki12-online
 date: 2026-11-30
 summary: "Hello world."

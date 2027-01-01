@@ -1,5 +1,5 @@
 ---
-title: "AI is NOTHING without Bias (unfinished)"
+title: "2.0. AI is NOTHING without Bias (unfinished)"
 slug: "inductive-bias"
 date: "2026-12-28"
 summary: "Intro to scientific machine learning and inductive bias."
@@ -372,4 +372,4 @@ We can't always increase the amount of data we have, but we can certainly increa
 
 **असतो मा सद्गमय**
 
-# - OZAKI¹²
+**- OZAKI¹²**

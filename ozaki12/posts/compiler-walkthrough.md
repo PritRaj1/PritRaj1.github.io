@@ -1,5 +1,5 @@
 ---
-title: "Compiler walkthrough (unfinished)"
+title: "1.5. Compiler walkthrough (unfinished)"
 slug: "compiler-walkthrough"
 date: "2026-12-16"
 summary: "An (over)simplified walkthrough of a general-purpose MLIR compiler lowering path."
@@ -7,13 +7,15 @@ summary: "An (over)simplified walkthrough of a general-purpose MLIR compiler low
 
 **WORK IN PROGRESS**
 
-Compiler engineering is painful, and every head must bow. This is going to be a long-ass post.
+Compiler engineering is painful, and every head must bow. This is going to be an uncharming, long-ass post.
 
 I really look up to the [JuliaLab](https://julia.mit.edu/) members and LLVM/MLIR co-authors, because they're always so helpful despite having awe-inspiring technical expertise.
 
 If we're working on bespoke models, we need a general-purpose compiler to support a wide variety of operations, and we need to understand this compiler to develop taste in machine learning frameworks and how we approach array programming.
 
 We'll walk through an (over)simplified lowering path using Multi-level Intermediate Representation, **MLIR** [(Lattner et al., 2020)](https://arxiv.org/abs/2002.11054).
+
+> *This issue is mostly targetted at a technical audience, i.e., others struggling to develop familiarity with MLIR syntax.*
 
 > **Lowering path**
 >

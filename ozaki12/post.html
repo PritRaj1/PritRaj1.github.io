@@ -15,18 +15,45 @@
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 {% endblock %} {% block content %}
-<article class="ozaki-post">
-    <header class="ozaki-article-header">
-        <h1>{{ title }}</h1>
-        <div class="ozaki-meta">
-            <time datetime="{{ published_on }}">{{ published_on }}</time>
+<div class="ozaki-post-layout">
+    <article class="ozaki-post">
+        <header class="ozaki-article-header">
+            <h1>{{ title }}</h1>
+            <div class="ozaki-meta">
+                <time datetime="{{ published_on }}">{{ published_on }}</time>
+                <span aria-hidden="true">·</span>
+                <span>{{ reading_minutes }} min read</span>
+            </div>
+        </header>
+
+        <div class="ozaki-body">{{ body_html | safe }}</div>
+
+        <nav class="ozaki-post-nav" aria-label="Post navigation">
+            {% if prev_post %}
+            <a class="ozaki-nav-link ozaki-nav-prev" href="{{ prev_post.slug }}.html">
+                <span class="ozaki-nav-label">Previous</span>
+                <strong>{{ prev_post.title }}</strong>
+            </a>
+            {% endif %} {% if next_post %}
+            <a class="ozaki-nav-link ozaki-nav-next" href="{{ next_post.slug }}.html">
+                <span class="ozaki-nav-label">Next</span>
+                <strong>{{ next_post.title }}</strong>
+            </a>
+            {% endif %}
+        </nav>
+
+        <footer class="ozaki-article-footer">
+            <a href="index.html">← Back</a>
+        </footer>
+    </article>
+
+    {% if has_toc %}
+    <aside class="ozaki-toc" aria-label="Table of contents">
+        <div class="ozaki-toc-inner">
+            <p class="ozaki-toc-title">Nav</p>
+            {{ toc_html | safe }}
         </div>
-    </header>
-
-    <div class="ozaki-body">{{ body_html | safe }}</div>
-
-    <footer class="ozaki-article-footer">
-        <a href="index.html">← Back</a>
-    </footer>
-</article>
+    </aside>
+    {% endif %}
+</div>
 {% endblock %}

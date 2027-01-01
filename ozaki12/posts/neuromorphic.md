@@ -1,5 +1,5 @@
 ---
-title: Inductive bias in biomechanics (unfinished)
+title: 3.0. Inductive bias in biomechanics (unfinished)
 date: 2026-12-29
 slug: neuromorphic-robots
 summary: 2-4 neurons replace what an entire neural network and millions of training examples still struggle to reproduce. Rhythm doesn't need to be learned. It's in our wiring.

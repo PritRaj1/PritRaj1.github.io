@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import shutil
 import tempfile
@@ -58,6 +59,8 @@ class Post:
     published_on: date
     summary: str
     body_html: str
+    toc_html: str
+    reading_minutes: int
 
 
 def validate_slug(slug: str) -> str:
@@ -108,7 +111,7 @@ def parse_date_value(value: Any, fallback: date) -> date:
     raise ValueError(f"Unsupported date value: {value!r}")
 
 
-def render_markdown(markdown_text: str) -> str:
+def render_markdown(markdown_text: str) -> tuple[str, str]:
     raw_blocks: list[str] = []
     math_blocks: list[str] = []
 
@@ -125,8 +128,7 @@ def render_markdown(markdown_text: str) -> str:
     protected_markdown = RAW_HTML_BLOCK_RE.sub(_stash_raw, markdown_text)
     protected_markdown = DISPLAY_MATH_RE.sub(_stash_math, protected_markdown)
 
-    rendered = markdown.markdown(
-        protected_markdown,
+    md = markdown.Markdown(
         extensions=[
             "extra",
             "fenced_code",
@@ -135,6 +137,8 @@ def render_markdown(markdown_text: str) -> str:
             "toc",
         ],
     )
+    rendered = md.convert(protected_markdown)
+    toc_html = getattr(md, "toc", "")
 
     for idx, block in enumerate(math_blocks):
         token = f"OZAKIDISPLAYMATH{idx}ENDTOKEN"
@@ -152,7 +156,7 @@ def render_markdown(markdown_text: str) -> str:
             rendered,
         )
 
-    return rendered
+    return rendered, toc_html
 
 
 def derive_summary(body_html: str, max_chars: int = 180) -> str:
@@ -164,6 +168,14 @@ def derive_summary(body_html: str, max_chars: int = 180) -> str:
     if len(plain) <= max_chars:
         return plain
     return plain[:max_chars].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+
+
+def estimate_reading_minutes(body_html: str, wpm: int = 220) -> int:
+    parser = _TextExtractor()
+    parser.feed(body_html)
+    parser.close()
+    words = re.findall(r"\b\w+\b", parser.text())
+    return max(1, math.ceil(len(words) / wpm))
 
 
 def load_posts(posts_dir: Path) -> list[Post]:
@@ -181,10 +193,11 @@ def load_posts(posts_dir: Path) -> list[Post]:
 
         title = str(meta.get("title") or slug.replace("-", " ").title()).strip()
         published_on = parse_date_value(meta.get("date"), fallback=date.today())
-        body_html = render_markdown(markdown_body)
+        body_html, toc_html = render_markdown(markdown_body)
 
         raw_summary = meta.get("summary")
         summary = str(raw_summary).strip() if raw_summary else derive_summary(body_html)
+        reading_minutes = estimate_reading_minutes(body_html)
 
         posts.append(
             Post(
@@ -193,6 +206,8 @@ def load_posts(posts_dir: Path) -> list[Post]:
                 published_on=published_on,
                 summary=summary,
                 body_html=body_html,
+                toc_html=toc_html,
+                reading_minutes=reading_minutes,
             )
         )
 
@@ -216,7 +231,10 @@ def build_site(ozaki_dir: Path, output_dir: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="ozaki12-build-") as tmp_str:
         stage_dir = Path(tmp_str)
 
-        for post in posts:
+        for i, post in enumerate(posts):
+            prev_post = posts[i - 1] if i > 0 else None
+            next_post = posts[i + 1] if i + 1 < len(posts) else None
+
             staged_post_file = resolve_safe_output_path(stage_dir, post.slug)
             staged_post_file.write_text(
                 post_tpl.render(
@@ -224,6 +242,11 @@ def build_site(ozaki_dir: Path, output_dir: Path) -> None:
                     title=post.title,
                     published_on=post.published_on.isoformat(),
                     body_html=post.body_html,
+                    toc_html=post.toc_html,
+                    has_toc=bool(post.toc_html and "<li" in post.toc_html),
+                    reading_minutes=post.reading_minutes,
+                    prev_post=prev_post,
+                    next_post=next_post,
                 ),
                 encoding="utf-8",
             )

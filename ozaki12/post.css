@@ -33,8 +33,7 @@ html {
 }
 
 body {
-    max-width: 680px;
-    margin: 0 auto;
+    margin: 0;
     padding: 40px 22px 72px;
 }
 
@@ -46,7 +45,17 @@ sup {
     top: -0.45em;
 }
 
-/*Nav*/
+/* Shared page frame (index + posts) */
+body > header,
+body > main,
+.ozaki-post-layout,
+.post-list,
+body > footer {
+    max-width: 680px;
+    margin-inline: auto;
+}
+
+/* Nav */
 body > header {
     display: flex;
     flex-wrap: wrap;
@@ -100,7 +109,88 @@ header nav a:hover {
     color: var(--accent);
 }
 
-/*Header*/
+/* Post layout + optional sticky TOC */
+.ozaki-post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+}
+
+@media (min-width: 1140px) {
+    body > header:has(~ main .ozaki-post-layout:has(.ozaki-toc)),
+    body > main:has(.ozaki-post-layout:has(.ozaki-toc)),
+    body > footer:has(.ozaki-post-layout:has(.ozaki-toc)) {
+        max-width: 964px;
+    }
+
+    .ozaki-post-layout:has(.ozaki-toc) {
+        max-width: 964px;
+        grid-template-columns: minmax(0, 680px) 220px;
+        justify-content: center;
+        align-items: start;
+        gap: 64px;
+    }
+}
+
+.ozaki-toc {
+    display: none;
+}
+
+@media (min-width: 1140px) {
+    .ozaki-toc {
+        display: block;
+        position: sticky;
+        top: 32px;
+        font-size: 0.84rem;
+        line-height: 1.45;
+    }
+}
+
+.ozaki-toc-title {
+    margin: 0 0 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ozaki-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ozaki-toc ul ul {
+    padding-left: 12px;
+    margin-top: 3px;
+}
+
+.ozaki-toc li {
+    margin: 5px 0;
+}
+
+.ozaki-toc a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ozaki-toc a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Index heading */
+main > h1 {
+    font-size: clamp(1.75rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+    margin: 0 0 28px;
+}
+
+/* Article header */
 .ozaki-article-header {
     border-bottom: 1px solid var(--border);
     padding-bottom: 18px;
@@ -116,12 +206,17 @@ header nav a:hover {
 }
 
 .ozaki-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
     color: var(--muted);
     font-size: 0.88rem;
     font-variant-numeric: tabular-nums;
     margin: 8px 0 0;
 }
 
+/* Body typography */
 .ozaki-body > *:first-child {
     margin-top: 0;
 }
@@ -214,7 +309,7 @@ header nav a:hover {
     margin: 2.2em 0;
 }
 
-/*Code blocks*/
+/* Code */
 .ozaki-body code {
     font-family: var(--font-mono);
     font-size: 0.86em;
@@ -241,7 +336,7 @@ header nav a:hover {
     font-size: 0.85rem;
 }
 
-/*Images & Side-by-Side Captions*/
+/* Media & tables */
 .ozaki-body img {
     max-width: 100%;
     height: auto;
@@ -265,17 +360,19 @@ header nav a:hover {
 
 .ozaki-figure-side img {
     width: 100%;
-    height: auto;
-    display: block;
     margin: 0;
     border-radius: 4px;
-    border: 1px solid var(--border);
 }
 
-.ozaki-figure-side figcaption {
+.ozaki-figure-side figcaption,
+.ozaki-figure figcaption {
     color: var(--text-secondary);
     font-size: 0.9rem;
     line-height: 1.55;
+}
+
+.ozaki-figure figcaption {
+    margin-top: 10px;
 }
 
 .ozaki-figure-side figcaption strong {
@@ -306,12 +403,10 @@ header nav a:hover {
     background: var(--surface);
 }
 
-/* .mp4 */
 .ozaki-body video,
 .ozaki-figure video {
     display: block;
     width: 100%;
-    max-width: 100%;
     max-height: 70vh;
     height: auto;
     margin: 0 auto;
@@ -321,14 +416,6 @@ header nav a:hover {
     object-fit: contain;
 }
 
-.ozaki-figure figcaption {
-    margin-top: 10px;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.55;
-}
-
-/* Youtube embed */
 .ozaki-body .video-embed {
     position: relative;
     width: 100%;
@@ -360,15 +447,133 @@ header nav a:hover {
     line-height: 1.5;
 }
 
-/*Footer*/
+/* SVG figures (shared base + specific classes) */
+.ozaki-body :is(.flow-figure, .gait-figure, .cpg-figure) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 1.6em auto;
+    overflow: visible;
+    color: var(--text);
+}
+
+.ozaki-body .flow-figure .edge,
+.ozaki-body .flow-figure .time-axis,
+.ozaki-body .gait-figure .time-axis {
+    stroke: currentColor;
+    stroke-width: 1.25;
+}
+
+.ozaki-body .flow-figure .threshold {
+    stroke: var(--muted);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 4;
+}
+
+.ozaki-body .flow-figure .past {
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ozaki-body :is(.flow-figure, .gait-figure) .axis-label {
+    fill: var(--text-secondary);
+    font-size: 11px;
+}
+
+.ozaki-body .flow-figure :is(.box-sub, .note) {
+    fill: var(--text-secondary);
+    font-size: 11px;
+}
+
+.ozaki-body .flow-figure .latent-label {
+    fill: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ozaki-body .gait-figure .panel-title {
+    fill: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ozaki-body .gait-figure .leg-label {
+    fill: var(--text-secondary);
+    font-size: 11px;
+}
+
+.ozaki-body .gait-figure .burst {
+    rx: 2;
+    ry: 2;
+}
+
+.ozaki-body .gait-figure .burst-fl {
+    fill: #e07a2d;
+}
+.ozaki-body .gait-figure .burst-fr {
+    fill: #f2a65a;
+}
+.ozaki-body .gait-figure .burst-bl {
+    fill: #7c5dfa;
+}
+.ozaki-body .gait-figure .burst-br {
+    fill: #a78bfa;
+}
+
+/* Post prev/next + footer */
+.ozaki-post-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.ozaki-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 48%;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ozaki-nav-link:hover strong {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ozaki-nav-link strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.ozaki-nav-next {
+    margin-left: auto;
+    text-align: right;
+}
+
+.ozaki-nav-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
 .ozaki-article-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    margin-top: 44px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
     font-size: 0.92rem;
 }
 
@@ -392,118 +597,10 @@ body > footer {
     text-align: center;
 }
 
-/* Flow figure (V_us bursting diagram) */
-.ozaki-body .flow-figure {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    margin: 1.6em auto;
-    overflow: visible;
-    color: var(--text);
-}
-
-.ozaki-body .flow-figure .edge,
-.ozaki-body .flow-figure .time-axis {
-    stroke: currentColor;
-    stroke-width: 1.25;
-}
-
-.ozaki-body .flow-figure .threshold {
-    stroke: var(--muted);
-    stroke-width: 1.2;
-    stroke-dasharray: 4 4;
-}
-
-.ozaki-body .flow-figure .past {
-    fill: none;
-    stroke: var(--accent);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.ozaki-body .flow-figure .box-sub,
-.ozaki-body .flow-figure .note,
-.ozaki-body .flow-figure .axis-label {
-    fill: var(--text-secondary);
-    font-size: 11px;
-}
-
-.ozaki-body .flow-figure .latent-label {
-    fill: var(--text);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* Gait timing figure */
-.ozaki-body .gait-figure {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    margin: 1.6em auto;
-    overflow: visible;
-    color: var(--text);
-}
-
-.ozaki-body .gait-figure .panel-title {
-    fill: var(--text);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.ozaki-body .gait-figure .leg-label,
-.ozaki-body .gait-figure .axis-label {
-    fill: var(--text-secondary);
-    font-size: 11px;
-}
-
-.ozaki-body .gait-figure .time-axis {
-    stroke: currentColor;
-    stroke-width: 1.2;
-}
-
-.ozaki-body .gait-figure .burst {
-    rx: 2;
-    ry: 2;
-}
-
-.ozaki-body .gait-figure .burst-fl {
-    fill: #e07a2d;
-}
-.ozaki-body .gait-figure .burst-fr {
-    fill: #f2a65a;
-}
-.ozaki-body .gait-figure .burst-bl {
-    fill: #7c5dfa;
-}
-.ozaki-body .gait-figure .burst-br {
-    fill: #a78bfa;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 28px 18px 56px;
-    }
-
-    body > header {
-        margin-bottom: 32px;
-    }
-
-    .ozaki-figure-side {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .ozaki-figure-side--caption-left figcaption {
-        order: 0;
-    }
-}
+/* Index post list */
 .post-list {
     list-style: decimal;
     padding-left: 22px;
-    margin: 0;
 }
 
 .post-list > li {
@@ -547,4 +644,35 @@ body > footer {
     font-size: 0.92rem;
     line-height: 1.55;
     margin: 5px 0 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 28px 18px 56px;
+    }
+
+    body > header {
+        margin-bottom: 32px;
+    }
+
+    .ozaki-figure-side {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .ozaki-figure-side--caption-left figcaption {
+        order: 0;
+    }
+
+    .ozaki-post-nav {
+        flex-direction: column;
+    }
+
+    .ozaki-nav-link,
+    .ozaki-nav-next {
+        max-width: 100%;
+        margin-left: 0;
+        text-align: left;
+    }
 }

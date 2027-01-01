@@ -1,5 +1,5 @@
 ---
-title: "The slop of scaling"
+title: "1.0. The slop of scaling"
 slug: "slop-of-scaling"
 date: "2026-12-01"
 summary: "Key arguments against our bespoke approach to AI as members of the OZAKI¹² initiative, covering standardisation, scaling, and hardware."
@@ -133,7 +133,7 @@ I have no credibility to waste anyway.
 
 On with the pursuit.
 
-# - OZAKI¹²
+**- OZAKI¹²**
 
 <figure class="ozaki-figure">
   <img src="../../images/x-post.png" alt="Richard Sutton X post" loading="lazy" />

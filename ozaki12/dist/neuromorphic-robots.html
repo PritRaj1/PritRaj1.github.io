@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Inductive bias in biomechanics (unfinished) - OZAKI12</title>
+        <title>3.0. Inductive bias in biomechanics (unfinished) - OZAKI12</title>
         <link rel="stylesheet" href="../post.css" />
 
         <script>
@@ -55,1010 +55,1128 @@
         </header>
 
         <main>
-            <article class="ozaki-post">
-                <header class="ozaki-article-header">
-                    <h1>Inductive bias in biomechanics (unfinished)</h1>
-                    <div class="ozaki-meta">
-                        <time datetime="2026-12-29">2026-12-29</time>
-                    </div>
-                </header>
-
-                <div class="ozaki-body">
-                    <p>
-                        <a href="./inductive-bias.html">Last issue</a>
-                        , we covered where Attention fails, using my computational mechanics
-                        projects as evidence. This time, we continue the argument for inductive bias
-                        - evidencing it with my neuromorphic robots project.
-                    </p>
-                    <p>
-                        Whilst I admit
-                        <em>my biases</em>
-                        , the use of bias/priors is immediately apparent and evidenced in biological
-                        intelligence, (which nature has perfectly engineered in a way that we still
-                        struggle to replicate).
-                    </p>
-                    <p>Biological intelligence comes in levels.</p>
-                    <p>
-                        Low-level control is handled by simple circuits in the central nervous
-                        system called central pattern generators (CPGs). These use physical
-                        structure to produce unconscious, rhythmic signals for walking, flying, and
-                        swimming, leaving brain capacity for higher-level coordination and decision
-                        making.
-                    </p>
-                    <blockquote>
-                        <p><strong>No fancy algorithms.</strong></p>
-                    </blockquote>
-                    <p>You don&rsquo;t need reasoning to walk.</p>
-                    <h2 id="neuromorphic-robots">Neuromorphic Robots</h2>
-                    <blockquote>
-                        <p>
-                            <a href="../../docs/conference_poster.pdf">Poster</a>
-                            ·
-                            <a href="https://github.com/Cambridge-Control-Lab/QuadBot-NeuroMorphic">
-                                GitHub
-                            </a>
-                            ·
-                            <a
-                                href="https://uk.mathworks.com/matlabcentral/fileexchange/135517-quadbot-neuromorphic"
-                            >
-                                MATLAB File Exchange
-                            </a>
-                        </p>
-                        <p>Spider-leg and dog-leg neuromorphic quadrupeds.</p>
-                        <p>
-                            <img alt="Synapider" src="../../images/Synapider.jpg" />
-                            <img alt="NeuroPup" src="../../images/NeuroPup.jpg" />
-                        </p>
-                    </blockquote>
-                    <h2 id="mechanics-first">Mechanics First</h2>
-                    <h3 id="good-mechanics">Good Mechanics</h3>
-                    <p>
-                        The default in machine learning is to reach for data, but old-school
-                        engineers first look for mechanical, analogue, or physically-informed
-                        solutions because they are simpler, more reliable, and cheaper.
-                    </p>
-                    <blockquote>
-                        <p>
-                            <strong>
-                                Good mechanics compensates for bad software. Software will never
-                                compensate for bad mechanics.
-                            </strong>
-                        </p>
-                    </blockquote>
-                    <p>
-                        Statistical models work better with task-specific priors. Engineering
-                        systems are the same. Bake structure into the mechanism and the control loop
-                        has less work to do. There are no controllers in any of these clips:
-                    </p>
-                    <figure class="video-embed">
-                        <div class="video-frame">
-                            <iframe
-                                src="https://www.youtube-nocookie.com/embed/pwglOlD7e0M"
-                                title="Crossing gaps with LEGO"
-                                loading="lazy"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allow="
-                                    accelerometer;
-                                    autoplay;
-                                    clipboard-write;
-                                    encrypted-media;
-                                    gyroscope;
-                                    picture-in-picture;
-                                    web-share;
-                                "
-                                allowfullscreen
-                            ></iframe>
+            <div class="ozaki-post-layout">
+                <article class="ozaki-post">
+                    <header class="ozaki-article-header">
+                        <h1>3.0. Inductive bias in biomechanics (unfinished)</h1>
+                        <div class="ozaki-meta">
+                            <time datetime="2026-12-29">2026-12-29</time>
+                            <span aria-hidden="true">·</span>
+                            <span>9 min read</span>
                         </div>
-                        <figcaption>
-                            <strong>Crossing gaps with LEGO:</strong>
-                            <a href="https://www.youtube.com/@BrickExperimentChannel">
-                                Brick Experiment Channel
-                            </a>
-                            .
-                        </figcaption>
-                    </figure>
-                    <figure class="video-embed">
-                        <div class="video-frame">
-                            <iframe
-                                src="https://www.youtube-nocookie.com/embed/MwHHErfX9hI"
-                                title="Climbing obstacles with LEGO"
-                                loading="lazy"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allow="
-                                    accelerometer;
-                                    autoplay;
-                                    clipboard-write;
-                                    encrypted-media;
-                                    gyroscope;
-                                    picture-in-picture;
-                                    web-share;
-                                "
-                                allowfullscreen
-                            ></iframe>
-                        </div>
-                        <figcaption>
-                            <strong>Climbing obstacles with LEGO:</strong>
-                            Brick Experiment Channel (BEC).
-                        </figcaption>
-                    </figure>
-                    <figure class="video-embed">
-                        <div class="video-frame">
-                            <iframe
-                                src="https://www.youtube-nocookie.com/embed/zfkCWmBtuMA"
-                                title="Base isolation"
-                                loading="lazy"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allow="
-                                    accelerometer;
-                                    autoplay;
-                                    clipboard-write;
-                                    encrypted-media;
-                                    gyroscope;
-                                    picture-in-picture;
-                                    web-share;
-                                "
-                                allowfullscreen
-                            ></iframe>
-                        </div>
-                        <figcaption>
-                            <strong>Passive base isolation:</strong>
-                            <a href="https://www.youtube.com/@insidetoyamajapan5497">
-                                Inside Toyama Japan
-                            </a>
-                            .
-                        </figcaption>
-                    </figure>
-                    <p>
-                        The mechanics does the work that a controller would otherwise be asked to
-                        do.
-                    </p>
-                    <p>
-                        So before even considering the best algorithm for the job, it&rsquo;s
-                        important to make the physical build bullet-proof and defensible.
-                    </p>
-                    <p>Here&rsquo;s how I approached it with biomimicry 👇</p>
-                    <h4 id="1-biomechanics-and-d-o-f">1. Biomechanics and D-o-F</h4>
-                    <p>
-                        Nature reflects this
-                        <em>mechanics-first</em>
-                        philosophy in everything - no part of an organism has been designed in
-                        isolation. To design quadrupeds for my project, two distinct movement
-                        patterns were established using ideas from animals with different
-                        degrees-of-freedom in their limbs:
-                    </p>
-                    <blockquote>
-                        <p><strong>Early prototypes</strong></p>
+                    </header>
+
+                    <div class="ozaki-body">
                         <p>
-                            Dog-leg (joints + elastic band, like a muscle) and spider-leg (one
-                            motor, one joint).
+                            <a href="./inductive-bias.html">Last issue</a>
+                            , we covered where Attention fails, using my computational mechanics
+                            projects as evidence. This time, we continue the argument for inductive
+                            bias - evidencing it with my neuromorphic robots project.
                         </p>
                         <p>
-                            <img
-                                alt="Joints-only dog-leg prototype, no motors yet, moved by hand"
-                                src="../../images/prototype.gif"
-                            />
-                            <img
-                                alt="Single-motor spider-leg prototype"
-                                src="../../images/another_proto.gif"
-                            />
+                            Whilst I admit
+                            <em>my biases</em>
+                            , the use of bias/priors is immediately apparent and evidenced in
+                            biological intelligence, (which nature has perfectly engineered in a way
+                            that we still struggle to replicate).
                         </p>
-                    </blockquote>
-                    <p>
-                        The dog leg featured two antagonistic joints (later replaced by motors)
-                        joined by an elastic band acting as a tendon. Joints rotating together swung
-                        the leg, rotating against each other extended/contracted it.
-                    </p>
-                    <p>The &ldquo;spider&rdquo; leg was just a motorised stick :P</p>
-                    <h4 id="2-mechanical-strength-and-forces">2. Mechanical strength and forces</h4>
-                    <p>The motors alone could not carry the chassis and payload:</p>
-                    <figure class="ozaki-figure">
-                        <video
-                            src="../../images/breakage.mp4"
-                            controls
-                            muted
-                            playsinline
-                            preload="metadata"
-                        ></video>
-                        <figcaption>
-                            <strong>Early iteration snapping under load:</strong>
-                            I broke my leg. Pain becomes the next reinforcement 💪
-                        </figcaption>
-                    </figure>
-                    <p>
-                        No matter what algorithm is incorporated, this is a pen-and-paper problem.
-                    </p>
-                    <p>I applied these classic fixes:</p>
-                    <figure class="ozaki-figure-side">
-                        <img
-                            src="../../images/use_gears.gif"
-                            alt="Gear train multiplying motor torque"
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            <strong>Gear ratios:</strong>
-                            Torque multiplication under payload. Approx 3x force multiplication!
-                        </figcaption>
-                    </figure>
-                    <figure class="ozaki-figure-side">
-                        <img
-                            src="../../images/support_axles.gif"
-                            alt="Pillow-block brackets supporting axles on both sides"
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            <strong>Double-side axle support:</strong>
-                            These cantilevered axles were replaced. Cantilevered axles bend, slip,
-                            and chew through their support.
-                        </figcaption>
-                    </figure>
-                    <figure class="ozaki-figure-side">
-                        <img
-                            src="../../images/dog_cap.gif"
-                            alt="Joint with both sides supported"
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            <strong>Joint reinforcement:</strong>
-                            Axles were upgraded and supported in two places, not one. Legs were
-                            tuned for shear and laser-cut narrow where moments were large.
-                        </figcaption>
-                    </figure>
-                    <figure class="ozaki-figure-side">
-                        <img
-                            src="../../images/3D_print.gif"
-                            alt="3D-printed axle housing"
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            <strong>3D-printed housings:</strong>
-                            Hold axles in alignment and support them in-place.
-                        </figcaption>
-                    </figure>
-                    <p>
-                        A working locomotive solution can only be arrived at
-                        <em>after</em>
-                        perfecting these mechanics. It should be verified that the design can:
-                    </p>
-                    <ol>
-                        <li>Stand up from sitting</li>
-                        <li>Remain standing under payload</li>
-                        <li>Remain standing under crazy jumping person</li>
-                    </ol>
-                    <h4 id="3-final-legs">3. Final legs</h4>
-                    <blockquote>
-                        <p><strong>Final Legs</strong></p>
+                        <p>Biological intelligence comes in levels.</p>
                         <p>
-                            <img
-                                alt="Synapider leg, final design"
-                                src="../../images/spider_leg.jpg"
-                            />
-                            <img alt="NeuroPup leg, final design" src="../../images/dog_leg.jpg" />
+                            Low-level control is handled by simple circuits in the central nervous
+                            system called central pattern generators (CPGs). These use physical
+                            structure to produce unconscious, rhythmic signals for walking, flying,
+                            and swimming, leaving brain capacity for higher-level coordination and
+                            decision making.
                         </p>
-                    </blockquote>
-                    <p>With the above ready, we finally get the honour of moving on to software.</p>
-                    <h2 id="the-locomotion-problem">The Locomotion Problem</h2>
-                    <h3 id="control-is-difficult">Control is Difficult</h3>
-                    <p>
-                        Legs are nonlinear, contact dynamics are discontinuous, and the controller
-                        has to handle disturbances in real time. All on frequency-limited hardware!
-                    </p>
-                    <p>There are a couple examples on how it can be modeled:</p>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Approach</th>
-                                <th>Expansion</th>
-                                <th>Trade-offs</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>JEPA</strong></td>
-                                <td>world models</td>
-                                <td>
-                                    Data-heavy. Millions of frames to fit encoder + predictor +
-                                    policy. Three networks at inference. Latent state opaque, errors
-                                    compound on long horizons. No inductive bias for periodicity.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>MPC</strong></td>
-                                <td>model predictive control</td>
-                                <td>
-                                    Compute-heavy, solves an optimization problem at every control
-                                    cycle. Real-time only with an accurate $f$, a short horizon, and
-                                    warm-starts. Can be brittle and model-mismatched.
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>CPGs</strong></td>
-                                <td>central pattern generators</td>
-                                <td>
-                                    Structure-heavy. Rhythm lives in an ODE with a few analog
-                                    parameters. No learning, no online optimisation. Robust by
-                                    limit-cycle attraction.
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <h3 id="above-the-locomotion-layer">Above the locomotion layer</h3>
-                    <p>
-                        Above the locomotion layer sits high-level intent and decision-making, the
-                        policy that chooses what to do: &ldquo;walk to the door&rdquo;, &ldquo;pick
-                        up the cup&rdquo;.
-                    </p>
-                    <p>
-                        Outside biology, Vision-Language-Action models (VLA) are the frontier. Take
-                        a pre-trained vision-language model (VLM), already grounded in objects,
-                        scenes, and language through web-scale pretraining, and co-fine-tune it to
-                        emit robot actions. The model inherits the VLM&rsquo;s world knowledge
-                        without more pretraining. Examples include:
-                    </p>
-                    <ul>
-                        <li>
-                            <strong>$\pi_0$</strong>
-                            - Physical Intelligence (
-                            <a href="https://arxiv.org/abs/2410.24164">arXiv 2410.24164</a>
-                            ): A pre-trained VLM paired with a flow-matching generative model to
-                            produce motor control. At inference, the flow matching vector field is
-                            integrated over ~10 Euler steps to produce an action chunk (a sequence
-                            of 50 future motor commands, i.e., 1 second of continuous control at 50
-                            Hz) for dexterous bimanual manipulation end-to-end.
-                        </li>
-                        <li>
-                            <strong>Helix</strong>
-                            - Figure (
-                            <a href="https://www.figure.ai/news/helix">blog</a>
-                            ): A dual-system architecture pairing a slow VLM as
-                            <em>System-2</em>
-                            for high-level reasoning and a high-rate transformer as
-                            <em>System-1</em>
-                            for dexterous body control across the upper body end-to-end.
-                        </li>
-                    </ul>
-                    <blockquote>
-                        <p>
-                            <strong>However:</strong>
-                            even at the frontier, locomotion and walking gaits aren&rsquo;t yet
-                            controlled by VLA.
-                        </p>
-                    </blockquote>
-                    <p>
-                        Stabilising leg joints and contact requires controllers running at hundreds
-                        of Hz, which is currently above the rate a VLM-scale model can produce (for
-                        now). Helix runs its upper body through VLA but keeps the legs on a separate
-                        low-level loop.
-                    </p>
-                    <h2 id="central-pattern-generators-cpgs">Central Pattern Generators (CPGs)</h2>
-                    <p>Screw the learning, skip the optimisation.</p>
-                    <p>
-                        Build a circuit whose dynamics
-                        <em>are</em>
-                        the gait. Central pattern generators are nature&rsquo;s answer to the
-                        locomotion problem. These are tiny neuronal circuits, typically in the
-                        spinal cord.
-                    </p>
-                    <p>
-                        Each neuron can be modeled computationally using the
-                        <em>Multi-Quadratic Integrate-and-Fire (MQIF) neuron</em>
-                        (
-                        <a href="https://arxiv.org/abs/1709.06824">arXiv 1709.06824</a>
-                        ): a three-state ordinary differential equation (ODE) with a fast voltage
-                        $V$, a slow recovery variable $V_s$, an ultra-slow modulator $V_{us}$, and a
-                        hard reset on $V$:
-                    </p>
-                    $$ C\, \dot V \;=\; I + g_f (V - V_0)^2 - g_s (V_s - V_{s,0})^2 - g_{us} (V_{us}
-                    - V_{us,0})^2, $$ $$ \dot V_s \;=\; (V - V_s) / \tau_s, $$ $$ \dot V_{us} \;=\;
-                    (V - V_{us}) / \tau_{us}, $$
-                    <p>with reset map</p>
-                    $$ V > V_{th} \;\;\Longrightarrow\;\; V \leftarrow V_{reset}, \quad V_s
-                    \leftarrow V_{s,reset}, \quad V_{us} \leftarrow V_{us} + \Delta_{us}. $$
-                    <p>
-                        There are other neuron models, but this one was analytically simpler to
-                        design and tune. The ODE is characterised by 3 timescales:
-                    </p>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Timescale</th>
-                                <th>Param</th>
-                                <th>Governs</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>fast</strong></td>
-                                <td>$\tau_V \sim C/250$ ms</td>
-                                <td>spike kinetics</td>
-                            </tr>
-                            <tr>
-                                <td><strong>slow</strong></td>
-                                <td>$\tau_s \sim 2$ ms</td>
-                                <td>within-burst spike rate</td>
-                            </tr>
-                            <tr>
-                                <td><strong>ultra-slow</strong></td>
-                                <td>$\tau_{us} \sim 80$ ms</td>
-                                <td>burst envelope</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p>
-                        On the timescale of a single spike, $V_{us}$ barely moves. It can be treated
-                        as a fixed parameter so the $(V, V_s)$ subsystem becomes 2D.
-                    </p>
-                    <p>
-                        Its equilibria satisfy $\dot V = \dot V_s = 0$, so $V^{\star} = V_s^{\star}$
-                        and
-                    </p>
-                    $$ g_f (V^\star - V_0)^2 = g_s (V^\star - V_{s,0})^2 + g_{us}
-                    \underbrace{(V_{us} - V_{us,0})^2}_{O(V_{us}^2)} - I. $$
-                    <p>
-                        The second term grows quadratically in $V_{us}$, so the flow of $(V, V_s)$
-                        flips with $V_{us}$.
-                    </p>
-                    <p>Bursting is characterised as:</p>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Phase</th>
-                                <th>Behaviour</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>$V_{us} \approx V_{us,0}$</td>
-                                <td>
-                                    right-hand side is small, the equilibrium is unstable and the 2D
-                                    flow is a
-                                    <strong>tonic-spiking limit cycle</strong>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>$V_{us}$ far from $V_{us,0}$</td>
-                                <td>
-                                    right-hand side dominates the depolarising drive, yielding a
-                                    stable equilibrium, so the 2D flow
-                                    <strong>rests</strong>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p>
-                        At the critical value $V_{us}^{\star}$, the equilibrium loses stability and
-                        a small oscillation appears in its place. That switch is a
-                        <strong>Hopf bifurcation</strong>
-                        (the means by which an ODE flips from resting at a fixed point to orbiting a
-                        limit cycle as a state variable crosses some critical value). $V_{us}$
-                        slowly traverses $V_{us}^{\star}$ in both directions, and that&rsquo;s what
-                        creates bursts.
-                    </p>
-                    <svg
-                        class="flow-figure"
-                        viewBox="0 0 560 220"
-                        xmlns="<http://www.w3.org/2000/svg>"
-                        role="img"
-                        aria-label="V_us as a function of time: stair-step climb during a burst, exponential decay during quiet, threshold V_us-star marked as a dashed line"
-                    >
-                        <line x1="40" y1="180" x2="540" y2="180" class="edge" />
-                        <text x="540" y="200" text-anchor="end" class="box-sub">time</text>
-                        <text x="40" y="20" text-anchor="middle" class="box-sub">V_us</text>
-
-                        <line x1="40" y1="110" x2="540" y2="110" class="threshold" />
-                        <text x="510" y="102" text-anchor="start" class="latent-label">V_us*</text>
-
-                        <polyline
-                            class="past"
-                            stroke-width="1.6"
-                            points="50,170 70,170 70,150 95,150 95,130 120,130 120,110 145,110 145,90 170,90 170,70 195,70 220,80 260,105 310,140 380,165 430,172 450,172 450,152 475,152 475,132 500,132 500,112"
-                        />
-
-                        <text x="78" y="162" text-anchor="start" class="note">+Δ_us</text>
-
-                        <text x="122" y="40" text-anchor="middle" class="latent-label">burst</text>
-                        <text x="122" y="54" text-anchor="middle" class="note">V_us climbs</text>
-
-                        <text x="312" y="40" text-anchor="middle" class="latent-label">quiet</text>
-                        <text x="312" y="54" text-anchor="middle" class="note">
-                            V_us decays at 1/τ_us
-                        </text>
-
-                        <text x="488" y="40" text-anchor="middle" class="latent-label">burst</text>
-                    </svg>
-                    <p>
-                        Each spike kicks $V_{us}$ up by $\Delta_{us}$. After a few spikes $V_{us}$
-                        crosses $V_{us}^{\star}$ and the fast subsystem silences. With $V$ at rest,
-                        $V_{us}$ decays back, crosses $V_{us}^{\star}$ the other way, and the next
-                        burst starts.
-                    </p>
-                    <p>
-                        The closed three-dimensional loop is a
-                        <strong>stable limit cycle</strong>
-                        - a periodic trajectory that nearby states are attracted to. Push or disturb
-                        the neuron, the dynamics pull it back to the cycle:
-                    </p>
-                    <blockquote>
-                        <p><strong>MQIF bursting</strong></p>
-                        <p>
-                            $V(t)$ trace and $(V, V_{us})$ phase portrait showing two initial
-                            conditions converging onto the bursting limit cycle
-                        </p>
-                        <p>
-                            Two initial conditions, IC
-                            <sub>A</sub>
-                            (orange square, near rest) and IC
-                            <sub>B</sub>
-                            (blue square, far from the cycle), converge onto the same bursting limit
-                            cycle in the $(V, V_{us})$ plane. Parameters from
-                            <a href="https://github.com/Cambridge-Control-Lab/QuadBot-NeuroMorphic">
-                                QuadBot-NeuroMorphic
-                            </a>
-                            .
-                        </p>
-                        <p><img alt="Limit cycle" src="../../images/limit_cycle.gif" /></p>
-                    </blockquote>
-                    <h4 id="half-centre-cpg">Half-centre CPG</h4>
-                    <p>
-                        A half-centre CPG is two coupled MQIF units $A$ and $B$ with inhibitory
-                        synapses.
-                    </p>
-                    <svg
-                        class="cpg-figure"
-                        viewBox="0 0 520 184"
-                        xmlns="<http://www.w3.org/2000/svg>"
-                        role="img"
-                        aria-label="Half-centre CPG diagram: two coupled MQIF units A and B with reciprocal inhibitory synapses"
-                    >
-                        <defs>
-                            <marker
-                                id="cpg-inh-dot"
-                                viewBox="0 0 10 10"
-                                refX="6"
-                                refY="5"
-                                markerWidth="6"
-                                markerHeight="6"
-                                orient="auto-start-reverse"
-                            >
-                                <circle cx="5" cy="5" r="3" fill="var(--accent)" />
-                            </marker>
-                            <marker
-                                id="cpg-drive-arrow"
-                                viewBox="0 0 10 10"
-                                refX="8"
-                                refY="5"
-                                markerWidth="5.5"
-                                markerHeight="5.5"
-                                orient="auto"
-                            >
-                                <path d="M0,1 L9,5 L0,9 z" fill="currentColor" />
-                            </marker>
-                        </defs>
-
-                        <!-- External drive -->
-                        <line
-                            x1="28"
-                            y1="96"
-                            x2="96"
-                            y2="96"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            marker-end="url(#cpg-drive-arrow)"
-                        />
-                        <text
-                            x="62"
-                            y="83"
-                            text-anchor="middle"
-                            fill="currentColor"
-                            font-size="11.5"
-                            opacity="0.78"
-                        >
-                            I
-                            <tspan dy="3" font-size="8.5">ext</tspan>
-                        </text>
-
-                        <!-- Unit A -->
-                        <circle
-                            cx="148"
-                            cy="96"
-                            r="40"
-                            fill="var(--surface, #141814)"
-                            stroke="var(--accent)"
-                            stroke-width="2"
-                        />
-                        <text
-                            x="148"
-                            y="92"
-                            text-anchor="middle"
-                            fill="currentColor"
-                            font-size="15"
-                            font-weight="600"
-                        >
-                            A
-                        </text>
-                        <text
-                            x="148"
-                            y="109"
-                            text-anchor="middle"
-                            fill="currentColor"
-                            font-size="10.5"
-                            opacity="0.72"
-                        >
-                            MQIF
-                        </text>
-
-                        <!-- Unit B -->
-                        <circle
-                            cx="372"
-                            cy="96"
-                            r="40"
-                            fill="var(--surface, #141814)"
-                            stroke="var(--accent)"
-                            stroke-width="2"
-                        />
-                        <text
-                            x="372"
-                            y="92"
-                            text-anchor="middle"
-                            fill="currentColor"
-                            font-size="15"
-                            font-weight="600"
-                        >
-                            B
-                        </text>
-                        <text
-                            x="372"
-                            y="109"
-                            text-anchor="middle"
-                            fill="currentColor"
-                            font-size="10.5"
-                            opacity="0.72"
-                        >
-                            MQIF
-                        </text>
-
-                        <!-- A -> B inhibitory synapse -->
-                        <path
-                            d="M 183 66 Q 260 20 337 66"
-                            fill="none"
-                            stroke="var(--accent)"
-                            stroke-width="1.8"
-                            stroke-dasharray="5 3"
-                            marker-end="url(#cpg-inh-dot)"
-                        />
-                        <text
-                            x="260"
-                            y="25"
-                            text-anchor="middle"
-                            fill="var(--accent)"
-                            font-size="11.5"
-                        >
-                            g
-                            <tspan dy="3" font-size="8.5">syn</tspan>
-                            <tspan dy="-3">· s</tspan>
-                            <tspan dy="3" font-size="8.5">AB</tspan>
-                            <tspan dy="-3">(inhibits B)</tspan>
-                        </text>
-
-                        <!-- B -> A inhibitory synapse -->
-                        <path
-                            d="M 337 126 Q 260 172 183 126"
-                            fill="none"
-                            stroke="var(--accent)"
-                            stroke-width="1.8"
-                            stroke-dasharray="5 3"
-                            marker-end="url(#cpg-inh-dot)"
-                        />
-                        <text
-                            x="260"
-                            y="175"
-                            text-anchor="middle"
-                            fill="var(--accent)"
-                            font-size="11.5"
-                        >
-                            g
-                            <tspan dy="3" font-size="8.5">syn</tspan>
-                            <tspan dy="-3">· s</tspan>
-                            <tspan dy="3" font-size="8.5">BA</tspan>
-                            <tspan dy="-3">(inhibits A)</tspan>
-                        </text>
-                    </svg>
-                    <p>
-                        Each synapse has a gating variable $s$ that lags pre-synaptic activity with
-                        time constant $\tau_{syn}$ and feeds back as an inhibitory current with
-                        conductance $g_{syn}$:
-                    </p>
-                    $$ \tau_{syn}\, \dot s_{AB} \;=\; \sigma(V_A - V_{syn}) - s_{AB}, \qquad I_B
-                    \;=\; I_{ext} - g_{syn}\, s_{AB}, $$
-                    <p>
-                        and symmetrically for the $B \to A$ synapse, where $\sigma$ is the sigmoid
-                        function.
-                    </p>
-                    <p>
-                        When $A$ bursts, $s_{AB}$ saturates near 1 and the inhibitory current to $B$
-                        holds it silent. Once $V_{us}$ of neuron $A$ surpasses $V_{us}^{\star}$ and
-                        bursting dies, $s_{AB}$ decays, the inhibition lifts, and $B$ fires and in
-                        turn silences $A$. The pair alternates with no external clock. This is a
-                        <strong>half-centre CPG oscillator</strong>
-                        .
-                    </p>
-                    <h4 id="phase-selects-gait">Phase selects gait</h4>
-                    <p>
-                        Four units connected like above in a directed inhibition graph give a
-                        quad-centre CPG, one neuron per leg, (this isn&rsquo;t a formal term in the
-                        literature):
-                    </p>
-                    <svg
-                        class="cpg-figure"
-                        viewBox="0 0 560 236"
-                        xmlns="<http://www.w3.org/2000/svg>"
-                        role="img"
-                        aria-label="Quad-centre CPG diagram: four leg oscillators FL, FR, BL, BR with inhibitory coupling and diagonal trot guides"
-                    >
-                        <defs>
-                            <marker
-                                id="quad-inh-dot"
-                                viewBox="0 0 10 10"
-                                refX="6"
-                                refY="5"
-                                markerWidth="5.5"
-                                markerHeight="5.5"
-                                orient="auto-start-reverse"
-                            >
-                                <circle cx="5" cy="5" r="3.2" fill="var(--accent)" />
-                            </marker>
-                        </defs>
-
-                        <!-- Diagonal trot guides behind nodes -->
-                        <g
-                            stroke="currentColor"
-                            stroke-width="1.25"
-                            stroke-dasharray="2 4"
-                            opacity="0.48"
-                        >
-                            <line x1="184" y1="90" x2="376" y2="126" />
-                            <line x1="376" y1="90" x2="184" y2="126" />
-                        </g>
-
-                        <!-- Inhibitory edges -->
-                        <g
-                            fill="none"
-                            stroke="var(--accent)"
-                            stroke-width="1.65"
-                            stroke-dasharray="4 3"
-                            marker-start="url(#quad-inh-dot)"
-                            marker-end="url(#quad-inh-dot)"
-                        >
-                            <line x1="196" y1="72" x2="364" y2="72" />
-                            <line x1="196" y1="144" x2="364" y2="144" />
-                            <line x1="154" y1="108" x2="154" y2="108" opacity="0" />
-                            <path d="M 154 106 L 154 110" opacity="0" />
-                            <line x1="154" y1="108" x2="154" y2="108" />
-                            <line x1="406" y1="108" x2="406" y2="108" />
-                        </g>
-
-                        <!-- Leg oscillators -->
-                        <g
-                            font-size="13"
-                            font-weight="600"
-                            text-anchor="middle"
-                            fill="currentColor"
-                        >
-                            <circle
-                                cx="154"
-                                cy="72"
-                                r="30"
-                                fill="#e07a2d"
-                                fill-opacity="0.22"
-                                stroke="#e07a2d"
-                                stroke-width="2"
-                            />
-                            <text x="154" y="77">FL</text>
-
-                            <circle
-                                cx="406"
-                                cy="72"
-                                r="30"
-                                fill="#f2a65a"
-                                fill-opacity="0.22"
-                                stroke="#f2a65a"
-                                stroke-width="2"
-                            />
-                            <text x="406" y="77">FR</text>
-
-                            <circle
-                                cx="154"
-                                cy="144"
-                                r="30"
-                                fill="#7c5dfa"
-                                fill-opacity="0.22"
-                                stroke="#7c5dfa"
-                                stroke-width="2"
-                            />
-                            <text x="154" y="149">BL</text>
-
-                            <circle
-                                cx="406"
-                                cy="144"
-                                r="30"
-                                fill="#a78bfa"
-                                fill-opacity="0.22"
-                                stroke="#a78bfa"
-                                stroke-width="2"
-                            />
-                            <text x="406" y="149">BR</text>
-                        </g>
-
-                        <!-- Legend -->
-                        <circle cx="156" cy="218" r="4" fill="var(--accent)" />
-                        <text x="167" y="222" fill="currentColor" font-size="11" opacity="0.82">
-                            inhibitory coupling
-                        </text>
-                        <line
-                            x1="306"
-                            y1="218"
-                            x2="338"
-                            y2="218"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            stroke-dasharray="2 4"
-                            opacity="0.72"
-                        />
-                        <text x="347" y="222" fill="currentColor" font-size="11" opacity="0.82">
-                            diagonal trot guides
-                        </text>
-                    </svg>
-                    <p>
-                        The graph&rsquo;s adjacency matrix encodes phase relationships: which legs
-                        inhibit which, which pairs synchronise, which alternate.
-                    </p>
-                    <p>Different inhibition patterns select different gaits:</p>
-                    <svg
-                        class="gait-figure"
-                        viewBox="0 0 720 195"
-                        xmlns="<http://www.w3.org/2000/svg>"
-                        role="img"
-                        aria-label="Gait timing diagrams for walk, trot, and bound, with per-leg colour coding"
-                    >
-                        <text x="140" y="18" text-anchor="middle" class="panel-title">Walk</text>
-                        <text x="45" y="49" text-anchor="end" class="leg-label">FL</text>
-                        <text x="45" y="79" text-anchor="end" class="leg-label">FR</text>
-                        <text x="45" y="109" text-anchor="end" class="leg-label">BL</text>
-                        <text x="45" y="139" text-anchor="end" class="leg-label">BR</text>
-                        <rect class="burst burst-fl" x="55" y="38" width="85" height="14" />
-                        <rect class="burst burst-fr" x="140" y="68" width="85" height="14" />
-                        <rect class="burst burst-bl" x="97.5" y="98" width="85" height="14" />
-                        <rect class="burst burst-br" x="182.5" y="128" width="42.5" height="14" />
-                        <rect class="burst burst-br" x="55" y="128" width="42.5" height="14" />
-                        <line x1="55" y1="155" x2="225" y2="155" class="time-axis" />
-                        <text x="140" y="172" text-anchor="middle" class="axis-label">time</text>
-
-                        <text x="380" y="18" text-anchor="middle" class="panel-title">Trot</text>
-                        <text x="285" y="49" text-anchor="end" class="leg-label">FL</text>
-                        <text x="285" y="79" text-anchor="end" class="leg-label">FR</text>
-                        <text x="285" y="109" text-anchor="end" class="leg-label">BL</text>
-                        <text x="285" y="139" text-anchor="end" class="leg-label">BR</text>
-                        <rect class="burst burst-fl" x="295" y="38" width="85" height="14" />
-                        <rect class="burst burst-fr" x="380" y="68" width="85" height="14" />
-                        <rect class="burst burst-bl" x="380" y="98" width="85" height="14" />
-                        <rect class="burst burst-br" x="295" y="128" width="85" height="14" />
-                        <line x1="295" y1="155" x2="465" y2="155" class="time-axis" />
-                        <text x="380" y="172" text-anchor="middle" class="axis-label">time</text>
-
-                        <text x="620" y="18" text-anchor="middle" class="panel-title">Bound</text>
-                        <text x="525" y="49" text-anchor="end" class="leg-label">FL</text>
-                        <text x="525" y="79" text-anchor="end" class="leg-label">FR</text>
-                        <text x="525" y="109" text-anchor="end" class="leg-label">BL</text>
-                        <text x="525" y="139" text-anchor="end" class="leg-label">BR</text>
-                        <rect class="burst burst-fl" x="535" y="38" width="85" height="14" />
-                        <rect class="burst burst-fr" x="535" y="68" width="85" height="14" />
-                        <rect class="burst burst-bl" x="620" y="98" width="85" height="14" />
-                        <rect class="burst burst-br" x="620" y="128" width="85" height="14" />
-                        <line x1="535" y1="155" x2="705" y2="155" class="time-axis" />
-                        <text x="620" y="172" text-anchor="middle" class="axis-label">time</text>
-                    </svg>
-                    <p>
-                        Stance/contact windows per leg, time along x. Front-left (FL) and
-                        front-right (FR) are top/orange, back-left (BL) and back-right (BR) are
-                        bottom/purple-ish. Same four units, different inhibition adjacency.
-                        <strong>Walk</strong>
-                        : four-beat sequence (one leg at a time).
-                        <strong>Trot</strong>
-                        : diagonal pairs sync.
-                        <strong>Bound</strong>
-                        : front pair (FL+FR) synced, then back pair (BL+BR).
-                    </p>
-                    <p>
-                        The way these gaits form from CPGs has been extensively studied for various
-                        quadrupeds in the literature.
-                    </p>
-                    <blockquote>
-                        <p>
-                            <strong>
-                                <a href="https://doi.org/10.1016/j.neunet.2008.03.014">
-                                    CPG Review
+                        <blockquote>
+                            <p><strong>No fancy algorithms.</strong></p>
+                        </blockquote>
+                        <p>You don&rsquo;t need reasoning to walk.</p>
+                        <h2 id="neuromorphic-robots">Neuromorphic Robots</h2>
+                        <blockquote>
+                            <p>
+                                <a href="../../docs/conference_poster.pdf">Poster</a>
+                                ·
+                                <a
+                                    href="https://github.com/Cambridge-Control-Lab/QuadBot-NeuroMorphic"
+                                >
+                                    GitHub
                                 </a>
-                            </strong>
-                            -
-                            <em>Auke Jan Ijspeert∗†</em>
+                                ·
+                                <a
+                                    href="https://uk.mathworks.com/matlabcentral/fileexchange/135517-quadbot-neuromorphic"
+                                >
+                                    MATLAB File Exchange
+                                </a>
+                            </p>
+                            <p>Spider-leg and dog-leg neuromorphic quadrupeds.</p>
+                            <p>
+                                <img alt="Synapider" src="../../images/Synapider.jpg" />
+                                <img alt="NeuroPup" src="../../images/NeuroPup.jpg" />
+                            </p>
+                        </blockquote>
+                        <h2 id="mechanics-first">Mechanics First</h2>
+                        <h3 id="good-mechanics">Good Mechanics</h3>
+                        <p>
+                            The default in machine learning is to reach for data, but old-school
+                            engineers first look for mechanical, analogue, or physically-informed
+                            solutions because they are simpler, more reliable, and cheaper.
+                        </p>
+                        <blockquote>
+                            <p>
+                                <strong>
+                                    Good mechanics compensates for bad software. Software will never
+                                    compensate for bad mechanics.
+                                </strong>
+                            </p>
+                        </blockquote>
+                        <p>
+                            Statistical models work better with task-specific priors. Engineering
+                            systems are the same. Bake structure into the mechanism and the control
+                            loop has less work to do. There are no controllers in any of these
+                            clips:
+                        </p>
+                        <figure class="video-embed">
+                            <div class="video-frame">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/pwglOlD7e0M"
+                                    title="Crossing gaps with LEGO"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="
+                                        accelerometer;
+                                        autoplay;
+                                        clipboard-write;
+                                        encrypted-media;
+                                        gyroscope;
+                                        picture-in-picture;
+                                        web-share;
+                                    "
+                                    allowfullscreen
+                                ></iframe>
+                            </div>
+                            <figcaption>
+                                <strong>Crossing gaps with LEGO:</strong>
+                                <a href="https://www.youtube.com/@BrickExperimentChannel">
+                                    Brick Experiment Channel
+                                </a>
+                                .
+                            </figcaption>
+                        </figure>
+                        <figure class="video-embed">
+                            <div class="video-frame">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/MwHHErfX9hI"
+                                    title="Climbing obstacles with LEGO"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="
+                                        accelerometer;
+                                        autoplay;
+                                        clipboard-write;
+                                        encrypted-media;
+                                        gyroscope;
+                                        picture-in-picture;
+                                        web-share;
+                                    "
+                                    allowfullscreen
+                                ></iframe>
+                            </div>
+                            <figcaption>
+                                <strong>Climbing obstacles with LEGO:</strong>
+                                Brick Experiment Channel (BEC).
+                            </figcaption>
+                        </figure>
+                        <figure class="video-embed">
+                            <div class="video-frame">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/zfkCWmBtuMA"
+                                    title="Base isolation"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="
+                                        accelerometer;
+                                        autoplay;
+                                        clipboard-write;
+                                        encrypted-media;
+                                        gyroscope;
+                                        picture-in-picture;
+                                        web-share;
+                                    "
+                                    allowfullscreen
+                                ></iframe>
+                            </div>
+                            <figcaption>
+                                <strong>Passive base isolation:</strong>
+                                <a href="https://www.youtube.com/@insidetoyamajapan5497">
+                                    Inside Toyama Japan
+                                </a>
+                                .
+                            </figcaption>
+                        </figure>
+                        <p>
+                            The mechanics does the work that a controller would otherwise be asked
+                            to do.
                         </p>
                         <p>
-                            A review on CPGs for locomotive control in animals and robots. This
-                            covers how gaits arise from these simple circuits.
+                            So before even considering the best algorithm for the job, it&rsquo;s
+                            important to make the physical build bullet-proof and defensible.
                         </p>
-                    </blockquote>
-                    <h2 id="adaptation">Adaptation</h2>
-                    <p>
-                        When input current $I$ is raised and the firing rate increases, gait
-                        frequency climbs with it. Swap the inhibition graph and the gait swaps. A
-                        handful of hyperparams/inputs replaces an entire neural network!
-                    </p>
-                    <p>
-                        This TED talk on a CPG-driven salamander robot shows how robust the idea is.
-                        Swimming is typically a difficult control problem, but CPGs handle it
-                        naturally.
-                    </p>
-                    <figure class="video-embed">
-                        <div class="video-frame">
-                            <iframe
-                                src="https://www.youtube-nocookie.com/embed/K926HAKRFvw"
-                                title="Auke Ijspeert TED talk on neuromorphic robots"
+                        <p>Here&rsquo;s how I approached it with biomimicry 👇</p>
+                        <h4 id="1-biomechanics-and-d-o-f">1. Biomechanics and D-o-F</h4>
+                        <p>
+                            Nature reflects this
+                            <em>mechanics-first</em>
+                            philosophy in everything - no part of an organism has been designed in
+                            isolation. To design quadrupeds for my project, two distinct movement
+                            patterns were established using ideas from animals with different
+                            degrees-of-freedom in their limbs:
+                        </p>
+                        <blockquote>
+                            <p><strong>Early prototypes</strong></p>
+                            <p>
+                                Dog-leg (joints + elastic band, like a muscle) and spider-leg (one
+                                motor, one joint).
+                            </p>
+                            <p>
+                                <img
+                                    alt="Joints-only dog-leg prototype, no motors yet, moved by hand"
+                                    src="../../images/prototype.gif"
+                                />
+                                <img
+                                    alt="Single-motor spider-leg prototype"
+                                    src="../../images/another_proto.gif"
+                                />
+                            </p>
+                        </blockquote>
+                        <p>
+                            The dog leg featured two antagonistic joints (later replaced by motors)
+                            joined by an elastic band acting as a tendon. Joints rotating together
+                            swung the leg, rotating against each other extended/contracted it.
+                        </p>
+                        <p>The &ldquo;spider&rdquo; leg was just a motorised stick :P</p>
+                        <h4 id="2-mechanical-strength-and-forces">
+                            2. Mechanical strength and forces
+                        </h4>
+                        <p>The motors alone could not carry the chassis and payload:</p>
+                        <figure class="ozaki-figure">
+                            <video
+                                src="../../images/breakage.mp4"
+                                controls
+                                muted
+                                playsinline
+                                preload="metadata"
+                            ></video>
+                            <figcaption>
+                                <strong>Early iteration snapping under load:</strong>
+                                I broke my leg. Pain becomes the next reinforcement 💪
+                            </figcaption>
+                        </figure>
+                        <p>
+                            No matter what algorithm is incorporated, this is a pen-and-paper
+                            problem.
+                        </p>
+                        <p>I applied these classic fixes:</p>
+                        <figure class="ozaki-figure-side">
+                            <img
+                                src="../../images/use_gears.gif"
+                                alt="Gear train multiplying motor torque"
                                 loading="lazy"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allow="
-                                    accelerometer;
-                                    autoplay;
-                                    clipboard-write;
-                                    encrypted-media;
-                                    gyroscope;
-                                    picture-in-picture;
-                                    web-share;
-                                "
-                                allowfullscreen
-                            ></iframe>
-                        </div>
-                        <figcaption>
-                            <strong>Amphibious CPGs:</strong>
-                            TED talk on CPG-driven salamander robots.
-                        </figcaption>
-                    </figure>
-                    <h2 id="closing">Closing</h2>
-                    <p>
-                        Below are the two walking quadrupedal robots, controlled by CPGs and
-                        Simulink MQIF spiking neurons.
-                    </p>
-                    <p>No neural network.</p>
-                    <p>No MPC solver.</p>
-                    <p>No online optimisation.</p>
-                    <blockquote>
-                        <p><strong>CPG control in action</strong></p>
+                            />
+                            <figcaption>
+                                <strong>Gear ratios:</strong>
+                                Torque multiplication under payload. Approx 3x force multiplication!
+                            </figcaption>
+                        </figure>
+                        <figure class="ozaki-figure-side">
+                            <img
+                                src="../../images/support_axles.gif"
+                                alt="Pillow-block brackets supporting axles on both sides"
+                                loading="lazy"
+                            />
+                            <figcaption>
+                                <strong>Double-side axle support:</strong>
+                                These cantilevered axles were replaced. Cantilevered axles bend,
+                                slip, and chew through their support.
+                            </figcaption>
+                        </figure>
+                        <figure class="ozaki-figure-side">
+                            <img
+                                src="../../images/dog_cap.gif"
+                                alt="Joint with both sides supported"
+                                loading="lazy"
+                            />
+                            <figcaption>
+                                <strong>Joint reinforcement:</strong>
+                                Axles were upgraded and supported in two places, not one. Legs were
+                                tuned for shear and laser-cut narrow where moments were large.
+                            </figcaption>
+                        </figure>
+                        <figure class="ozaki-figure-side">
+                            <img
+                                src="../../images/3D_print.gif"
+                                alt="3D-printed axle housing"
+                                loading="lazy"
+                            />
+                            <figcaption>
+                                <strong>3D-printed housings:</strong>
+                                Hold axles in alignment and support them in-place.
+                            </figcaption>
+                        </figure>
                         <p>
-                            Synapider and NeuroPup walking and a single integrate-and-fire burst
-                            trace.
+                            A working locomotive solution can only be arrived at
+                            <em>after</em>
+                            perfecting these mechanics. It should be verified that the design can:
+                        </p>
+                        <ol>
+                            <li>Stand up from sitting</li>
+                            <li>Remain standing under payload</li>
+                            <li>Remain standing under crazy jumping person</li>
+                        </ol>
+                        <h4 id="3-final-legs">3. Final legs</h4>
+                        <blockquote>
+                            <p><strong>Final Legs</strong></p>
+                            <p>
+                                <img
+                                    alt="Synapider leg, final design"
+                                    src="../../images/spider_leg.jpg"
+                                />
+                                <img
+                                    alt="NeuroPup leg, final design"
+                                    src="../../images/dog_leg.jpg"
+                                />
+                            </p>
+                        </blockquote>
+                        <p>
+                            With the above ready, we finally get the honour of moving on to
+                            software.
+                        </p>
+                        <h2 id="the-locomotion-problem">The Locomotion Problem</h2>
+                        <h3 id="control-is-difficult">Control is Difficult</h3>
+                        <p>
+                            Legs are nonlinear, contact dynamics are discontinuous, and the
+                            controller has to handle disturbances in real time. All on
+                            frequency-limited hardware!
+                        </p>
+                        <p>There are a couple examples on how it can be modeled:</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Approach</th>
+                                    <th>Expansion</th>
+                                    <th>Trade-offs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>JEPA</strong></td>
+                                    <td>world models</td>
+                                    <td>
+                                        Data-heavy. Millions of frames to fit encoder + predictor +
+                                        policy. Three networks at inference. Latent state opaque,
+                                        errors compound on long horizons. No inductive bias for
+                                        periodicity.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MPC</strong></td>
+                                    <td>model predictive control</td>
+                                    <td>
+                                        Compute-heavy, solves an optimization problem at every
+                                        control cycle. Real-time only with an accurate $f$, a short
+                                        horizon, and warm-starts. Can be brittle and
+                                        model-mismatched.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CPGs</strong></td>
+                                    <td>central pattern generators</td>
+                                    <td>
+                                        Structure-heavy. Rhythm lives in an ODE with a few analog
+                                        parameters. No learning, no online optimisation. Robust by
+                                        limit-cycle attraction.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3 id="above-the-locomotion-layer">Above the locomotion layer</h3>
+                        <p>
+                            Above the locomotion layer sits high-level intent and decision-making,
+                            the policy that chooses what to do: &ldquo;walk to the door&rdquo;,
+                            &ldquo;pick up the cup&rdquo;.
                         </p>
                         <p>
-                            <img alt="Walking robots" src="../../images/robots.gif" />
-                            <img alt="Spiking LIF neuron" src="../../images/neuron.gif" />
+                            Outside biology, Vision-Language-Action models (VLA) are the frontier.
+                            Take a pre-trained vision-language model (VLM), already grounded in
+                            objects, scenes, and language through web-scale pretraining, and
+                            co-fine-tune it to emit robot actions. The model inherits the
+                            VLM&rsquo;s world knowledge without more pretraining. Examples include:
                         </p>
-                    </blockquote>
-                    <p>In nature, locomotion is ultimately resolved by attractor dynamics.</p>
-                    <p>
-                        Once again, periodic
-                        <em>bias</em>
-                        , and 2-4 neurons connected in the simplest (analogous) manner, replaces an
-                        entire blind neural network and millions of training examples.
-                    </p>
-                    <p>That&rsquo;s the OZAKI¹² way.</p>
-                    <blockquote>
-                        <p><strong>Rhythm does not need to be learned.</strong></p>
-                    </blockquote>
-                    <p><strong>It&rsquo;s in our wiring</strong></p>
-                    <h1 id="-ozaki12">- OZAKI¹²</h1>
-                </div>
+                        <ul>
+                            <li>
+                                <strong>$\pi_0$</strong>
+                                - Physical Intelligence (
+                                <a href="https://arxiv.org/abs/2410.24164">arXiv 2410.24164</a>
+                                ): A pre-trained VLM paired with a flow-matching generative model to
+                                produce motor control. At inference, the flow matching vector field
+                                is integrated over ~10 Euler steps to produce an action chunk (a
+                                sequence of 50 future motor commands, i.e., 1 second of continuous
+                                control at 50 Hz) for dexterous bimanual manipulation end-to-end.
+                            </li>
+                            <li>
+                                <strong>Helix</strong>
+                                - Figure (
+                                <a href="https://www.figure.ai/news/helix">blog</a>
+                                ): A dual-system architecture pairing a slow VLM as
+                                <em>System-2</em>
+                                for high-level reasoning and a high-rate transformer as
+                                <em>System-1</em>
+                                for dexterous body control across the upper body end-to-end.
+                            </li>
+                        </ul>
+                        <blockquote>
+                            <p>
+                                <strong>However:</strong>
+                                even at the frontier, locomotion and walking gaits aren&rsquo;t yet
+                                controlled by VLA.
+                            </p>
+                        </blockquote>
+                        <p>
+                            Stabilising leg joints and contact requires controllers running at
+                            hundreds of Hz, which is currently above the rate a VLM-scale model can
+                            produce (for now). Helix runs its upper body through VLA but keeps the
+                            legs on a separate low-level loop.
+                        </p>
+                        <h2 id="central-pattern-generators-cpgs">
+                            Central Pattern Generators (CPGs)
+                        </h2>
+                        <p>Screw the learning, skip the optimisation.</p>
+                        <p>
+                            Build a circuit whose dynamics
+                            <em>are</em>
+                            the gait. Central pattern generators are nature&rsquo;s answer to the
+                            locomotion problem. These are tiny neuronal circuits, typically in the
+                            spinal cord.
+                        </p>
+                        <p>
+                            Each neuron can be modeled computationally using the
+                            <em>Multi-Quadratic Integrate-and-Fire (MQIF) neuron</em>
+                            (
+                            <a href="https://arxiv.org/abs/1709.06824">arXiv 1709.06824</a>
+                            ): a three-state ordinary differential equation (ODE) with a fast
+                            voltage $V$, a slow recovery variable $V_s$, an ultra-slow modulator
+                            $V_{us}$, and a hard reset on $V$:
+                        </p>
+                        $$ C\, \dot V \;=\; I + g_f (V - V_0)^2 - g_s (V_s - V_{s,0})^2 - g_{us}
+                        (V_{us} - V_{us,0})^2, $$ $$ \dot V_s \;=\; (V - V_s) / \tau_s, $$ $$ \dot
+                        V_{us} \;=\; (V - V_{us}) / \tau_{us}, $$
+                        <p>with reset map</p>
+                        $$ V > V_{th} \;\;\Longrightarrow\;\; V \leftarrow V_{reset}, \quad V_s
+                        \leftarrow V_{s,reset}, \quad V_{us} \leftarrow V_{us} + \Delta_{us}. $$
+                        <p>
+                            There are other neuron models, but this one was analytically simpler to
+                            design and tune. The ODE is characterised by 3 timescales:
+                        </p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timescale</th>
+                                    <th>Param</th>
+                                    <th>Governs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>fast</strong></td>
+                                    <td>$\tau_V \sim C/250$ ms</td>
+                                    <td>spike kinetics</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>slow</strong></td>
+                                    <td>$\tau_s \sim 2$ ms</td>
+                                    <td>within-burst spike rate</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ultra-slow</strong></td>
+                                    <td>$\tau_{us} \sim 80$ ms</td>
+                                    <td>burst envelope</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            On the timescale of a single spike, $V_{us}$ barely moves. It can be
+                            treated as a fixed parameter so the $(V, V_s)$ subsystem becomes 2D.
+                        </p>
+                        <p>
+                            Its equilibria satisfy $\dot V = \dot V_s = 0$, so $V^{\star} =
+                            V_s^{\star}$ and
+                        </p>
+                        $$ g_f (V^\star - V_0)^2 = g_s (V^\star - V_{s,0})^2 + g_{us}
+                        \underbrace{(V_{us} - V_{us,0})^2}_{O(V_{us}^2)} - I. $$
+                        <p>
+                            The second term grows quadratically in $V_{us}$, so the flow of $(V,
+                            V_s)$ flips with $V_{us}$.
+                        </p>
+                        <p>Bursting is characterised as:</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Phase</th>
+                                    <th>Behaviour</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>$V_{us} \approx V_{us,0}$</td>
+                                    <td>
+                                        right-hand side is small, the equilibrium is unstable and
+                                        the 2D flow is a
+                                        <strong>tonic-spiking limit cycle</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>$V_{us}$ far from $V_{us,0}$</td>
+                                    <td>
+                                        right-hand side dominates the depolarising drive, yielding a
+                                        stable equilibrium, so the 2D flow
+                                        <strong>rests</strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            At the critical value $V_{us}^{\star}$, the equilibrium loses stability
+                            and a small oscillation appears in its place. That switch is a
+                            <strong>Hopf bifurcation</strong>
+                            (the means by which an ODE flips from resting at a fixed point to
+                            orbiting a limit cycle as a state variable crosses some critical value).
+                            $V_{us}$ slowly traverses $V_{us}^{\star}$ in both directions, and
+                            that&rsquo;s what creates bursts.
+                        </p>
+                        <svg
+                            class="flow-figure"
+                            viewBox="0 0 560 220"
+                            xmlns="<http://www.w3.org/2000/svg>"
+                            role="img"
+                            aria-label="V_us as a function of time: stair-step climb during a burst, exponential decay during quiet, threshold V_us-star marked as a dashed line"
+                        >
+                            <line x1="40" y1="180" x2="540" y2="180" class="edge" />
+                            <text x="540" y="200" text-anchor="end" class="box-sub">time</text>
+                            <text x="40" y="20" text-anchor="middle" class="box-sub">V_us</text>
 
-                <footer class="ozaki-article-footer">
-                    <a href="index.html">← Back</a>
-                </footer>
-            </article>
+                            <line x1="40" y1="110" x2="540" y2="110" class="threshold" />
+                            <text x="510" y="102" text-anchor="start" class="latent-label">
+                                V_us*
+                            </text>
+
+                            <polyline
+                                class="past"
+                                stroke-width="1.6"
+                                points="50,170 70,170 70,150 95,150 95,130 120,130 120,110 145,110 145,90 170,90 170,70 195,70 220,80 260,105 310,140 380,165 430,172 450,172 450,152 475,152 475,132 500,132 500,112"
+                            />
+
+                            <text x="78" y="162" text-anchor="start" class="note">+Δ_us</text>
+
+                            <text x="122" y="40" text-anchor="middle" class="latent-label">
+                                burst
+                            </text>
+                            <text x="122" y="54" text-anchor="middle" class="note">
+                                V_us climbs
+                            </text>
+
+                            <text x="312" y="40" text-anchor="middle" class="latent-label">
+                                quiet
+                            </text>
+                            <text x="312" y="54" text-anchor="middle" class="note">
+                                V_us decays at 1/τ_us
+                            </text>
+
+                            <text x="488" y="40" text-anchor="middle" class="latent-label">
+                                burst
+                            </text>
+                        </svg>
+                        <p>
+                            Each spike kicks $V_{us}$ up by $\Delta_{us}$. After a few spikes
+                            $V_{us}$ crosses $V_{us}^{\star}$ and the fast subsystem silences. With
+                            $V$ at rest, $V_{us}$ decays back, crosses $V_{us}^{\star}$ the other
+                            way, and the next burst starts.
+                        </p>
+                        <p>
+                            The closed three-dimensional loop is a
+                            <strong>stable limit cycle</strong>
+                            - a periodic trajectory that nearby states are attracted to. Push or
+                            disturb the neuron, the dynamics pull it back to the cycle:
+                        </p>
+                        <blockquote>
+                            <p><strong>MQIF bursting</strong></p>
+                            <p>
+                                $V(t)$ trace and $(V, V_{us})$ phase portrait showing two initial
+                                conditions converging onto the bursting limit cycle
+                            </p>
+                            <p>
+                                Two initial conditions, IC
+                                <sub>A</sub>
+                                (orange square, near rest) and IC
+                                <sub>B</sub>
+                                (blue square, far from the cycle), converge onto the same bursting
+                                limit cycle in the $(V, V_{us})$ plane. Parameters from
+                                <a
+                                    href="https://github.com/Cambridge-Control-Lab/QuadBot-NeuroMorphic"
+                                >
+                                    QuadBot-NeuroMorphic
+                                </a>
+                                .
+                            </p>
+                            <p><img alt="Limit cycle" src="../../images/limit_cycle.gif" /></p>
+                        </blockquote>
+                        <h4 id="half-centre-cpg">Half-centre CPG</h4>
+                        <p>
+                            A half-centre CPG is two coupled MQIF units $A$ and $B$ with inhibitory
+                            synapses.
+                        </p>
+                        <svg
+                            class="cpg-figure"
+                            viewBox="0 0 520 184"
+                            xmlns="<http://www.w3.org/2000/svg>"
+                            role="img"
+                            aria-label="Half-centre CPG diagram: two coupled MQIF units A and B with reciprocal inhibitory synapses"
+                        >
+                            <defs>
+                                <marker
+                                    id="cpg-inh-dot"
+                                    viewBox="0 0 10 10"
+                                    refX="6"
+                                    refY="5"
+                                    markerWidth="6"
+                                    markerHeight="6"
+                                    orient="auto-start-reverse"
+                                >
+                                    <circle cx="5" cy="5" r="3" fill="var(--accent)" />
+                                </marker>
+                                <marker
+                                    id="cpg-drive-arrow"
+                                    viewBox="0 0 10 10"
+                                    refX="8"
+                                    refY="5"
+                                    markerWidth="5.5"
+                                    markerHeight="5.5"
+                                    orient="auto"
+                                >
+                                    <path d="M0,1 L9,5 L0,9 z" fill="currentColor" />
+                                </marker>
+                            </defs>
+
+                            <!-- External drive -->
+                            <line
+                                x1="28"
+                                y1="96"
+                                x2="96"
+                                y2="96"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                marker-end="url(#cpg-drive-arrow)"
+                            />
+                            <text
+                                x="62"
+                                y="83"
+                                text-anchor="middle"
+                                fill="currentColor"
+                                font-size="11.5"
+                                opacity="0.78"
+                            >
+                                I
+                                <tspan dy="3" font-size="8.5">ext</tspan>
+                            </text>
+
+                            <!-- Unit A -->
+                            <circle
+                                cx="148"
+                                cy="96"
+                                r="40"
+                                fill="var(--surface, #141814)"
+                                stroke="var(--accent)"
+                                stroke-width="2"
+                            />
+                            <text
+                                x="148"
+                                y="92"
+                                text-anchor="middle"
+                                fill="currentColor"
+                                font-size="15"
+                                font-weight="600"
+                            >
+                                A
+                            </text>
+                            <text
+                                x="148"
+                                y="109"
+                                text-anchor="middle"
+                                fill="currentColor"
+                                font-size="10.5"
+                                opacity="0.72"
+                            >
+                                MQIF
+                            </text>
+
+                            <!-- Unit B -->
+                            <circle
+                                cx="372"
+                                cy="96"
+                                r="40"
+                                fill="var(--surface, #141814)"
+                                stroke="var(--accent)"
+                                stroke-width="2"
+                            />
+                            <text
+                                x="372"
+                                y="92"
+                                text-anchor="middle"
+                                fill="currentColor"
+                                font-size="15"
+                                font-weight="600"
+                            >
+                                B
+                            </text>
+                            <text
+                                x="372"
+                                y="109"
+                                text-anchor="middle"
+                                fill="currentColor"
+                                font-size="10.5"
+                                opacity="0.72"
+                            >
+                                MQIF
+                            </text>
+
+                            <!-- A -> B inhibitory synapse -->
+                            <path
+                                d="M 183 66 Q 260 20 337 66"
+                                fill="none"
+                                stroke="var(--accent)"
+                                stroke-width="1.8"
+                                stroke-dasharray="5 3"
+                                marker-end="url(#cpg-inh-dot)"
+                            />
+                            <text
+                                x="260"
+                                y="25"
+                                text-anchor="middle"
+                                fill="var(--accent)"
+                                font-size="11.5"
+                            >
+                                g
+                                <tspan dy="3" font-size="8.5">syn</tspan>
+                                <tspan dy="-3">· s</tspan>
+                                <tspan dy="3" font-size="8.5">AB</tspan>
+                                <tspan dy="-3">(inhibits B)</tspan>
+                            </text>
+
+                            <!-- B -> A inhibitory synapse -->
+                            <path
+                                d="M 337 126 Q 260 172 183 126"
+                                fill="none"
+                                stroke="var(--accent)"
+                                stroke-width="1.8"
+                                stroke-dasharray="5 3"
+                                marker-end="url(#cpg-inh-dot)"
+                            />
+                            <text
+                                x="260"
+                                y="175"
+                                text-anchor="middle"
+                                fill="var(--accent)"
+                                font-size="11.5"
+                            >
+                                g
+                                <tspan dy="3" font-size="8.5">syn</tspan>
+                                <tspan dy="-3">· s</tspan>
+                                <tspan dy="3" font-size="8.5">BA</tspan>
+                                <tspan dy="-3">(inhibits A)</tspan>
+                            </text>
+                        </svg>
+                        <p>
+                            Each synapse has a gating variable $s$ that lags pre-synaptic activity
+                            with time constant $\tau_{syn}$ and feeds back as an inhibitory current
+                            with conductance $g_{syn}$:
+                        </p>
+                        $$ \tau_{syn}\, \dot s_{AB} \;=\; \sigma(V_A - V_{syn}) - s_{AB}, \qquad I_B
+                        \;=\; I_{ext} - g_{syn}\, s_{AB}, $$
+                        <p>
+                            and symmetrically for the $B \to A$ synapse, where $\sigma$ is the
+                            sigmoid function.
+                        </p>
+                        <p>
+                            When $A$ bursts, $s_{AB}$ saturates near 1 and the inhibitory current to
+                            $B$ holds it silent. Once $V_{us}$ of neuron $A$ surpasses
+                            $V_{us}^{\star}$ and bursting dies, $s_{AB}$ decays, the inhibition
+                            lifts, and $B$ fires and in turn silences $A$. The pair alternates with
+                            no external clock. This is a
+                            <strong>half-centre CPG oscillator</strong>
+                            .
+                        </p>
+                        <h4 id="phase-selects-gait">Phase selects gait</h4>
+                        <p>
+                            Four units connected like above in a directed inhibition graph give a
+                            quad-centre CPG, one neuron per leg, (this isn&rsquo;t a formal term in
+                            the literature):
+                        </p>
+                        <svg
+                            class="cpg-figure"
+                            viewBox="0 0 560 236"
+                            xmlns="<http://www.w3.org/2000/svg>"
+                            role="img"
+                            aria-label="Quad-centre CPG diagram: four leg oscillators FL, FR, BL, BR with inhibitory coupling and diagonal trot guides"
+                        >
+                            <defs>
+                                <marker
+                                    id="quad-inh-dot"
+                                    viewBox="0 0 10 10"
+                                    refX="6"
+                                    refY="5"
+                                    markerWidth="5.5"
+                                    markerHeight="5.5"
+                                    orient="auto-start-reverse"
+                                >
+                                    <circle cx="5" cy="5" r="3.2" fill="var(--accent)" />
+                                </marker>
+                            </defs>
+
+                            <!-- Diagonal trot guides behind nodes -->
+                            <g
+                                stroke="currentColor"
+                                stroke-width="1.25"
+                                stroke-dasharray="2 4"
+                                opacity="0.48"
+                            >
+                                <line x1="184" y1="90" x2="376" y2="126" />
+                                <line x1="376" y1="90" x2="184" y2="126" />
+                            </g>
+
+                            <!-- Inhibitory edges -->
+                            <g
+                                fill="none"
+                                stroke="var(--accent)"
+                                stroke-width="1.65"
+                                stroke-dasharray="4 3"
+                                marker-start="url(#quad-inh-dot)"
+                                marker-end="url(#quad-inh-dot)"
+                            >
+                                <line x1="196" y1="72" x2="364" y2="72" />
+                                <line x1="196" y1="144" x2="364" y2="144" />
+                                <line x1="154" y1="108" x2="154" y2="108" opacity="0" />
+                                <path d="M 154 106 L 154 110" opacity="0" />
+                                <line x1="154" y1="108" x2="154" y2="108" />
+                                <line x1="406" y1="108" x2="406" y2="108" />
+                            </g>
+
+                            <!-- Leg oscillators -->
+                            <g
+                                font-size="13"
+                                font-weight="600"
+                                text-anchor="middle"
+                                fill="currentColor"
+                            >
+                                <circle
+                                    cx="154"
+                                    cy="72"
+                                    r="30"
+                                    fill="#e07a2d"
+                                    fill-opacity="0.22"
+                                    stroke="#e07a2d"
+                                    stroke-width="2"
+                                />
+                                <text x="154" y="77">FL</text>
+
+                                <circle
+                                    cx="406"
+                                    cy="72"
+                                    r="30"
+                                    fill="#f2a65a"
+                                    fill-opacity="0.22"
+                                    stroke="#f2a65a"
+                                    stroke-width="2"
+                                />
+                                <text x="406" y="77">FR</text>
+
+                                <circle
+                                    cx="154"
+                                    cy="144"
+                                    r="30"
+                                    fill="#7c5dfa"
+                                    fill-opacity="0.22"
+                                    stroke="#7c5dfa"
+                                    stroke-width="2"
+                                />
+                                <text x="154" y="149">BL</text>
+
+                                <circle
+                                    cx="406"
+                                    cy="144"
+                                    r="30"
+                                    fill="#a78bfa"
+                                    fill-opacity="0.22"
+                                    stroke="#a78bfa"
+                                    stroke-width="2"
+                                />
+                                <text x="406" y="149">BR</text>
+                            </g>
+
+                            <!-- Legend -->
+                            <circle cx="156" cy="218" r="4" fill="var(--accent)" />
+                            <text x="167" y="222" fill="currentColor" font-size="11" opacity="0.82">
+                                inhibitory coupling
+                            </text>
+                            <line
+                                x1="306"
+                                y1="218"
+                                x2="338"
+                                y2="218"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-dasharray="2 4"
+                                opacity="0.72"
+                            />
+                            <text x="347" y="222" fill="currentColor" font-size="11" opacity="0.82">
+                                diagonal trot guides
+                            </text>
+                        </svg>
+                        <p>
+                            The graph&rsquo;s adjacency matrix encodes phase relationships: which
+                            legs inhibit which, which pairs synchronise, which alternate.
+                        </p>
+                        <p>Different inhibition patterns select different gaits:</p>
+                        <svg
+                            class="gait-figure"
+                            viewBox="0 0 720 195"
+                            xmlns="<http://www.w3.org/2000/svg>"
+                            role="img"
+                            aria-label="Gait timing diagrams for walk, trot, and bound, with per-leg colour coding"
+                        >
+                            <text x="140" y="18" text-anchor="middle" class="panel-title">
+                                Walk
+                            </text>
+                            <text x="45" y="49" text-anchor="end" class="leg-label">FL</text>
+                            <text x="45" y="79" text-anchor="end" class="leg-label">FR</text>
+                            <text x="45" y="109" text-anchor="end" class="leg-label">BL</text>
+                            <text x="45" y="139" text-anchor="end" class="leg-label">BR</text>
+                            <rect class="burst burst-fl" x="55" y="38" width="85" height="14" />
+                            <rect class="burst burst-fr" x="140" y="68" width="85" height="14" />
+                            <rect class="burst burst-bl" x="97.5" y="98" width="85" height="14" />
+                            <rect
+                                class="burst burst-br"
+                                x="182.5"
+                                y="128"
+                                width="42.5"
+                                height="14"
+                            />
+                            <rect class="burst burst-br" x="55" y="128" width="42.5" height="14" />
+                            <line x1="55" y1="155" x2="225" y2="155" class="time-axis" />
+                            <text x="140" y="172" text-anchor="middle" class="axis-label">
+                                time
+                            </text>
+
+                            <text x="380" y="18" text-anchor="middle" class="panel-title">
+                                Trot
+                            </text>
+                            <text x="285" y="49" text-anchor="end" class="leg-label">FL</text>
+                            <text x="285" y="79" text-anchor="end" class="leg-label">FR</text>
+                            <text x="285" y="109" text-anchor="end" class="leg-label">BL</text>
+                            <text x="285" y="139" text-anchor="end" class="leg-label">BR</text>
+                            <rect class="burst burst-fl" x="295" y="38" width="85" height="14" />
+                            <rect class="burst burst-fr" x="380" y="68" width="85" height="14" />
+                            <rect class="burst burst-bl" x="380" y="98" width="85" height="14" />
+                            <rect class="burst burst-br" x="295" y="128" width="85" height="14" />
+                            <line x1="295" y1="155" x2="465" y2="155" class="time-axis" />
+                            <text x="380" y="172" text-anchor="middle" class="axis-label">
+                                time
+                            </text>
+
+                            <text x="620" y="18" text-anchor="middle" class="panel-title">
+                                Bound
+                            </text>
+                            <text x="525" y="49" text-anchor="end" class="leg-label">FL</text>
+                            <text x="525" y="79" text-anchor="end" class="leg-label">FR</text>
+                            <text x="525" y="109" text-anchor="end" class="leg-label">BL</text>
+                            <text x="525" y="139" text-anchor="end" class="leg-label">BR</text>
+                            <rect class="burst burst-fl" x="535" y="38" width="85" height="14" />
+                            <rect class="burst burst-fr" x="535" y="68" width="85" height="14" />
+                            <rect class="burst burst-bl" x="620" y="98" width="85" height="14" />
+                            <rect class="burst burst-br" x="620" y="128" width="85" height="14" />
+                            <line x1="535" y1="155" x2="705" y2="155" class="time-axis" />
+                            <text x="620" y="172" text-anchor="middle" class="axis-label">
+                                time
+                            </text>
+                        </svg>
+                        <p>
+                            Stance/contact windows per leg, time along x. Front-left (FL) and
+                            front-right (FR) are top/orange, back-left (BL) and back-right (BR) are
+                            bottom/purple-ish. Same four units, different inhibition adjacency.
+                            <strong>Walk</strong>
+                            : four-beat sequence (one leg at a time).
+                            <strong>Trot</strong>
+                            : diagonal pairs sync.
+                            <strong>Bound</strong>
+                            : front pair (FL+FR) synced, then back pair (BL+BR).
+                        </p>
+                        <p>
+                            The way these gaits form from CPGs has been extensively studied for
+                            various quadrupeds in the literature.
+                        </p>
+                        <blockquote>
+                            <p>
+                                <strong>
+                                    <a href="https://doi.org/10.1016/j.neunet.2008.03.014">
+                                        CPG Review
+                                    </a>
+                                </strong>
+                                -
+                                <em>Auke Jan Ijspeert∗†</em>
+                            </p>
+                            <p>
+                                A review on CPGs for locomotive control in animals and robots. This
+                                covers how gaits arise from these simple circuits.
+                            </p>
+                        </blockquote>
+                        <h2 id="adaptation">Adaptation</h2>
+                        <p>
+                            When input current $I$ is raised and the firing rate increases, gait
+                            frequency climbs with it. Swap the inhibition graph and the gait swaps.
+                            A handful of hyperparams/inputs replaces an entire neural network!
+                        </p>
+                        <p>
+                            This TED talk on a CPG-driven salamander robot shows how robust the idea
+                            is. Swimming is typically a difficult control problem, but CPGs handle
+                            it naturally.
+                        </p>
+                        <figure class="video-embed">
+                            <div class="video-frame">
+                                <iframe
+                                    src="https://www.youtube-nocookie.com/embed/K926HAKRFvw"
+                                    title="Auke Ijspeert TED talk on neuromorphic robots"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="
+                                        accelerometer;
+                                        autoplay;
+                                        clipboard-write;
+                                        encrypted-media;
+                                        gyroscope;
+                                        picture-in-picture;
+                                        web-share;
+                                    "
+                                    allowfullscreen
+                                ></iframe>
+                            </div>
+                            <figcaption>
+                                <strong>Amphibious CPGs:</strong>
+                                TED talk on CPG-driven salamander robots.
+                            </figcaption>
+                        </figure>
+                        <h2 id="closing">Closing</h2>
+                        <p>
+                            Below are the two walking quadrupedal robots, controlled by CPGs and
+                            Simulink MQIF spiking neurons.
+                        </p>
+                        <p>No neural network.</p>
+                        <p>No MPC solver.</p>
+                        <p>No online optimisation.</p>
+                        <blockquote>
+                            <p><strong>CPG control in action</strong></p>
+                            <p>
+                                Synapider and NeuroPup walking and a single integrate-and-fire burst
+                                trace.
+                            </p>
+                            <p>
+                                <img alt="Walking robots" src="../../images/robots.gif" />
+                                <img alt="Spiking LIF neuron" src="../../images/neuron.gif" />
+                            </p>
+                        </blockquote>
+                        <p>In nature, locomotion is ultimately resolved by attractor dynamics.</p>
+                        <p>
+                            Once again, periodic
+                            <em>bias</em>
+                            , and 2-4 neurons connected in the simplest (analogous) manner, replaces
+                            an entire blind neural network and millions of training examples.
+                        </p>
+                        <p>That&rsquo;s the OZAKI¹² way.</p>
+                        <blockquote>
+                            <p><strong>Rhythm does not need to be learned.</strong></p>
+                        </blockquote>
+                        <p><strong>It&rsquo;s in our wiring</strong></p>
+                        <h1 id="-ozaki12">- OZAKI¹²</h1>
+                    </div>
+
+                    <nav class="ozaki-post-nav" aria-label="Post navigation">
+                        <a class="ozaki-nav-link ozaki-nav-prev" href="inductive-bias.html">
+                            <span class="ozaki-nav-label">Previous</span>
+                            <strong>2.0. AI is NOTHING without Bias (unfinished)</strong>
+                        </a>
+                    </nav>
+
+                    <footer class="ozaki-article-footer">
+                        <a href="index.html">← Back</a>
+                    </footer>
+                </article>
+
+                <aside class="ozaki-toc" aria-label="Table of contents">
+                    <div class="ozaki-toc-inner">
+                        <p class="ozaki-toc-title">Nav</p>
+                        <div class="toc">
+                            <ul>
+                                <li><a href="#neuromorphic-robots">Neuromorphic Robots</a></li>
+                                <li>
+                                    <a href="#mechanics-first">Mechanics First</a>
+                                    <ul>
+                                        <li>
+                                            <a href="#good-mechanics">Good Mechanics</a>
+                                            <ul>
+                                                <li>
+                                                    <a href="#1-biomechanics-and-d-o-f">
+                                                        1. Biomechanics and D-o-F
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#2-mechanical-strength-and-forces">
+                                                        2. Mechanical strength and forces
+                                                    </a>
+                                                </li>
+                                                <li><a href="#3-final-legs">3. Final legs</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#the-locomotion-problem">The Locomotion Problem</a>
+                                    <ul>
+                                        <li>
+                                            <a href="#control-is-difficult">Control is Difficult</a>
+                                        </li>
+                                        <li>
+                                            <a href="#above-the-locomotion-layer">
+                                                Above the locomotion layer
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#central-pattern-generators-cpgs">
+                                        Central Pattern Generators (CPGs)
+                                    </a>
+                                    <ul>
+                                        <li><a href="#half-centre-cpg">Half-centre CPG</a></li>
+                                        <li>
+                                            <a href="#phase-selects-gait">Phase selects gait</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li><a href="#adaptation">Adaptation</a></li>
+                                <li><a href="#closing">Closing</a></li>
+                                <li><a href="#-ozaki12">- OZAKI¹²</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
         </main>
     </body>
 </html>
