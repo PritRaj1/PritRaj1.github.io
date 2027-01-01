@@ -13,7 +13,7 @@ summary: "Intro to scientific machine learning and inductive bias."
 
 While the issue was Transformer-focused, we barely even touched the Attention mechanism itself - how and why it works so well for a wide variety of data modalities when trained with enough data.
 
-We're fixing that today!
+We're fixing that today, and introducing the notion of ***inductive bias.***
 
 The Transformer's building blocks have been studied in depth by much more qualified people - usually as it relates to natural language and the doctrine of linear algebra.
 
@@ -21,7 +21,7 @@ The Transformer's building blocks have been studied in depth by much more qualif
 >
 > Early teachings from the mechanistic interpretability community on the nature of a Transformer's building blocks, using standard constructs from linear algebra, (which underpins most, if not all, of computer science)
 
-Instead, OZAKI¹² subscribes to an alternative philosophy more typical of ***old-skool engineering***.
+Instead, OZAKI¹² subscribes to an alternative philosophy more typical of *old-skool engineering*.
 
 Rather than disregarding centuries worth of accumulated human knowledge with uninformed neural networks, we embed/reuse that knowledge where possible and aim to expand the stockpile for others.
 
@@ -35,7 +35,11 @@ This is the direct opposite philosophy to the *Bitter Lesson*, but it's non-nego
 >
 > Inductive biases, symmetries, or sparse/restricted function libraries are non-negotiable.
 
-So this is it - what the frontier chooses to ignore 👇
+So this is it - what the frontier chooses to ignore. This issue covers:
+
+1. The motivation for Scientfic Machine Learning (SciML) and what inductive biases are
+2. The Neural Operator kernel as a framework for choosing inductive bias and where Attention fails
+3. Real examples in materials and fluids, where the correct inductive biases absolutely outperform the standard AI toolkit, (CNNs and Attention)
 
 ---
 
@@ -203,7 +207,7 @@ Learning biases are typically crafted by domain experts, (which I am not).
 
 Physics-informed neural networks [(Raissi et al., 2017)](https://arxiv.org/abs/1711.10561) are the canonical example, incorporating learning biases through additional physics-based losses beyond the otherwise 'data-mismatch-only' training criterion (e.g. l2 error). These are guided by the differential equations governing the system, (which high-performance autodifferentation (AD) libraries make computationally tractable; e.g., jax.grad).
 
-Inductive biases and***representation*** is the game that OZAKI¹² plays.
+Inductive biases and ***representation*** is the game that OZAKI¹² plays.
 
 Below are some specific examples to prove how powerful inductive bias is.
 
@@ -215,7 +219,7 @@ Below are some specific examples to prove how powerful inductive bias is.
 
 *Inductive bias for the physical world*
 
-Where standard neural networks map between fixed discretisations, $\mathbb{R}^n \to \mathbb{R}^m$, neural operators [(arXiv 2108.08481)](https://arxiv.org/abs/210.08481) map between *infinite-dimensional function spaces:*
+Where standard neural networks map between fixed discretisations, $\mathbb{R}^n \to \mathbb{R}^m$, Neural Operators [(Kovachki et al., 2021)](https://arxiv.org/abs/210.08481) map between *infinite-dimensional function spaces:*
 
 $$
 \mathcal{A}(D; \mathbb{R}^{d_a})\to \mathcal{U}(D; \mathbb{R}^{d_u})
@@ -251,11 +255,11 @@ $$
 
 The IKO is the only nonlocal piece of the layer, capturing how different points in space-time relate to one another. Every architecture in the family is a choice of how to parametrise $\kappa_\theta$. For example:
 
-| Operator | Inductive Bias |
-| --- | --- |
-| **CNN** | *Translation-equivariant, compactly supported, weights shared across $x$.* Kernel $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ on a small neighbourhood; $O(k^d)$ parameters for a stencil of size $k$ in $d$ dimensions. Fails when the true kernel is global or anisotropic. |
-| **FNO** | *Fourier Neural Operator ([arXiv 2010.08895](https://arxiv.org/abs/2010.08895)).* Translation-invariant kernel $\kappa(x - y)$ with global support; spectral convolution $(\mathcal{K} v)(x) = \mathcal{F}^{-1}\!\left(R_\theta \cdot \mathcal{F}(v)\right)(x)$ with learnable weights $R_\theta$ on a finite set of modes. Biased toward low-frequency dynamics. |
-| **Attn** | *Entirely data-dependent, learned per pair, no sharing ([arXiv 2105.14995](https://arxiv.org/abs/2105.14995)).* Kernel $\kappa(x, y; v) = \mathrm{softmax}\!\left(q(v(x)) \cdot k(v(y)) / \sqrt{d_k}\right)$ via learned projections $q, k, V$; relies heavily on observational biases and relays information between tokens. |
+| Operator | Kernel | Inductive Bias |
+| --- | --- | --- |
+| **CNN** | $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ on a small neighbourhood; $O(k^d)$ parameters for a stencil of size $k$ in $d$ dimensions. | *Translation-equivariant, compactly supported, weights shared across $x$.* Fails when the true kernel is global or anisotropic. |
+| **FNO** | $\kappa(x - y)$ with global support; spectral convolution $(\mathcal{K} v)(x) = \mathcal{F}^{-1}\!\left(R_\theta \cdot \mathcal{F}(v)\right)(x)$ with learnable weights $R_\theta$ on a finite set of modes. | *Fourier Neural Operator [(Li et al., 2020).](https://arxiv.org/abs/2010.08895)* Translation-invariant. Biased toward low-frequency dynamics. |
+| **Attn** | $\kappa(x, y; v) = \mathrm{softmax}\!\left(q(v(x)) \cdot k(v(y)) / \sqrt{d_k}\right)$ via learned projections $q, k, V$ | *Entirely data-dependent, learned per pair, no sharing [(Cao, 2021).](https://arxiv.org/abs/2105.14995)* Relies heavily on observational biases and relays information between tokens. |
 
 ---
 
@@ -269,13 +273,17 @@ Which raises a question:
 
 > *If the same framework fits viscoplastic mechanics, fluid flow, and natural language, is language itself a (very complicated) system of PDEs?*
 
-I strongly suspect yes, and there is maybe a better (continuous) representation for natural language somewhere out there in the void ([interesting example with Continuous Diffusion Modelling, still a Transformer](https://openreview.net/forum?id=5aR4IWuAmu)).
+I strongly suspect yes, and there is maybe a better (continuous) representation for natural language somewhere out there in the void:
+
+> CoBit [(Batzolis et al., 2026)](https://openreview.net/forum?id=5aR4IWuAmu)
+>
+> Here's an interesting example with Continuous Diffusion Modelling. Still a Transformer, but not Autoregressive. A continuous, non-discrete state space might give rise to a better representation for natural language.
 
 It's a burning, existential question that needs asking: what exactly are the secrets of natural language?
 
 Denying that curiosity is accepting that at some scale and with some specifics (e.g. decoder-only, autoregressive), the Transformer architecture is enough to replicate spoken word and all of its nuance without questioning why.
 
-> **Is that something we're willing to accept?**
+**Is that something we're willing to accept?**
 
 ---
 
@@ -353,15 +361,13 @@ $$
 
 MLP + CNN at 6M is the bias-free baseline, locality only. MLP + FNO at 4.7M is the best fit. Its spectral prior on the IKO matches the elliptic PDE's smooth solution structure.
 
-wavKAN + CNN at 35,919 parameters, **166x smaller** than the baseline, gets close to FNO by parametrising the univariate activations as wavelets ([arXiv 2405.12832](https://arxiv.org/abs/2405.12832)). Wavelets are local in both space and frequency, so they resolve features in permeability without spreading them across many modes. Slightly worse fit than FNO, much better params-per-fidelity ratio.
+wavKAN + CNN at 35,919 parameters, **166x smaller** than the baseline, gets close to FNO by parametrising the univariate activations as wavelets [(Bozorgasl et al., 2024)](https://arxiv.org/abs/2405.12832). Wavelets are local in both space and frequency, so they resolve features in permeability without spreading them across many modes. Slightly worse fit than FNO, much better params-per-fidelity ratio.
 
 ---
 
 ## On the Scalability of Attention
 
-So, we once again covered my arguments against the thinking standardisation presented [last time,](./slop-of-scaling.html) with code/projects to evidence my obstinance.
-
-To reiterate from [that issue:](./slop-of-scaling.html) with abundant data and unknown structure, more compute is better than more research into bespoke architectures, especially when they're difficult to parallelise.
+So, we once again covered my arguments against the thinking standardisation presented [last time,](./slop-of-scaling.html) with code/projects to evidence my obstinance. To reiterate, with abundant data and unknown structure, more compute is better than more research into bespoke architectures, especially when they're difficult to parallelise.
 
 > You want to be greedy with your hardware usage, not your time spent.
 
@@ -369,8 +375,8 @@ Attention is highly data-parallel and versatile. It's matmul-heavy and scales on
 
 However, there's a difference between scaling a system and understanding one. I'd rather embed the secrets of natural language, the dynamics of protein folding, and the geometry of intelligence into a model than start from scratch and arrive at a worse understanding.
 
-We can't always increase the amount of data we have, but we can certainly increase the amount of knowledge we have using data-driven means. This is how we move up the y-axis in that first figure, commonly referred to as **scientific discovery**.
+We can't always increase the amount of data we have, but we can certainly increase the amount of knowledge we have using data-driven means. This is how we move up the y-axis in that first figure, commonly referred to as *scientific discovery*.
 
-**असतो मा सद्गमय**
+***असतो मा सद्गमय***
 
 **- OZAKI¹²**
