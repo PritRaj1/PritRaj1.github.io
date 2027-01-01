@@ -17,7 +17,9 @@ Low-level control is handled by simple circuits in the central nervous system ca
 
 You don't need reasoning to walk.
 
-## Neuromorphic Robots
+---
+
+# Neuromorphic Robots
 
 > [Poster](../../docs/conference_poster.pdf) · [GitHub](https://github.com/Cambridge-Control-Lab/QuadBot-NeuroMorphic) · [MATLAB File Exchange](https://uk.mathworks.com/matlabcentral/fileexchange/135517-quadbot-neuromorphic)
 >
@@ -26,7 +28,7 @@ You don't need reasoning to walk.
 > ![Synapider](../../images/Synapider.jpg)
 > ![NeuroPup](../../images/NeuroPup.jpg)
 
-## Mechanics First
+## Mechanical Build
 
 ### Good Mechanics
 
@@ -84,7 +86,7 @@ So before even considering the best algorithm for the job, it's important to mak
 
 Here's how I approached it with biomimicry 👇
 
-#### 1. Biomechanics and D-o-F
+### Biomechanics and D-o-F
 
 Nature reflects this *mechanics-first* philosophy in everything - no part of an organism has been designed in isolation. To design quadrupeds for my project, two distinct movement patterns were established using ideas from animals with different degrees-of-freedom in their limbs:
 
@@ -99,7 +101,7 @@ The dog leg featured two antagonistic joints (later replaced by motors) joined b
 
 The "spider" leg was just a motorised stick :P
 
-#### 2. Mechanical strength and forces
+### Mechanical strength and forces
 
 The motors alone could not carry the chassis and payload:
 
@@ -138,7 +140,7 @@ A working locomotive solution can only be arrived at *after* perfecting these me
 2. Remain standing under payload
 3. Remain standing under crazy jumping person
 
-#### 3. Final legs
+### Final legs
 
 > **Final Legs**
 >
@@ -268,7 +270,7 @@ The closed three-dimensional loop is a **stable limit cycle** - a periodic traje
 >
 > ![Limit cycle](../../images/limit_cycle.gif)
 
-#### Half-centre CPG
+### Half-centre CPG
 
 A half-centre CPG is two coupled MQIF units $A$ and $B$ with inhibitory synapses.
 
@@ -387,7 +389,7 @@ and symmetrically for the $B \to A$ synapse, where $\sigma$ is the sigmoid funct
 
 When $A$ bursts, $s_{AB}$ saturates near 1 and the inhibitory current to $B$ holds it silent. Once $V_{us}$ of neuron $A$ surpasses $V_{us}^{\star}$ and bursting dies, $s_{AB}$ decays, the inhibition lifts, and $B$ fires and in turn silences $A$. The pair alternates with no external clock. This is a **half-centre CPG oscillator**.
 
-#### Phase selects gait
+### Phase selects gait
 
 Four units connected like above in a directed inhibition graph give a quad-centre CPG, one neuron per leg, (this isn't a formal term in the literature):
 
@@ -515,7 +517,7 @@ The way these gaits form from CPGs has been extensively studied for various quad
 >
 > A review on CPGs for locomotive control in animals and robots. This covers how gaits arise from these simple circuits.
 
-## Adaptation
+### Adaptation
 
 When input current $I$ is raised and the firing rate increases, gait frequency climbs with it. Swap the inhibition graph and the gait swaps. A handful of hyperparams/inputs replaces an entire neural network!
 
@@ -535,7 +537,9 @@ This TED talk on a CPG-driven salamander robot shows how robust the idea is. Swi
   <figcaption><strong>Amphibious CPGs:</strong> TED talk on CPG-driven salamander robots.</figcaption>
 </figure>
 
-## Closing
+---
+
+## Walking Robots
 
 Below are the two walking quadrupedal robots, controlled by CPGs and Simulink MQIF spiking neurons.
 
@@ -552,6 +556,8 @@ No online optimisation.
 > ![Walking robots](../../images/robots.gif)
 > ![Spiking LIF neuron](../../images/neuron.gif)
 
+---
+
 In nature, locomotion is ultimately resolved by attractor dynamics.
 
 Once again, periodic *bias*, and 2-4 neurons connected in the simplest (analogous) manner, replaces an entire blind neural network and millions of training examples.
@@ -562,4 +568,4 @@ That's the OZAKI¹² way.
 
 **It's in our wiring**
 
-# - OZAKI¹²
+**- OZAKI¹²**
