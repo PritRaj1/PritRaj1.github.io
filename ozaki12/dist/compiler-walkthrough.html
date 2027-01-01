@@ -102,8 +102,7 @@
                             <p>
                                 Typical sketch of general-purpose deep learning compiler, lowering
                                 from language/code to hardware instruction set
-                                <a href="https://arxiv.org/abs/2611.04273">(Wen et al., 2026)</a>
-                                .
+                                <a href="https://arxiv.org/abs/2611.04273">(Wen et al., 2026).</a>
                             </p>
                             <p>
                                 <img
@@ -141,12 +140,12 @@
                         </p>
                         <ul>
                             <li>
-                                <a href="https://openxla.org/xla">XLA</a>
-                                : what JAX compiles with
+                                <a href="https://openxla.org/xla">XLA:</a>
+                                what JAX compiles with
                             </li>
                             <li>
-                                <a href="https://iree.dev/">IREE</a>
-                                : a comprehensive compiler + runtime that supports a broad range of
+                                <a href="https://iree.dev/">IREE:</a>
+                                a comprehensive compiler + runtime that supports a broad range of
                                 hardware and machine learning frameworks
                             </li>
                         </ul>
@@ -232,10 +231,10 @@ C = A @ B
                         </p>
                         <p>
                             Here:
-                            <a href="https://openxla.org/stablehlo/spec">StableHLO</a>
-                            , which is a standardised set of named deep learning operations that
-                            JAX, PyTorch, TensorFlow can export to, acting as our bridge from
-                            multiple frontends to a single lowering path.
+                            <a href="https://openxla.org/stablehlo/spec">StableHLO,</a>
+                            which is a standardised set of named deep learning operations that JAX,
+                            PyTorch, TensorFlow can export to, acting as our bridge from multiple
+                            frontends to a single lowering path.
                         </p>
                         <pre><code class="language-mlir">// Many matmul-shaped ops can be described by dot_general (e.g. conv2D)
 %C = stablehlo.dot_general %A, %B,               // Generalised named reduction 
@@ -288,8 +287,8 @@ C = A @ B
                         <p>
                             So this is where the real complexity starts to come in: iteration space
                             and
-                            <a href="http://polyhedral.info/">polyhedral-like transformations</a>
-                            . I&rsquo;m grateful to have been walked through this by a compiler
+                            <a href="http://polyhedral.info/">polyhedral-like transformations.</a>
+                            I&rsquo;m grateful to have been walked through this by a compiler
                             legend, and
                             <a
                                 href="https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/"
@@ -491,9 +490,9 @@ for i in 1:128:
                             <code>affine</code>
                             to help - a dialect that provides optimisations even closer to
                             <strong>
-                                <a href="http://polyhedral.info/">polyhedral compilation</a>
+                                <a href="http://polyhedral.info/">polyhedral compilation,</a>
                             </strong>
-                            , but still a lightweight adaption of it.
+                            but still a lightweight adaption of it.
                         </p>
                         <p>
                             Polyhedral compilers represent loop iterations and memory accesses using
@@ -562,9 +561,8 @@ for i in 1:128:
                             <a
                                 href="https://medium.com/@zhen8838/hands-on-polyherdal-affine-loop-fusion-ffb398b0ae60"
                             >
-                                Medium post
+                                Medium post.
                             </a>
-                            .
                         </p>
                         <p>
                             Overall, it makes
@@ -1151,8 +1149,8 @@ memref.store %new_value, %C[%i, %j]
                             However, the standard MLIR path is targetting more general and broad
                             workloads, even beyond AI. A better point of comparison for inference
                             optimisation might be
-                            <a href="https://docs.polymagelabs.com/">PolyBlocks</a>
-                            , which is available as a vLLM plugin, and also integrates MLIR.
+                            <a href="https://docs.polymagelabs.com/">PolyBlocks,</a>
+                            which is available as a vLLM plugin, and also integrates MLIR.
                         </p>
                     </div>
 

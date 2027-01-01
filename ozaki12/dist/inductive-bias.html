@@ -78,7 +78,10 @@
                             Attention mechanism itself - how and why it works so well for a wide
                             variety of data modalities when trained with enough data.
                         </p>
-                        <p>We&rsquo;re fixing that today!</p>
+                        <p>
+                            We&rsquo;re fixing that today, and introducing the notion of
+                            <strong><em>inductive bias.</em></strong>
+                        </p>
                         <p>
                             The Transformer&rsquo;s building blocks have been studied in depth by
                             much more qualified people - usually as it relates to natural language
@@ -105,60 +108,64 @@
                         </blockquote>
                         <p>
                             Instead, OZAKI¹² subscribes to an alternative philosophy more typical of
-                            <strong><em>old-skool engineering</em></strong>
-                            . We&rsquo;ll be approaching computational methods from a perspective
-                            that&rsquo;s more tuned for
-                            <strong><em>Real and Functional Analysis,</em></strong>
-                            instead of numerics and matrices
-                            <strong><em>.</em></strong>
+                            <em>old-skool engineering</em>
+                            .
                         </p>
                         <p>
-                            This is a stricter, more rigorous toolkit that&rsquo;s usually applied
-                            at the edge of science and academia, where the incompleteness of
-                            school-boy maths does more harm than good.
+                            Rather than disregarding centuries worth of accumulated human knowledge
+                            with uninformed neural networks, we embed/reuse that knowledge where
+                            possible and aim to expand the stockpile for others.
                         </p>
                         <p>
-                            It&rsquo;s not usually covered as a module in undergraduate engineering,
-                            (at least where I&rsquo;m from), but once you open the door,
-                            there&rsquo;s no going back. We&rsquo;ll avoid written maths as much as
-                            possible in the OZAKI¹² newsletter, but my taste in algorithms is
-                            generally informed by Analysis, so it would be wrong to not mention it.
+                            This is the direct opposite philosophy to the
+                            <em>Bitter Lesson</em>
+                            , but it&rsquo;s non-negotiable. Not ever relationship can be discovered
+                            by data-driven methods alone.
                         </p>
-                        <p>
-                            <em>
-                                You don&rsquo;t need to study Analysis to read OZAKI¹², but if you
-                                want the complete picture on what we know about our universe,
-                                you&rsquo;ll have to do the proofs yourself! The best books for
-                                self-study are debated, but I&rsquo;m personally learning with:
-                            </em>
-                        </p>
-                        <ul>
-                            <li>
-                                <em>
-                                    <a href="https://teorth.github.io/tao-web/analysis-i.html">
-                                        Tao&rsquo;s Analysis I/II
+                        <blockquote>
+                            <p>
+                                <strong>
+                                    <a href="https://arxiv.org/abs/2511.08860">
+                                        When is a System Discoverable from Data?
                                     </a>
-                                    - comprehensive and complete, covering everything starting from
-                                    the axioms and how to approach mathematical proofs and reasoning
-                                </em>
+                                </strong>
+                                -
+                                <em>Zakhar Shumaylov∗†</em>
+                            </p>
+                            <p>
+                                This paper proves that chaos is a requirement for identifying the
+                                governing equations of a dynamical system from trajectory data
+                                alone.
+                            </p>
+                            <p>
+                                Many failures in symbolic regression and learned differential
+                                equations are flaws in the problem setup, not choices in optimizer
+                                or model architecture. To build reliable surrogates for stable or
+                                conservative systems, we can&rsquo;t rely on data alone.
+                            </p>
+                            <p>
+                                Inductive biases, symmetries, or sparse/restricted function
+                                libraries are non-negotiable.
+                            </p>
+                        </blockquote>
+                        <p>
+                            So this is it - what the frontier chooses to ignore. This issue covers:
+                        </p>
+                        <ol>
+                            <li>
+                                The motivation for Scientfic Machine Learning (SciML) and what
+                                inductive biases are
                             </li>
                             <li>
-                                <em>
-                                    <a
-                                        href="https://www.abebooks.com/products/isbn/9780792338499?ref_=pd_detail-1-d_0"
-                                    >
-                                        Lebedev&rsquo;s Functional Analysis
-                                    </a>
-                                    - applied to structural mechanics and materials, with worked PDE
-                                    and conservation law examples, and bonus philosophical excerpts
-                                    related to key results and their implications
-                                </em>
+                                The Neural Operator kernel as a framework for choosing inductive
+                                bias and where Attention fails
                             </li>
-                        </ul>
-                        <p>
-                            With that out of the way, let&rsquo;s unpack the core problem that
-                            industry likes to ignore.
-                        </p>
+                            <li>
+                                Real examples in materials and fluids, where the correct inductive
+                                biases absolutely outperform the standard AI toolkit, (CNNs and
+                                Attention)
+                            </li>
+                        </ol>
                         <hr />
                         <h2 id="scientific-machine-learning">Scientific Machine Learning</h2>
                         <p><em>Attention is all you need?</em></p>
@@ -378,8 +385,8 @@
                         <p><em>Inductive bias for the physical world</em></p>
                         <p>
                             Where standard neural networks map between fixed discretisations,
-                            $\mathbb{R}^n \to \mathbb{R}^m$, neural operators
-                            <a href="https://arxiv.org/abs/210.08481">(arXiv 2108.08481)</a>
+                            $\mathbb{R}^n \to \mathbb{R}^m$, Neural Operators
+                            <a href="https://arxiv.org/abs/210.08481">(Kovachki et al., 2021)</a>
                             map between
                             <em>infinite-dimensional function spaces:</em>
                         </p>
@@ -424,6 +431,7 @@
                             <thead>
                                 <tr>
                                     <th>Operator</th>
+                                    <th>Kernel</th>
                                     <th>Inductive Bias</th>
                                 </tr>
                             </thead>
@@ -431,47 +439,51 @@
                                 <tr>
                                     <td><strong>CNN</strong></td>
                                     <td>
+                                        $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ on a small
+                                        neighbourhood; $O(k^d)$ parameters for a stencil of size $k$
+                                        in $d$ dimensions.
+                                    </td>
+                                    <td>
                                         <em>
                                             Translation-equivariant, compactly supported, weights
                                             shared across $x$.
                                         </em>
-                                        Kernel $\kappa_\theta(x, y) = \kappa_\theta(x - y)$ on a
-                                        small neighbourhood; $O(k^d)$ parameters for a stencil of
-                                        size $k$ in $d$ dimensions. Fails when the true kernel is
-                                        global or anisotropic.
+                                        Fails when the true kernel is global or anisotropic.
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><strong>FNO</strong></td>
                                     <td>
-                                        <em>
-                                            Fourier Neural Operator (
-                                            <a href="https://arxiv.org/abs/2010.08895">
-                                                arXiv 2010.08895
-                                            </a>
-                                            ).
-                                        </em>
-                                        Translation-invariant kernel $\kappa(x - y)$ with global
-                                        support; spectral convolution $(\mathcal{K} v)(x) =
-                                        \mathcal{F}^{-1}!\left(R_\theta \cdot
+                                        $\kappa(x - y)$ with global support; spectral convolution
+                                        $(\mathcal{K} v)(x) = \mathcal{F}^{-1}!\left(R_\theta \cdot
                                         \mathcal{F}(v)\right)(x)$ with learnable weights $R_\theta$
-                                        on a finite set of modes. Biased toward low-frequency
-                                        dynamics.
+                                        on a finite set of modes.
+                                    </td>
+                                    <td>
+                                        <em>
+                                            Fourier Neural Operator
+                                            <a href="https://arxiv.org/abs/2010.08895">
+                                                (Li et al., 2020).
+                                            </a>
+                                        </em>
+                                        Translation-invariant. Biased toward low-frequency dynamics.
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><strong>Attn</strong></td>
                                     <td>
+                                        $\kappa(x, y; v) = \mathrm{softmax}!\left(q(v(x)) \cdot
+                                        k(v(y)) / \sqrt{d_k}\right)$ via learned projections $q, k,
+                                        V$
+                                    </td>
+                                    <td>
                                         <em>
-                                            Entirely data-dependent, learned per pair, no sharing (
+                                            Entirely data-dependent, learned per pair, no sharing
                                             <a href="https://arxiv.org/abs/2105.14995">
-                                                arXiv 2105.14995
+                                                (Cao, 2021).
                                             </a>
-                                            ).
                                         </em>
-                                        Kernel $\kappa(x, y; v) = \mathrm{softmax}!\left(q(v(x))
-                                        \cdot k(v(y)) / \sqrt{d_k}\right)$ via learned projections
-                                        $q, k, V$; relies heavily on observational biases and relays
+                                        Relies heavily on observational biases and relays
                                         information between tokens.
                                     </td>
                                 </tr>
@@ -502,13 +514,24 @@
                         </blockquote>
                         <p>
                             I strongly suspect yes, and there is maybe a better (continuous)
-                            representation for natural language somewhere out there in the void (
-                            <a href="https://openreview.net/forum?id=5aR4IWuAmu">
-                                interesting example with Continuous Diffusion Modelling, still a
-                                Transformer
-                            </a>
-                            ).
+                            representation for natural language somewhere out there in the void:
                         </p>
+                        <blockquote>
+                            <p>
+                                <strong>
+                                    CoBit
+                                    <a href="https://openreview.net/forum?id=5aR4IWuAmu">
+                                        (Batzolis et al., 2026)
+                                    </a>
+                                </strong>
+                            </p>
+                            <p>
+                                Here&rsquo;s an interesting example with Continuous Diffusion
+                                Modelling. Still a Transformer, but not Autoregressive. A
+                                continuous, non-discrete state space might give rise to a better
+                                representation for natural language.
+                            </p>
+                        </blockquote>
                         <p>
                             It&rsquo;s a burning, existential question that needs asking: what
                             exactly are the secrets of natural language?
@@ -519,9 +542,7 @@
                             architecture is enough to replicate spoken word and all of its nuance
                             without questioning why.
                         </p>
-                        <blockquote>
-                            <p><strong>Is that something we&rsquo;re willing to accept?</strong></p>
-                        </blockquote>
+                        <p><strong>Is that something we&rsquo;re willing to accept?</strong></p>
                         <hr />
                         <h3 id="where-attention-fails">Where Attention Fails</h3>
                         <p>
@@ -693,9 +714,9 @@
                             wavKAN + CNN at 35,919 parameters,
                             <strong>166x smaller</strong>
                             than the baseline, gets close to FNO by parametrising the univariate
-                            activations as wavelets (
-                            <a href="https://arxiv.org/abs/2405.12832">arXiv 2405.12832</a>
-                            ). Wavelets are local in both space and frequency, so they resolve
+                            activations as wavelets
+                            <a href="https://arxiv.org/abs/2405.12832">(Bozorgasl et al., 2024)</a>
+                            . Wavelets are local in both space and frequency, so they resolve
                             features in permeability without spreading them across many modes.
                             Slightly worse fit than FNO, much better params-per-fidelity ratio.
                         </p>
@@ -707,13 +728,9 @@
                             So, we once again covered my arguments against the thinking
                             standardisation presented
                             <a href="./slop-of-scaling.html">last time,</a>
-                            with code/projects to evidence my obstinance.
-                        </p>
-                        <p>
-                            To reiterate from
-                            <a href="./slop-of-scaling.html">that issue:</a>
-                            with abundant data and unknown structure, more compute is better than
-                            more research into bespoke architectures, especially when they&rsquo;re
+                            with code/projects to evidence my obstinance. To reiterate, with
+                            abundant data and unknown structure, more compute is better than more
+                            research into bespoke architectures, especially when they&rsquo;re
                             difficult to parallelise.
                         </p>
                         <blockquote>
@@ -739,10 +756,12 @@
                             certainly increase the amount of knowledge we have using data-driven
                             means. This is how we move up the y-axis in that first figure, commonly
                             referred to as
-                            <strong>scientific discovery</strong>
+                            <em>scientific discovery</em>
                             .
                         </p>
-                        <p><strong>असतो मा सद्गमय</strong></p>
+                        <p>
+                            <strong><em>असतो मा सद्गमय</em></strong>
+                        </p>
                         <p><strong>- OZAKI¹²</strong></p>
                     </div>
 
