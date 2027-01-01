@@ -31,7 +31,7 @@ This is the direct opposite philosophy to the *Bitter Lesson*, but it's non-nego
 >
 > This paper proves that chaos is a requirement for identifying the governing equations of a dynamical system from trajectory data alone.
 >
-> Many failures in symbolic regression and learned differential equations are not flaws in optimization or model architecture, but the problem setup itself. To build reliable surrogates for stable or conservative systems, we can't rely on data alone.
+> Many failures in symbolic regression and learned differential equations are flaws in the problem setup, not choices in optimizer or model architecture. To build reliable surrogates for stable or conservative systems, we can't rely on data alone.
 >
 > Inductive biases, symmetries, or sparse/restricted function libraries are non-negotiable.
 
