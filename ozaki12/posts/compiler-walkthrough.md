@@ -19,7 +19,7 @@ We'll walk through an (over)simplified lowering path using Multi-level Intermedi
 
 > **Lowering path**
 >
-> Typical sketch of general-purpose deep learning compiler, lowering from language/code to hardware instruction set [(Wen et al., 2026)](https://arxiv.org/abs/2611.04273).
+> Typical sketch of general-purpose deep learning compiler, lowering from language/code to hardware instruction set [(Wen et al., 2026).](https://arxiv.org/abs/2611.04273)
 >
 > ![Lowering path diagram](../../images/lowering-path.png)
 
@@ -35,8 +35,8 @@ Because of this modularity, MLIR is big in the alternative accelerator space, si
 
 It's like a construction toolkit, used in noteworthy projects like:
 
-* [XLA](https://openxla.org/xla): what JAX compiles with
-* [IREE](https://iree.dev/): a comprehensive compiler + runtime that supports a broad range of hardware and machine learning frameworks
+* [XLA:](https://openxla.org/xla) what JAX compiles with
+* [IREE:](https://iree.dev/) a comprehensive compiler + runtime that supports a broad range of hardware and machine learning frameworks
 
 We'll walk through a typical lowering path to develop familiarity with MLIR-like compilers, mostly because my preferred toolkit generally involves some mix of:
 
@@ -60,7 +60,7 @@ C = A @ B
 
 We'll choose an export format supported by multiple general-purpose deep learning languages, independent of the hadware backend that runs it.
 
-Here: [StableHLO](https://openxla.org/stablehlo/spec), which is a standardised set of named deep learning operations that JAX, PyTorch, TensorFlow can export to, acting as our bridge from multiple frontends to a single lowering path.
+Here: [StableHLO,](https://openxla.org/stablehlo/spec) which is a standardised set of named deep learning operations that JAX, PyTorch, TensorFlow can export to, acting as our bridge from multiple frontends to a single lowering path.
 
 ```mlir
 // Many matmul-shaped ops can be described by dot_general (e.g. conv2D)
@@ -85,7 +85,7 @@ StableHLO has ~**100 different named operations.** These can be combined in many
 
 Due to the vast (near-infinite) amount of patterns that can be formed this way, it's **impossible to hand-write optimised programs for every arrangement,** so unlike a hard-coded (single-program) LLM lowering path or inference engine with hand-crafted CUDA kernels, we need another IR that lends itself better to general, open-ended optimisations.
 
-So this is where the real complexity starts to come in: iteration space and [polyhedral-like transformations](http://polyhedral.info/). I'm grateful to have been walked through this by a compiler legend, and [this blog](https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/) can provide more context on the history and core ideas, but the key idea is that a generic representation is indeed available, because...
+So this is where the real complexity starts to come in: iteration space and [polyhedral-like transformations.](http://polyhedral.info/) I'm grateful to have been walked through this by a compiler legend, and [this blog](https://research.facebook.com/blog/2018/2/announcing-tensor-comprehensions/) can provide more context on the history and core ideas, but the key idea is that a generic representation is indeed available, because...
 
 > Most of machine learning is just loops
 
@@ -192,7 +192,7 @@ The compiler needs all of this information to understand which computations are 
 
 Once a compiler understands the iteration space and data-access patterns, it can reason about different ways to execute the computation and plan memory access.
 
-MLIR provides `affine` to help - a dialect that provides optimisations even closer to **[polyhedral compilation](http://polyhedral.info/)**, but still a lightweight adaption of it.
+MLIR provides `affine` to help - a dialect that provides optimisations even closer to **[polyhedral compilation,](http://polyhedral.info/)** but still a lightweight adaption of it.
 
 Polyhedral compilers represent loop iterations and memory accesses using mathematical objects such as [integer sets](https://www.jeremykun.com/2025/10/19/isl-a-primer/) and affine maps (above). They can then reason about dependencies and check whether particular loop transformations are legal.
 
@@ -235,7 +235,7 @@ Unlike a `linalg.generic` loop, which deals in iterators and indexing maps, `aff
 * `affine.load`
 * `affine.store`
 
-This form is what allows it to draw ideas from more traditional polyhedral compiler transformations without sacrificing the SSA representation. There's lots of detailed code walkthroughs in this [Medium post](https://medium.com/@zhen8838/hands-on-polyherdal-affine-loop-fusion-ffb398b0ae60).
+This form is what allows it to draw ideas from more traditional polyhedral compiler transformations without sacrificing the SSA representation. There's lots of detailed code walkthroughs in this [Medium post.](https://medium.com/@zhen8838/hands-on-polyherdal-affine-loop-fusion-ffb398b0ae60)
 
 Overall, it makes `affine` well-suited for analysis and optimising data movement.
 
@@ -540,4 +540,4 @@ This has a potentially higher performance ceiling for narrowly defined inference
 
 > Where a polyhedral compiler answers what transformations are legal and structurally promising, a search-based compiler will attempt to discover what actually performs best empirically, using non-convex optimisation to maximise benchmark performance.
 
-However, the standard MLIR path is targetting more general and broad workloads, even beyond AI. A better point of comparison for inference optimisation might be [PolyBlocks](https://docs.polymagelabs.com/), which is available as a vLLM plugin, and also integrates MLIR.
+However, the standard MLIR path is targetting more general and broad workloads, even beyond AI. A better point of comparison for inference optimisation might be [PolyBlocks,](https://docs.polymagelabs.com/) which is available as a vLLM plugin, and also integrates MLIR.
