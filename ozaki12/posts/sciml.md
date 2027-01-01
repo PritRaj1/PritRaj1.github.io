@@ -27,7 +27,13 @@ Rather than disregarding centuries worth of accumulated human knowledge with uni
 
 This is the direct opposite philosophy to the *Bitter Lesson*, but it's non-negotiable. Not ever relationship can be discovered by data-driven methods alone.
 
-TODO: paper link
+> **[When is a System Discoverable from Data?](https://arxiv.org/abs/2511.08860)** - *Zakhar Shumaylov∗†*
+>
+> This paper proves that chaos is a requirement for identifying the governing equations of a dynamical system from trajectory data alone.
+>
+> Many failures in symbolic regression and learned differential equations are not flaws in optimization or model architecture, but the problem setup itself. To build reliable surrogates for stable or conservative systems, we can't rely on data alone.
+>
+> Inductive biases, symmetries, or sparse/restricted function libraries are non-negotiable.
 
 So this is it - what the frontier chooses to ignore 👇
 
