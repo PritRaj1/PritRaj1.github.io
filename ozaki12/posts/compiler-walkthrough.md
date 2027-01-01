@@ -25,7 +25,7 @@ We'll walk through an (over)simplified lowering path using Multi-level Intermedi
 
 ---
 
-### What is MLIR?
+## What is MLIR?
 
 An **Intermediate Representation (IR)** is an abstraction level and representation of the program to compile, sitting in between the high-level language/code and the hardware backend's machine instructions.
 
@@ -45,7 +45,7 @@ We'll walk through a typical lowering path to develop familiarity with MLIR-like
 
 ---
 
-### Frontend funnel
+## Frontend funnel
 
 Starting from a simple Python matmul:
 
@@ -79,7 +79,7 @@ StableHLO has ~**100 different named operations.** These can be combined in many
 
 ---
 
-### Optimisation dialect 1: `linalg`
+## Optimisation dialect 1: `linalg`
 
 Due to the vast (near-infinite) amount of patterns that can be formed this way, it's **impossible to hand-write optimised programs for every arrangement,** so unlike a hard-coded (single-program) LLM lowering path or inference engine with hand-crafted CUDA kernels, we need another IR that lends itself better to general, open-ended optimisations.
 
@@ -186,7 +186,7 @@ The compiler needs all of this information to understand which computations are 
 
 ---
 
-### Optimisation dialect 2: `affine`
+## Optimisation dialect 2: `affine`
 
 Once a compiler understands the iteration space and data-access patterns, it can reason about different ways to execute the computation and plan memory access.
 
@@ -278,7 +278,7 @@ Instead, `affine` is considered "lightweight" - retaining the analytical power o
 
 ---
 
-### Bufferisation
+## Bufferisation
 
 Either before or after `affine`, at some point a general-purpose compiler must represent actual memory, so it can reason about:
 
@@ -325,7 +325,7 @@ struct MemRef {
 
 ---
 
-### Lowering dialect 1: `scf`
+## Lowering dialect 1: `scf`
 
 After all those optimisations, the IR is still too far and over-constrained away from the hardware programming model.
 
@@ -385,7 +385,7 @@ Again, we're lowering away from maths and iteration spaces towards the control-f
 
 ---
 
-### Lowering dialect 2: `vector`
+## Lowering dialect 2: `vector`
 
 So far, our IRs have kept everything in scalar multiply-accumulates (MACs) for loop-optimising purposes, but it would be impossible to compile millions/billions of these, (it would overwhelm the host), or keep them in an instruction memory. However, we know that modern hardware has more efficient programming models to represent these, (now that we've finished our high-level optimising).
 
@@ -432,7 +432,7 @@ For the matmul op, we use `vector.contract`, which represents a contraction such
 
 ---
 
-### GPU dialect
+## GPU dialect
 
 We can finally lower the optimised and vectorised program into target-specific instructions, e.g.:
 
@@ -481,6 +481,8 @@ gpu.launch
 > Modal have a much more readable overview on NVIDIA GPU architecture and programming.
 
 ---
+
+## Welp, now you know.
 
 I hated studying computer systems in university. The exams and ideas had a lot of arithmetic and memorisation, but I always preferred algebra growing up.
 
