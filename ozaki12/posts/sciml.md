@@ -21,18 +21,15 @@ The Transformer's building blocks have been studied in depth by much more qualif
 >
 > Early teachings from the mechanistic interpretability community on the nature of a Transformer's building blocks, using standard constructs from linear algebra, (which underpins most, if not all, of computer science)
 
-Instead, OZAKI¹² subscribes to an alternative philosophy more typical of ***old-skool engineering***. We'll be approaching computational methods from a perspective that's more tuned for ***Real and Functional Analysis,*** instead of numerics and matrices***.***
+Instead, OZAKI¹² subscribes to an alternative philosophy more typical of ***old-skool engineering***.
 
-This is a stricter, more rigorous toolkit that's usually applied at the edge of science and academia, where the incompleteness of school-boy maths does more harm than good.
+Rather than disregarding centuries worth of accumulated human knowledge with uninformed neural networks, we embed/reuse that knowledge where possible and aim to expand the stockpile for others.
 
-It's not usually covered as a module in undergraduate engineering, (at least where I'm from), but once you open the door, there's no going back. We'll avoid written maths as much as possible in the OZAKI¹² newsletter, but my taste in algorithms is generally informed by Analysis, so it would be wrong to not mention it.
+This is the direct opposite philosophy to the *Bitter Lesson*, but it's non-negotiable. Not ever relationship can be discovered by data-driven methods alone.
 
-*You don't need to study Analysis to read OZAKI¹², but if you want the complete picture on what we know about our universe, you'll have to do the proofs yourself! The best books for self-study are debated, but I'm personally learning with:*
+TODO: paper link
 
-- *[Tao's Analysis I/II](https://teorth.github.io/tao-web/analysis-i.html) - comprehensive and complete, covering everything starting from the axioms and how to approach mathematical proofs and reasoning*
-- *[Lebedev's Functional Analysis](https://www.abebooks.com/products/isbn/9780792338499?ref_=pd_detail-1-d_0) - applied to structural mechanics and materials, with worked PDE and conservation law examples, and bonus philosophical excerpts related to key results and their implications*
-
-With that out of the way, let's unpack the core problem that industry likes to ignore.
+So this is it - what the frontier chooses to ignore 👇
 
 ---
 
