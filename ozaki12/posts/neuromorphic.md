@@ -1,11 +1,11 @@
 ---
-title: 3.0. Inductive bias in biomechanics (unfinished)
+title: 3.0. Inductive bias in the Central Nervous System (unfinished)
 date: 2026-12-29
 slug: neuromorphic-robots
 summary: 2-4 neurons replace what an entire neural network and millions of training examples still struggle to reproduce. Rhythm doesn't need to be learned. It's in our wiring.
 ---
 
-[Last issue](./inductive-bias.html), we covered where Attention fails, using my computational mechanics projects as evidence. This time, we continue the argument for inductive bias - evidencing it with my neuromorphic robots project.
+[Previously,](./inductive-bias.html) we covered where Attention fails, using my computational mechanics projects as evidence. This time, we continue the argument for inductive bias - evidencing it with my neuromorphic robots project.
 
 Whilst I admit *my biases*, the use of bias/priors is immediately apparent and evidenced in biological intelligence, (which nature has perfectly engineered in a way that we still struggle to replicate).
 

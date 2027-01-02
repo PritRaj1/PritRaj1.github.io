@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>0.0. OZAKI¹² online - OZAKI12</title>
+        <title>4.0. The Kolmogorov-Arnold Energy Model (unfinished) - OZAKI12</title>
         <link rel="stylesheet" href="../post.css" />
 
         <script>
@@ -58,61 +58,128 @@
             <div class="ozaki-post-layout">
                 <article class="ozaki-post">
                     <header class="ozaki-article-header">
-                        <h1>0.0. OZAKI¹² online</h1>
+                        <h1>4.0. The Kolmogorov-Arnold Energy Model (unfinished)</h1>
                         <div class="ozaki-meta">
-                            <time datetime="2026-11-30">2026-11-30</time>
+                            <time datetime="2027-01-01">2027-01-01</time>
                             <span aria-hidden="true">·</span>
-                            <span>1 min read</span>
+                            <span>2 min read</span>
                         </div>
                     </header>
 
                     <div class="ozaki-body">
+                        <h1 id="the-kolmogorov-arnold-energy-model">
+                            The Kolmogorov-Arnold Energy Model
+                        </h1>
+                        <h2 id="impossible-to-satisfy">Impossible to Satisfy</h2>
                         <p>
-                            OZAKI
-                            <sup>12</sup>
-                            is an upcoming portfolio/blog/personal research notebook covering topics
-                            in representation learning, scientific machine learning, and hardware
-                            engineering.
+                            To recap OZAKI¹² so far, all of the learnings I&rsquo;ve presented point
+                            to a growing list of requirements that seem mutually exclusive,
+                            impossible to satisfy simultaneously by any model seen in the
+                            literature:
                         </p>
-                        <p>
-                            <a href="https://pritraj1.github.io/">Prithvi</a>
-                            is a hobbyist engineer and deep tech founder. OZAKI
-                            <sup>12</sup>
-                            will be launching with his first batch of personal research,
-                            <a href="https://arxiv.org/html/2506.14167v17">(arxiv:2506.14167):</a>
-                        </p>
-                        <ul>
-                            <li>
-                                A new
-                                <a href="https://github.com/PritRaj1/thermo-ebms">
-                                    generative unsupervised learning architecture
-                                </a>
-                            </li>
-                            <li>
-                                A new unsupervised learning and variance reduction training
-                                criterion
-                            </li>
-                            <li>
-                                <a href="https://github.com/PritRaj1/kaem-hls">
-                                    High-level synthesis for Xilinx FPGA inference
-                                </a>
-                                and low-latency steering
-                            </li>
-                        </ul>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th><strong>Topic</strong></th>
+                                    <th><strong>Content</strong></th>
+                                    <th><strong>Requirements</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <a href="./slop-of-scaling.html">
+                                            Standardisation &amp; Scaling
+                                        </a>
+                                    </td>
+                                    <td>
+                                        The status quo in AI and the arguments against the OZAKI¹²
+                                        way.
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>
+                                                Easily platformed and accelerated on contemporary
+                                                hardware
+                                            </li>
+                                            <li>
+                                                Accessibly designed by a wide range of users,
+                                                without requiring bespoke research or valuable
+                                                domain expertise
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="./inductive-bias.html">
+                                            SciML &amp; Inductive Bias
+                                        </a>
+                                    </td>
+                                    <td>
+                                        The non-negotiability of inductive bias and representation
+                                        in scientific modeling.
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>
+                                                Designed and guided by the partial knowledge that
+                                                exists in a problem domain
+                                            </li>
+                                            <li>
+                                                Bespoke and tailored to target a particular suite of
+                                                underlying relationships
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="./neuromorphic-robots.html">
+                                            Inductive Bias in the Central Nervous System
+                                        </a>
+                                    </td>
+                                    <td>
+                                        One example of how biases and priors are exploited in
+                                        biological intelligence.
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>Robust, tunable, stable</li>
+                                            <li>
+                                                Efficient and competitive - circumventing the key
+                                                problems of uninformed solutions that hold the
+                                                industry back from advancing elsewhere
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Are they though?</p>
                         <blockquote>
-                            <p>
-                                These sorts of projects and their underlying philosophy don&rsquo;t
-                                have immediate commercial use, especially against self-supervised
-                                learning, LLMs, and frontier AI - any support would help Prithvi
-                                continue in his spare time.
-                            </p>
+                            <p>OZAKI¹² will never bow to trade-offs.</p>
                         </blockquote>
+                        <h2 id="the-model">The Model</h2>
+                        <p>
+                            The Kolmogorov-Arnold Energy Model (KAEM) is a generative model built
+                            for unsupervised representation learning for static (no time dimension)
+                            data distributions.
+                        </p>
+                        <p>
+                            Like a VAE, it draws a low-dimensional latent sample and decodes it into
+                            data. Unlike a VAE, the latent prior isn&rsquo;t a fixed Gaussian.
+                            It&rsquo;s a set of learned 1D densities based on Kolmogorov-Arnold
+                            Networks
+                        </p>
                     </div>
 
                     <nav class="ozaki-post-nav" aria-label="Post navigation">
-                        <a class="ozaki-nav-link ozaki-nav-next" href="slop-of-scaling.html">
-                            <span class="ozaki-nav-label">Next</span>
-                            <strong>1.0. The slop of scaling</strong>
+                        <a class="ozaki-nav-link ozaki-nav-prev" href="neuromorphic-robots.html">
+                            <span class="ozaki-nav-label">Previous</span>
+                            <strong>
+                                3.0. Inductive bias in the Central Nervous System (unfinished)
+                            </strong>
                         </a>
                     </nav>
 
@@ -120,6 +187,29 @@
                         <a href="index.html">← Back</a>
                     </footer>
                 </article>
+
+                <aside class="ozaki-toc" aria-label="Table of contents">
+                    <div class="ozaki-toc-inner">
+                        <p class="ozaki-toc-title">Nav</p>
+                        <div class="toc">
+                            <ul>
+                                <li>
+                                    <a href="#the-kolmogorov-arnold-energy-model">
+                                        The Kolmogorov-Arnold Energy Model
+                                    </a>
+                                    <ul>
+                                        <li>
+                                            <a href="#impossible-to-satisfy">
+                                                Impossible to Satisfy
+                                            </a>
+                                        </li>
+                                        <li><a href="#the-model">The Model</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </main>
     </body>
